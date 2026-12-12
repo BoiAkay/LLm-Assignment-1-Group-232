@@ -1,0 +1,7 @@
+data/raw_pdfs/
+data/extracted/
+adapters/
+*.safetensors
+*.bin
+.ipynb_checkpoints/
+__pycache__/
