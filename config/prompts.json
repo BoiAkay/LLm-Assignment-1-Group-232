@@ -1,0 +1,94 @@
+[
+  {
+    "id": "p01",
+    "text": "My SSH connection to an Ubuntu server fails with 'Connection refused' on port 22. What step-by-step checks should I run to diagnose and fix the OpenSSH service and firewall?",
+    "topic": "ubuntu_openssh_troubleshooting",
+    "used_in": [
+      "A2",
+      "B3",
+      "C1",
+      "C2",
+      "C3"
+    ]
+  },
+  {
+    "id": "p02",
+    "text": "An Amazon EC2 instance fails its status checks and cannot be reached after launch or reboot. What step-by-step troubleshooting actions should I take to diagnose and recover it?",
+    "topic": "aws_ec2_status_checks",
+    "used_in": [
+      "A2",
+      "B3",
+      "C1",
+      "C2",
+      "C3"
+    ]
+  },
+  {
+    "id": "p03",
+    "text": "Users cannot connect to an AWS Client VPN endpoint or reach resources behind it. What step-by-step checks should I perform on target networks, authorization rules, and routes?",
+    "topic": "aws_client_vpn_connectivity",
+    "used_in": [
+      "A2",
+      "B3",
+      "C1",
+      "C2",
+      "C3"
+    ]
+  },
+  {
+    "id": "p04",
+    "text": "How do I use Amazon VPC Reachability Analyzer to diagnose why an EC2 instance cannot reach another endpoint across a VPC?",
+    "topic": "aws_vpc_reachability_analyzer",
+    "used_in": [
+      "C3"
+    ]
+  },
+  {
+    "id": "p05",
+    "text": "An Ubuntu server loses network connectivity after editing its Netplan YAML configuration. What steps should I follow to test, troubleshoot, and apply the network settings safely?",
+    "topic": "ubuntu_netplan_networking",
+    "used_in": [
+      "C3"
+    ]
+  },
+  {
+    "id": "p06",
+    "text": "A Windows computer on a home or office LAN cannot access shared files or printers on another PC. What step-by-step Windows networking checks resolve this?",
+    "topic": "windows_file_sharing_network",
+    "used_in": [
+      "C3"
+    ]
+  },
+  {
+    "id": "p07",
+    "text": "How do I create and manage a technical support case in AWS Support Center and use AWS Trusted Advisor checks to troubleshoot account issues?",
+    "topic": "aws_support_case_trusted_advisor",
+    "used_in": [
+      "C3"
+    ]
+  },
+  {
+    "id": "p08",
+    "text": "A service on my Ubuntu server is not responding and DNS lookups are failing. How do I inspect service status, check logs, and verify DNS resolution?",
+    "topic": "ubuntu_service_dns_diagnostics",
+    "used_in": [
+      "C3"
+    ]
+  },
+  {
+    "id": "p09",
+    "text": "My Microsoft Broadband Networking Base Station cannot connect to the internet after setup. What troubleshooting steps should I follow to check the modem, IP address, and base station settings?",
+    "topic": "ms_base_station_internet_setup",
+    "used_in": [
+      "C3"
+    ]
+  },
+  {
+    "id": "p10",
+    "text": "How do I troubleshoot Amazon EC2 instance connectivity or Amazon EBS volume attachment errors using EC2 console diagnostics and system logs?",
+    "topic": "aws_ec2_ebs_troubleshooting",
+    "used_in": [
+      "C3"
+    ]
+  }
+]
