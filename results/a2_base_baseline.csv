@@ -1,0 +1,210 @@
+prompt_id,topic,model_id,variant,device,prompt_tokens,completion_tokens,total_tokens,latency_sec,tokens_per_sec,prompt_text,response
+p01,ubuntu_openssh_troubleshooting,Qwen/Qwen2.5-3B-Instruct,A2_base_zeroshot,CPU,97,512,609,5776.589,0.09,My SSH connection to an Ubuntu server fails with 'Connection refused' on port 22. What step-by-step checks should I run to diagnose and fix the OpenSSH service and firewall?,"When you encounter a 'Connection refused' error when trying to connect via SSH to an Ubuntu server, it typically indicates that the SSH service is not running or that there's a configuration issue preventing it from accepting connections. Here’s a step-by-step guide to diagnose and resolve this issue:
+
+### Step 1: Check if SSH Service is Running
+First, verify if the SSH service is actually running.
+
+```bash
+sudo systemctl status ssh
+```
+
+or
+
+```bash
+sudo service ssh status
+```
+
+If the service is not running, start it:
+
+```bash
+sudo systemctl start ssh
+```
+
+or
+
+```bash
+sudo service ssh start
+```
+
+### Step 2: Ensure SSH Service is Enabled to Start on Boot
+Check if the SSH service starts automatically at boot:
+
+```bash
+sudo systemctl enable ssh
+```
+
+or
+
+```bash
+sudo update-rc.d ssh defaults
+```
+
+### Step 3: Verify SSH Configuration File
+The SSH service configuration file is usually located at `/etc/ssh/sshd_config`. Check for any misconfigurations:
+
+```bash
+sudo nano /etc/ssh/sshd_config
+```
+
+Look for the following settings:
+- `Port 22` - Ensure the port number is correct.
+- `PermitRootLogin no` - If you're using root login, ensure this is set to `yes`.
+- `PasswordAuthentication yes` - Ensure password authentication is enabled.
+- `PubkeyAuthentication yes` - Ensure public key authentication is enabled.
+- `ChallengeResponseAuthentication no` - Disable if not needed.
+- `UsePAM yes` - Ensure PAM is enabled.
+
+Save and exit the editor.
+
+### Step 4: Restart the SSH Service
+After making changes to the configuration file, restart the SSH service to apply them:
+
+```bash
+sudo systemctl restart ssh
+```
+
+or
+
+```bash
+sudo service ssh restart
+```
+
+### Step 5: Check Firewall Settings
+Ensure that your firewall allows traffic on port 22. The default Ubuntu firewall is UFW (Uncomplicated Firewall).
+
+#### Enable UFW if it's not already enabled:
+```bash
+sudo ufw enable
+```
+
+#### Allow SSH traffic:
+```bash
+sudo ufw allow 22/tcp
+```
+
+#### Check current UFW rules:
+```bash
+sudo ufw status
+```
+
+If the rule is not present, add it again:
+
+```bash
+sudo ufw allow 22/tcp
+```
+
+### Step 6: Test SSH Connection Again"
+p02,aws_ec2_status_checks,Qwen/Qwen2.5-3B-Instruct,A2_base_zeroshot,CPU,92,512,604,5818.263,0.09,An Amazon EC2 instance fails its status checks and cannot be reached after launch or reboot. What step-by-step troubleshooting actions should I take to diagnose and recover it?,"When an Amazon EC2 instance fails its status checks and becomes unreachable, it's crucial to diagnose the issue promptly to ensure the instance can be recovered and operational again. Here’s a step-by-step guide to help you troubleshoot and resolve the issue:
+
+### Step 1: Check Instance Status
+First, verify the current status of your EC2 instance using the AWS Management Console or AWS CLI.
+
+**Using AWS Management Console:**
+1. Go to the EC2 Dashboard.
+2. Select ""Instances"" from the left-hand menu.
+3. Find your instance and click on its name to view more details.
+4. Look at the ""Status"" column to see if there are any errors or warnings.
+
+**Using AWS CLI:**
+```bash
+aws ec2 describe-instance-status --instance-ids <instance-id>
+```
+Replace `<instance-id>` with your actual EC2 instance ID.
+
+### Step 2: Review CloudWatch Logs
+CloudWatch logs can provide detailed information about why the instance failed its status check.
+
+**Accessing CloudWatch Logs:**
+1. Navigate to the CloudWatch service in the AWS Management Console.
+2. Under ""Logs,"" select ""Find Logs.""
+3. Use the search bar to find logs related to your instance.
+4. Look for error messages or specific events that might indicate the cause of the failure.
+
+### Step 3: Examine Instance Details
+Check the instance details to understand what might have caused the failure.
+
+**Using AWS CLI:**
+```bash
+aws ec2 describe-instance-status --instance-ids <instance-id> --query 'InstanceStatuses[*].{InstanceId:InstanceId, SystemStatusDetails:SystemStatus.Status, InstanceStatusDetails:InstanceStatus.Status}'
+```
+
+### Step 4: Check Security Groups and Network ACLs
+Ensure that the security groups and network ACLs associated with your instance allow necessary traffic.
+
+**Security Groups:**
+1. Go to the VPC Dashboard.
+2. Select ""Security Groups.""
+3. Find the security group associated with your instance.
+4. Check inbound and outbound rules to ensure they allow the required traffic.
+
+**Network ACLs:**
+1. Go to the VPC Dashboard.
+2. Select ""Network ACLs.""
+3. Find the network ACL associated with your subnet.
+4. Check inbound and outbound rules to ensure they allow the required traffic.
+
+### Step 5: Verify Instance Configuration
+Ensure that the instance configuration is correct and meets the required specifications.
+
+**Using AWS CLI:**
+```bash
+aws ec2 describe-instance-types --instance-type"
+p03,aws_client_vpn_connectivity,Qwen/Qwen2.5-3B-Instruct,A2_base_zeroshot,CPU,92,512,604,5812.297,0.09,"Users cannot connect to an AWS Client VPN endpoint or reach resources behind it. What step-by-step checks should I perform on target networks, authorization rules, and routes?","When users are unable to connect to an AWS Client VPN endpoint or access resources behind it, there are several steps you can take to diagnose and resolve the issue. Here’s a comprehensive guide to check your network configurations, authorization rules, and routes:
+
+### Step 1: Verify User Connection Attempts
+First, ensure that the user is attempting to connect correctly. You can use tools like `telnet` or `nc` (netcat) to test if the connection is being made.
+
+```bash
+telnet <client-vpn-endpoint-public-ip> 443
+```
+
+or
+
+```bash
+nc -vz <client-vpn-endpoint-public-ip> 443
+```
+
+If the connection fails, this indicates a connectivity issue between the client and the endpoint.
+
+### Step 2: Check Network Connectivity from the Client
+Ensure that the client machine can reach the public IP of the Client VPN endpoint.
+
+```bash
+ping <client-vpn-endpoint-public-ip>
+```
+
+or
+
+```bash
+nslookup <client-vpn-endpoint-public-ip>
+```
+
+### Step 3: Review Authorization Rules
+Authorization rules determine which clients are allowed to connect to the Client VPN endpoint. Ensure that the correct authorization rules are configured.
+
+- **AWS Management Console**: Go to the Client VPN endpoint in the AWS Management Console.
+- **CLI**: Use the following command to list authorization rules:
+
+```bash
+aws clientvpn authorize-client-access --client-id <client-id> --endpoint-id <endpoint-id>
+```
+
+### Step 4: Validate Route Tables
+Ensure that the route tables associated with the subnets where the resources are located include routes to the Client VPN endpoint.
+
+#### For EC2 Instances:
+1. **Describe Route Tables**:
+
+   ```bash
+   aws ec2 describe-route-tables --filters ""Name=vpc-id,Values=<your-vpc-id>""
+   ```
+
+2. **Add Route to Route Table**:
+
+   If the route table does not have a route to the Client VPN endpoint, add one:
+
+   ```bash
+   aws ec2 create-route --route-table-id <route-table-id> --destination-cidr-block <client-vpn-endpoint-public-ip>/32 --gateway-id <client-vpn-endpoint-gateway-id>
+   ```
+
+   Replace `<route-table-id>` with the ID of the route table, `<client-vpn-endpoint-public-ip>` with the public IP of the Client VPN endpoint, and `<client-vpn-endpoint-gateway-id>`"

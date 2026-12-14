@@ -1,0 +1,49 @@
+{
+  "chunks_selected": 334,
+  "chunks_read": 334,
+  "chunks_without_pairs": 7,
+  "parsed": 722,
+  "accepted_by_checks": 320,
+  "rejected": {
+    "low_overlap": 172,
+    "ungrounded_command": 129,
+    "response_length": 57,
+    "ungrounded_number": 31,
+    "ungrounded_flag_or_path": 9,
+    "refers_to_source": 3,
+    "instruction_length": 1
+  },
+  "reviewed": 0,
+  "review_rows_with_verdict": 0,
+  "dropped_by_review": 0,
+  "review_error_rate": null,
+  "final": 320,
+  "train": 252,
+  "eval": 68,
+  "eval_share": 0.212,
+  "per_doc": {
+    "aws_04": 161,
+    "aws_01": 43,
+    "aws_03": 37,
+    "ubuntu_01": 31,
+    "ms_02": 28,
+    "aws_02": 14,
+    "ms_01": 6
+  },
+  "target": 500,
+  "tokens_per_pair_mean": 147,
+  "tokens_per_pair_median": 131,
+  "tokens_per_epoch_train": 37126,
+  "generation": {
+    "model_id": "Qwen/Qwen2.5-3B-Instruct",
+    "temperature": 0.0,
+    "do_sample": false,
+    "max_new_tokens": 1400,
+    "prompt_version": "v2",
+    "seed": 42,
+    "device": "cuda",
+    "dtype": "torch.float16",
+    "transformers": "5.27.1",
+    "torch": "2.15.0+cu132"
+  }
+}
