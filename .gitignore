@@ -5,3 +5,7 @@ adapters/
 *.bin
 .ipynb_checkpoints/
 __pycache__/
+raw_pdfs/
+extracted/
+.DS_Store
+.venv/

@@ -1,0 +1,8 @@
+doc_id,top_tfidf_terms
+aws_01,"support, advisor, amazon, trusted, case, check, information, resources"
+aws_02,"reachability, analyzer, path, destination, analysis, policy, source, role"
+aws_03,"client, endpoint, access, certificate, authorization, route, connection, group"
+aws_04,"instance, instances, amazon, launch, xlarge, capacity, spot, fleet"
+ms_01,"network, wireless, computer, windows, click, router, ethernet, clicking"
+ms_02,"station, base, network, broadband, computer, internet, click, ethernet"
+ubuntu_01,"ubuntu, sudo, server, conf, example, configuration, file, install"
