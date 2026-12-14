@@ -1,14 +1,14 @@
 # Part A Step 1 - corpus attrition analysis (Group 232, Variant V2)
 
 ## Statistics after each step
-| stage             |   n_pdfs |   n_pages | n_words   | n_tokens   |   percent_change | words_removed   |
-|:------------------|---------:|----------:|:----------|:-----------|-----------------:|:----------------|
-| 0_raw_extraction  |       12 |      6647 | 1,512,345 | 2,879,156  |             0    | 0               |
-| 1_normalization   |       12 |      6605 | 1,450,222 | 2,636,512  |            -4.11 | 62,123          |
-| 2_length_filter   |       11 |      6388 | 1,441,243 | 2,519,876  |            -0.62 | 8,979           |
-| 3_deduplication   |       10 |      5902 | 1,279,653 | 2,211,341  |           -11.21 | 161,590         |
-| 4_language_filter |        8 |      5858 | 1,269,734 | 2,194,731  |            -0.78 | 9,919           |
-| 5_corpus_export   |        7 |      5854 | 1,268,616 | 2,193,061  |            -0.09 | 1,118           |
+| stage             |   n_pdfs |   n_pages |   n_words |   n_tokens |   percent_change |   words_removed |
+|:------------------|---------:|----------:|----------:|-----------:|-----------------:|----------------:|
+| 0_raw_extraction  |       12 |      6647 | 1,512,345 |  2,879,156 |             0    |               0 |
+| 1_normalization   |       12 |      6605 | 1,450,222 |  2,636,512 |            -4.11 |          62,123 |
+| 2_length_filter   |       11 |      6388 | 1,441,243 |  2,519,876 |            -0.62 |           8,979 |
+| 3_deduplication   |       10 |      5902 | 1,279,653 |  2,211,341 |           -11.21 |         161,590 |
+| 4_language_filter |        8 |      5858 | 1,269,734 |  2,194,731 |            -0.78 |           9,919 |
+| 5_corpus_export   |        7 |      5854 | 1,268,616 |  2,193,061 |            -0.09 |           1,118 |
 
 ## Which step reduced the corpus most
 **Deduplication reduced the corpus most**: it removed 161,590 words (-11.21% of the words left after the previous step, 10.7% of the raw 1,512,345) and 308,535 Qwen2.5 tokens. For comparison, the length filter removed 8,979 words; the language filter removed 9,919 words. **Why:** 95% of that reduction (153,615 words) is one whole document. `ubuntu_02_older` (version 2023-02-19) was dropped as a near-duplicate of a newer release: near_dup_of_ubuntu_01 (minhash_jac=0.7188, containment=0.9296, kept v=2023-10-26 over v=2023-02-19). The two releases share almost all text, so keeping both would count the same procedures twice and, in Part B1, could put near-identical chunks into both the train and eval splits. The remaining 7,975 words come from 77 repeated pages inside kept documents (`aws_04` alone contributed 74).

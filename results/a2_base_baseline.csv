@@ -1,5 +1,5 @@
 prompt_id,topic,model_id,variant,device,prompt_tokens,completion_tokens,total_tokens,latency_sec,tokens_per_sec,prompt_text,response
-p01,ubuntu_openssh_troubleshooting,Qwen/Qwen2.5-3B-Instruct,A2_base_zeroshot,CPU,97,512,609,5776.589,0.09,My SSH connection to an Ubuntu server fails with 'Connection refused' on port 22. What step-by-step checks should I run to diagnose and fix the OpenSSH service and firewall?,"When you encounter a 'Connection refused' error when trying to connect via SSH to an Ubuntu server, it typically indicates that the SSH service is not running or that there's a configuration issue preventing it from accepting connections. Here’s a step-by-step guide to diagnose and resolve this issue:
+p01,ubuntu_openssh_troubleshooting,Qwen/Qwen2.5-3B-Instruct,A2_base_zeroshot,Apple Silicon (MPS),97,512,609,55.491,9.23,My SSH connection to an Ubuntu server fails with 'Connection refused' on port 22. What step-by-step checks should I run to diagnose and fix the OpenSSH service and firewall?,"When you encounter a 'Connection refused' error when trying to connect via SSH to an Ubuntu server, it typically indicates that the SSH service is not running or that there's a configuration issue preventing it from accepting connections. Here’s a step-by-step guide to diagnose and resolve this issue:
 
 ### Step 1: Check if SSH Service is Running
 First, verify if the SSH service is actually running.
@@ -94,7 +94,7 @@ sudo ufw allow 22/tcp
 ```
 
 ### Step 6: Test SSH Connection Again"
-p02,aws_ec2_status_checks,Qwen/Qwen2.5-3B-Instruct,A2_base_zeroshot,CPU,92,512,604,5818.263,0.09,An Amazon EC2 instance fails its status checks and cannot be reached after launch or reboot. What step-by-step troubleshooting actions should I take to diagnose and recover it?,"When an Amazon EC2 instance fails its status checks and becomes unreachable, it's crucial to diagnose the issue promptly to ensure the instance can be recovered and operational again. Here’s a step-by-step guide to help you troubleshoot and resolve the issue:
+p02,aws_ec2_status_checks,Qwen/Qwen2.5-3B-Instruct,A2_base_zeroshot,Apple Silicon (MPS),92,512,604,53.215,9.62,An Amazon EC2 instance fails its status checks and cannot be reached after launch or reboot. What step-by-step troubleshooting actions should I take to diagnose and recover it?,"When an Amazon EC2 instance fails its status checks and becomes unreachable, it's crucial to diagnose the issue promptly to ensure the instance can be recovered and operational again. Here’s a step-by-step guide to help you troubleshoot and resolve the issue:
 
 ### Step 1: Check Instance Status
 First, verify the current status of your EC2 instance using the AWS Management Console or AWS CLI.
@@ -149,7 +149,7 @@ Ensure that the instance configuration is correct and meets the required specifi
 **Using AWS CLI:**
 ```bash
 aws ec2 describe-instance-types --instance-type"
-p03,aws_client_vpn_connectivity,Qwen/Qwen2.5-3B-Instruct,A2_base_zeroshot,CPU,92,512,604,5812.297,0.09,"Users cannot connect to an AWS Client VPN endpoint or reach resources behind it. What step-by-step checks should I perform on target networks, authorization rules, and routes?","When users are unable to connect to an AWS Client VPN endpoint or access resources behind it, there are several steps you can take to diagnose and resolve the issue. Here’s a comprehensive guide to check your network configurations, authorization rules, and routes:
+p03,aws_client_vpn_connectivity,Qwen/Qwen2.5-3B-Instruct,A2_base_zeroshot,Apple Silicon (MPS),92,512,604,68.497,7.47,"Users cannot connect to an AWS Client VPN endpoint or reach resources behind it. What step-by-step checks should I perform on target networks, authorization rules, and routes?","When users are unable to connect to an AWS Client VPN endpoint or access resources behind it, there are several steps you can take to diagnose and resolve the issue. Here’s a comprehensive guide to check your network configurations, authorization rules, and routes:
 
 ### Step 1: Verify User Connection Attempts
 First, ensure that the user is attempting to connect correctly. You can use tools like `telnet` or `nc` (netcat) to test if the connection is being made.
