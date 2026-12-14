@@ -1,0 +1,46 @@
+prompt_id,prompt,output,new_tokens
+p01,My SSH connection to an Ubuntu server fails with 'Connection refused' on port 22. What step-by-step checks should I run to diagnose and fix the OpenSSH service and firewall?,"When you encounter ""Connection refused"" errors while trying to connect to your Ubuntu server via SSH, there are several steps you can take to diagnose and resolve the issue:
+
+### Step 1: Verify SSH Service is Running
+First, ensure that the SSH service (sshd) is running on the server.
+
+```bash
+sudo systemctl status sshd
+```
+
+If it's not running, start it:
+```bash
+sudo systemctl start sshd
+```
+
+Check if it’s enabled to start automatically at boot:
+```bash
+sudo systemctl enable sshd
+```
+
+### Step 2: Check Firewall Configuration
+Ensure that the firewall is configured correctly to allow incoming connections on port 22.
+
+#### On Debian/Ubuntu systems:
+Edit the `/",150
+p02,An Amazon EC2 instance fails its status checks and cannot be reached after launch or reboot. What step-by-step troubleshooting actions should I take to diagnose and recover it?,"When an Amazon EC2 instance fails its status checks and becomes unreachable, there are several steps you can follow to diagnose the issue and attempt recovery:
+
+1. **Check Instance Status**: First, verify that your instance is still running in the AWS Management Console under the ""EC2"" section. If it's not listed as active, check if it has been terminated.
+
+2. **Ping the Instance**: Use `ping` command on your local machine to see if you can reach the instance. This will help determine whether the network connectivity is working properly.
+   ```bash
+   ping <instance-public-ip>
+   ```
+
+3. **SSH into the Instance**: Try SSHing into the instance using the public IP address of the instance. If this works",150
+p03,"Users cannot connect to an AWS Client VPN endpoint or reach resources behind it. What step-by-step checks should I perform on target networks, authorization rules, and routes?","To troubleshoot why users cannot connect to an AWS Client VPN endpoint or access the resources behind it, you can follow these steps:
+
+1. **Check Network Connectivity:**
+   - Ensure that there is no firewall blocking traffic between your client devices and the AWS Client VPN endpoint.
+   - Verify that the network configuration of the client devices allows for connectivity to the internet and the AWS Client VPN endpoint.
+
+2. **Verify Client Configuration:**
+   - Confirm that the client devices have the correct IP address assigned to them and that they are configured correctly with the Client VPN settings (e.g., DNS servers, gateway).
+   - Check if the client devices are using the correct credentials to authenticate with the AWS Client VPN endpoint.
+
+3. **Review Security Groups and",150
