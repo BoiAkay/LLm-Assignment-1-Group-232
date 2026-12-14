@@ -85,8 +85,8 @@
   },
   {
     "id": "p10",
-    "text": "How do I troubleshoot Amazon EC2 instance connectivity or Amazon EBS volume attachment errors using EC2 console diagnostics and system logs?",
-    "topic": "aws_ec2_ebs_troubleshooting",
+    "text": "How do I use the EC2 instance console output, console screenshots and system logs to troubleshoot an Amazon EC2 instance that is unreachable or reports Amazon EBS I/O errors?",
+    "topic": "aws_ec2_console_diagnostics",
     "used_in": [
       "C3"
     ]

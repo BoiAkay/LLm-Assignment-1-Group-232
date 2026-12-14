@@ -1,0 +1,7 @@
+stage,n_pdfs,n_txt,n_pages,n_words,n_tokens,percent_change,percent_change_tokens
+0_raw_extraction,12,12,6647,1512345,2879156,0.0,0.0
+1_normalization,12,12,6605,1450222,2636512,-4.11,-8.43
+2_length_filter,11,11,6388,1441243,2519876,-0.62,-4.42
+3_deduplication,10,10,5902,1279653,2211341,-11.21,-12.24
+4_language_filter,8,8,5858,1269734,2194731,-0.78,-0.75
+5_corpus_export,7,7,5854,1268616,2193061,-0.09,-0.08

@@ -1,0 +1,717 @@
+{
+  "check1_all10_cleaned": [
+    {
+      "prompt_id": "p01",
+      "doc_id": "ubuntu_01",
+      "status": "OK",
+      "term_counts": "{'ssh': 473, 'openssh': 84, 'ufw': 72}"
+    },
+    {
+      "prompt_id": "p02",
+      "doc_id": "aws_04",
+      "status": "OK",
+      "term_counts": "{'status check': 335, 'system status': 50, 'instance status': 30, 'unreachable': 63}"
+    },
+    {
+      "prompt_id": "p03",
+      "doc_id": "aws_03",
+      "status": "OK",
+      "term_counts": "{'client vpn': 1504, 'target network': 85, 'authorization rule': 145, 'route': 348}"
+    },
+    {
+      "prompt_id": "p04",
+      "doc_id": "aws_02",
+      "status": "OK",
+      "term_counts": "{'reachability': 259, 'path': 222, 'vpc': 111}"
+    },
+    {
+      "prompt_id": "p05",
+      "doc_id": "ubuntu_01",
+      "status": "OK",
+      "term_counts": "{'netplan': 32, 'yaml': 15, 'network': 605}"
+    },
+    {
+      "prompt_id": "p06",
+      "doc_id": "ms_01",
+      "status": "OK",
+      "term_counts": "{'network': 183, 'sharing': 25, 'windows': 70}"
+    },
+    {
+      "prompt_id": "p07",
+      "doc_id": "aws_01",
+      "status": "OK",
+      "term_counts": "{'support': 5781, 'case': 2318, 'trusted advisor': 1368}"
+    },
+    {
+      "prompt_id": "p08",
+      "doc_id": "ubuntu_01",
+      "status": "OK",
+      "term_counts": "{'systemctl': 132, 'dns': 254, 'systemd': 128}"
+    },
+    {
+      "prompt_id": "p09",
+      "doc_id": "ms_02",
+      "status": "OK",
+      "term_counts": "{'base station': 451, 'modem': 75, 'ip': 155}"
+    },
+    {
+      "prompt_id": "p10",
+      "doc_id": "aws_04",
+      "status": "OK",
+      "term_counts": "{'ebs': 1682, 'volume': 2939, 'system log': 71, 'console output': 54}"
+    }
+  ],
+  "check1_prompt_grounding": [
+    {
+      "prompt_id": "p02",
+      "doc_id": "aws_04",
+      "doc_title": "Amazon EC2 User Guide",
+      "verdict": "GROUNDED",
+      "redirect_hits": 1,
+      "counts_clean": {
+        "status check": 335,
+        "system status": 50,
+        "instance status": 30,
+        "unreachable": 63,
+        "troubleshoot": 398,
+        "reboot": 627,
+        "recover": 514
+      },
+      "counts_raw": {
+        "status check": 336,
+        "system status": 50,
+        "instance status": 30,
+        "unreachable": 65,
+        "troubleshoot": 412,
+        "reboot": 637,
+        "recover": 524
+      },
+      "cooccurrence": [
+        {
+          "label": "EC2 status check failure & recovery",
+          "matching_pages": 25,
+          "top_excerpts": [
+            {
+              "page_num": 1750,
+              "excerpt": "...stance might subsequently be retired if automatic recovery fails and a hardware degradation is determined to be the root cause of the original failed system status check. If the instance’s system status check failure persists despite multiple recovery attempts, see Troubleshoot instances with failed status check..."
+            },
+            {
+              "page_num": 1740,
+              "excerpt": "...omatic recovery: Enabled by default on supported instances. • CloudWatch action based recovery: Requires manual configuration on supported instances. System status checks System status checks automatically monitor the AWS infrastructure on which your EC2 instance runs. • If a system status check fails, AWS initi..."
+            },
+            {
+              "page_num": 3712,
+              "excerpt": "• System status checks • Instance status checks • Attached EBS status checks • Application status checks • Performance status checks System status checks System stat..."
+            }
+          ]
+        }
+      ],
+      "alerts": []
+    },
+    {
+      "prompt_id": "p03",
+      "doc_id": "aws_03",
+      "doc_title": "AWS Client VPN Administrator Guide",
+      "verdict": "GROUNDED",
+      "redirect_hits": 0,
+      "counts_clean": {
+        "authorization rule": 145,
+        "target network": 85,
+        "route table": 49,
+        "route": 348,
+        "client vpn endpoint": 658,
+        "troubleshoot": 60,
+        "cannot connect": 7
+      },
+      "counts_raw": {
+        "authorization rule": 152,
+        "target network": 93,
+        "route table": 49,
+        "route": 359,
+        "client vpn endpoint": 665,
+        "troubleshoot": 65,
+        "cannot connect": 8
+      },
+      "cooccurrence": [
+        {
+          "label": "Client VPN target network / auth rules / routes troubleshooting",
+          "matching_pages": 31,
+          "top_excerpts": [
+            {
+              "page_num": 65,
+              "excerpt": "...ient VPN endpoint changes to available. Clients can now establish a VPN connection, but they cannot access any resources in the VPC until you add the authorization rules. • The local route of the VPC is automatically added to the Client VPN endpoint route table. • The VPC's default security group is automatically app..."
+            },
+            {
+              "page_num": 117,
+              "excerpt": "...escribes the available destination network routes. Each route in the route table determines where the network traffic is directed. You must configure authorization rules for each Client VPN endpoint route to specify which clients have access to the destination network. When you associate a subnet from a VPC with a Cl..."
+            },
+            {
+              "page_num": 118,
+              "excerpt": "...VPC's IPv4 CIDR range. • To add a route for an on-premises network, enter the AWS Site-to-Site VPN connection's IPv4 CIDR range. 5. For Subnet ID for target network association, select the subnet that is associated with the Client VPN endpoint. Alternatively, if you're adding a route for the local Client VPN endp..."
+            }
+          ]
+        }
+      ],
+      "alerts": []
+    },
+    {
+      "prompt_id": "p10",
+      "doc_id": "aws_04",
+      "doc_title": "Amazon EC2 User Guide",
+      "verdict": "GROUNDED",
+      "redirect_hits": 30,
+      "counts_clean": {
+        "ebs": 1682,
+        "volume": 2939,
+        "attach": 992,
+        "attachment": 122,
+        "system log": 71,
+        "console output": 54,
+        "get-console-output": 6,
+        "availability zone": 601,
+        "troubleshoot": 398
+      },
+      "counts_raw": {
+        "ebs": 1713,
+        "volume": 2963,
+        "attach": 996,
+        "attachment": 123,
+        "system log": 72,
+        "console output": 56,
+        "get-console-output": 6,
+        "availability zone": 603,
+        "troubleshoot": 412
+      },
+      "cooccurrence": [
+        {
+          "label": "EC2 system log / console output diagnostics",
+          "matching_pages": 53,
+          "top_excerpts": [
+            {
+              "page_num": 3884,
+              "excerpt": "• Instance console output • Capture a screenshot of an unreachable instance • Common screenshots to troubleshoot unreachable Windows instances • Instance recovery when a host ..."
+            },
+            {
+              "page_num": 3923,
+              "excerpt": "...nformation, see Monitor and replace Auto Scaling instances with impaired Amazon EBS volumes in the Amazon EC2 Auto Scaling User Guide. • Retrieve the system log and look for errors. For more information, see Retrieve the system logs. Retrieve the system logs If an instance status check fails, you can reboot t..."
+            },
+            {
+              "page_num": 3927,
+              "excerpt": "I/O error (block device failure) An input/output error is indicated by a system log entry similar to the following example: [9943662.053217] end_request: I/O error, dev sde, sector 52428288 [9943664.191262] end_request: I/O error, de..."
+            }
+          ]
+        },
+        {
+          "label": "EBS volume attachment error / failure troubleshooting",
+          "matching_pages": 28,
+          "top_excerpts": [
+            {
+              "page_num": 3714,
+              "excerpt": "...eate Amazon CloudWatch alarms that are triggered based on the result of the status check. For example, you could fail over to a secondary instance or Availability Zone when you detect a prolonged impact. Alternatively, you can monitor the I/ O performance of each attached volume using EBS CloudWatch metrics to detec..."
+            },
+            {
+              "page_num": 3576,
+              "excerpt": "... to /dev/sd[f-p] or /dev/sd[f-p][1-6]. Before you specify the device name that you've selected, verify that it is available. Otherwise, you'll get an error that the device name is already in use. To view the disk devices and their mount points, Device name considerations"
+            },
+            {
+              "page_num": 4043,
+              "excerpt": "...ke-EC2Rescue -Offline xvdf -Action Rescue -Items 'rdp,network' -CheckOnly - NoFixSignature After you review the findings, apply the selected repairs: Troubleshoot using EC2Rescue V2"
+            }
+          ]
+        }
+      ],
+      "alerts": [
+        "NOTE: 'in the amazon ebs user guide' appears 30 times — inspect the EBS attachment error excerpts below to confirm aws_04.txt alone answers p10 (or coordinate with Member 3)."
+      ]
+    }
+  ],
+  "check2_cli_preservation": {
+    "ubuntu_01": {
+      "preservation": [
+        {
+          "pattern": "sudo",
+          "raw_kept_pages": 902,
+          "cleaned_pages": 902,
+          "retained_pct": 100.0
+        },
+        {
+          "pattern": "systemctl",
+          "raw_kept_pages": 132,
+          "cleaned_pages": 132,
+          "retained_pct": 100.0
+        },
+        {
+          "pattern": "ufw",
+          "raw_kept_pages": 72,
+          "cleaned_pages": 72,
+          "retained_pct": 100.0
+        },
+        {
+          "pattern": "netplan",
+          "raw_kept_pages": 32,
+          "cleaned_pages": 32,
+          "retained_pct": 100.0
+        },
+        {
+          "pattern": "ssh",
+          "raw_kept_pages": 310,
+          "cleaned_pages": 310,
+          "retained_pct": 100.0
+        },
+        {
+          "pattern": "/etc/",
+          "raw_kept_pages": 765,
+          "cleaned_pages": 765,
+          "retained_pct": 100.0
+        }
+      ],
+      "complete_flags_raw": 153,
+      "complete_flags_clean": 155,
+      "lost_complete_flags_sample": [],
+      "repaired_wrapped_flags_count": 2,
+      "repaired_wrapped_flags_sample": [
+        "--domain-",
+        "--one-"
+      ],
+      "bare_eol_cli_flags_raw": 0,
+      "bare_eol_cli_flags_clean": 0,
+      "new_split_flag_artifacts": 0,
+      "raw_split_flag_hits": 26,
+      "clean_split_flag_hits": 24,
+      "sampled_pages": [
+        161,
+        363,
+        280,
+        312
+      ]
+    },
+    "aws_04": {
+      "preservation": [
+        {
+          "pattern": "aws (word)",
+          "raw_kept_pages": 6573,
+          "cleaned_pages": 6572,
+          "retained_pct": 100.0
+        },
+        {
+          "pattern": "aws ec2",
+          "raw_kept_pages": 726,
+          "cleaned_pages": 726,
+          "retained_pct": 100.0
+        },
+        {
+          "pattern": "--flags",
+          "raw_kept_pages": 2817,
+          "cleaned_pages": 2865,
+          "retained_pct": 101.7
+        },
+        {
+          "pattern": "ec2",
+          "raw_kept_pages": 10517,
+          "cleaned_pages": 10516,
+          "retained_pct": 100.0
+        },
+        {
+          "pattern": "json",
+          "raw_kept_pages": 308,
+          "cleaned_pages": 308,
+          "retained_pct": 100.0
+        },
+        {
+          "pattern": "{",
+          "raw_kept_pages": 2558,
+          "cleaned_pages": 2558,
+          "retained_pct": 100.0
+        }
+      ],
+      "complete_flags_raw": 544,
+      "complete_flags_clean": 551,
+      "lost_complete_flags_sample": [],
+      "repaired_wrapped_flags_count": 38,
+      "repaired_wrapped_flags_sample": [
+        "--accept-",
+        "--availability-",
+        "--capacity-",
+        "--capacity-reservation-",
+        "--certificate-",
+        "--cidr-",
+        "--delete-",
+        "--delete-associated-",
+        "--delete-replaced-",
+        "--disable-",
+        "--ena-",
+        "--enable-orterun-prefix-by-",
+        "--health-",
+        "--http-put-",
+        "--image-"
+      ],
+      "bare_eol_cli_flags_raw": 16,
+      "bare_eol_cli_flags_clean": 1,
+      "new_split_flag_artifacts": 0,
+      "raw_split_flag_hits": 60,
+      "clean_split_flag_hits": 12,
+      "sampled_pages": [
+        118,
+        1432,
+        1561,
+        3716
+      ]
+    }
+  },
+  "check3_vendor_balance": [
+    {
+      "vendor": "AWS",
+      "n_docs": 4,
+      "pages": 5283,
+      "words": 1061823,
+      "tokens": 1824377,
+      "word_share_pct": 83.7,
+      "token_share_pct": 83.19
+    },
+    {
+      "vendor": "Canonical",
+      "n_docs": 1,
+      "pages": 463,
+      "words": 177136,
+      "tokens": 328879,
+      "word_share_pct": 13.96,
+      "token_share_pct": 15.0
+    },
+    {
+      "vendor": "Microsoft",
+      "n_docs": 2,
+      "pages": 108,
+      "words": 29657,
+      "tokens": 39805,
+      "word_share_pct": 2.34,
+      "token_share_pct": 1.82
+    }
+  ],
+  "check3_doc_balance": [
+    {
+      "doc_id": "aws_01",
+      "vendor": "AWS",
+      "output_file": "aws_01.txt",
+      "pages_exported": 1038,
+      "words_exported": 193906,
+      "tokens_exported": 291783,
+      "word_share_pct": 15.28,
+      "token_share_pct": 13.3
+    },
+    {
+      "doc_id": "aws_02",
+      "vendor": "AWS",
+      "output_file": "aws_02.txt",
+      "pages_exported": 68,
+      "words_exported": 12822,
+      "tokens_exported": 23850,
+      "word_share_pct": 1.01,
+      "token_share_pct": 1.09
+    },
+    {
+      "doc_id": "aws_03",
+      "vendor": "AWS",
+      "output_file": "aws_03.txt",
+      "pages_exported": 199,
+      "words_exported": 48115,
+      "tokens_exported": 69637,
+      "word_share_pct": 3.79,
+      "token_share_pct": 3.18
+    },
+    {
+      "doc_id": "aws_04",
+      "vendor": "AWS",
+      "output_file": "aws_04.txt",
+      "pages_exported": 3978,
+      "words_exported": 806980,
+      "tokens_exported": 1439107,
+      "word_share_pct": 63.61,
+      "token_share_pct": 65.62
+    },
+    {
+      "doc_id": "ms_01",
+      "vendor": "Microsoft",
+      "output_file": "ms_01.txt",
+      "pages_exported": 26,
+      "words_exported": 4800,
+      "tokens_exported": 6364,
+      "word_share_pct": 0.38,
+      "token_share_pct": 0.29
+    },
+    {
+      "doc_id": "ms_02",
+      "vendor": "Microsoft",
+      "output_file": "ms_02.txt",
+      "pages_exported": 82,
+      "words_exported": 24857,
+      "tokens_exported": 33441,
+      "word_share_pct": 1.96,
+      "token_share_pct": 1.52
+    },
+    {
+      "doc_id": "ubuntu_01",
+      "vendor": "Canonical",
+      "output_file": "ubuntu_01.txt",
+      "pages_exported": 463,
+      "words_exported": 177136,
+      "tokens_exported": 328879,
+      "word_share_pct": 13.96,
+      "token_share_pct": 15.0
+    }
+  ],
+  "check1_evidence_based": {
+    "p02": {
+      "verdict": "GROUNDED",
+      "components": [
+        {
+          "component": "EC2 failed status checks -> review status, reboot, read system log",
+          "doc": "aws_04",
+          "required": true,
+          "status": "GROUNDED",
+          "anchors": [
+            {
+              "anchor": "procedure: investigate impaired instances (console steps)",
+              "hits": 1,
+              "needs": 1,
+              "ok": "yes"
+            },
+            {
+              "anchor": "procedure: reboot and retrieve the system log",
+              "hits": 1,
+              "needs": 1,
+              "ok": "yes"
+            },
+            {
+              "anchor": "guidance sentence: status check fails -> retrieve logs",
+              "hits": 1,
+              "needs": 1,
+              "ok": "yes"
+            },
+            {
+              "anchor": "CLI: aws ec2 describe-instance-status",
+              "hits": 9,
+              "needs": 1,
+              "ok": "yes"
+            }
+          ]
+        }
+      ]
+    },
+    "p03": {
+      "verdict": "GROUNDED",
+      "components": [
+        {
+          "component": "Client VPN: target network, authorization rules, routes",
+          "doc": "aws_03",
+          "required": true,
+          "status": "GROUNDED",
+          "anchors": [
+            {
+              "anchor": "troubleshooting entry: clients can't access peered VPC/S3/internet",
+              "hits": 2,
+              "needs": 2,
+              "ok": "yes"
+            },
+            {
+              "anchor": "troubleshooting entry: authorization rules for AD groups",
+              "hits": 3,
+              "needs": 2,
+              "ok": "yes"
+            },
+            {
+              "anchor": "Problem/Solution entries in the troubleshooting chapter",
+              "hits": 8,
+              "needs": 3,
+              "ok": "yes"
+            },
+            {
+              "anchor": "procedure: add an authorization rule",
+              "hits": 34,
+              "needs": 1,
+              "ok": "yes"
+            },
+            {
+              "anchor": "procedure: add a route / associate a target network",
+              "hits": 48,
+              "needs": 1,
+              "ok": "yes"
+            }
+          ]
+        }
+      ]
+    },
+    "p10": {
+      "verdict": "GROUNDED",
+      "components": [
+        {
+          "component": "EC2 connectivity -> console output, screenshot, system log",
+          "doc": "aws_04",
+          "required": true,
+          "status": "GROUNDED",
+          "anchors": [
+            {
+              "anchor": "section: instance console output",
+              "hits": 11,
+              "needs": 2,
+              "ok": "yes"
+            },
+            {
+              "anchor": "section: screenshot of an unreachable instance",
+              "hits": 7,
+              "needs": 2,
+              "ok": "yes"
+            },
+            {
+              "anchor": "CLI: aws ec2 get-console-output",
+              "hits": 2,
+              "needs": 1,
+              "ok": "yes"
+            },
+            {
+              "anchor": "system log error: I/O error (block device failure)",
+              "hits": 5,
+              "needs": 2,
+              "ok": "yes"
+            },
+            {
+              "anchor": "attached EBS status checks (impaired volume I/O)",
+              "hits": 9,
+              "needs": 2,
+              "ok": "yes"
+            }
+          ]
+        },
+        {
+          "component": "EBS volume ATTACHMENT errors (attaching state, VolumeInUse, zone mismatch)",
+          "doc": "aws_04",
+          "required": false,
+          "status": "NOT_GROUNDED",
+          "anchors": [
+            {
+              "anchor": "volume stuck in 'attaching' state",
+              "hits": 0,
+              "needs": 1,
+              "ok": "NO"
+            },
+            {
+              "anchor": "API error codes for attach failures",
+              "hits": 0,
+              "needs": 1,
+              "ok": "NO"
+            },
+            {
+              "anchor": "troubleshooting heading about attaching a volume",
+              "hits": 0,
+              "needs": 1,
+              "ok": "NO"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "check2_strict_cli": {
+    "ubuntu_01": {
+      "counts": {
+        "flag_split_at_line_end": 0,
+        "value_split_after_hyphen": 0,
+        "dash_char_in_command": 0,
+        "curly_quote_in_command": 0,
+        "invisible_chars": 0
+      },
+      "status": "PASS",
+      "examples": {}
+    },
+    "aws_03": {
+      "counts": {
+        "flag_split_at_line_end": 0,
+        "value_split_after_hyphen": 0,
+        "dash_char_in_command": 0,
+        "curly_quote_in_command": 0,
+        "invisible_chars": 0
+      },
+      "status": "PASS",
+      "examples": {}
+    },
+    "aws_04": {
+      "counts": {
+        "flag_split_at_line_end": 0,
+        "value_split_after_hyphen": 0,
+        "dash_char_in_command": 0,
+        "curly_quote_in_command": 0,
+        "invisible_chars": 0
+      },
+      "status": "PASS",
+      "examples": {}
+    }
+  },
+  "check2_named_command_probes": [
+    {
+      "doc": "ubuntu_01",
+      "command": "sudo ufw allow <port>",
+      "occurrences": 4,
+      "status": "OK"
+    },
+    {
+      "doc": "ubuntu_01",
+      "command": "sudo netplan apply",
+      "occurrences": 3,
+      "status": "OK"
+    },
+    {
+      "doc": "ubuntu_01",
+      "command": "systemctl restart/start/status ssh",
+      "occurrences": 4,
+      "status": "OK"
+    },
+    {
+      "doc": "ubuntu_01",
+      "command": "ssh -v / ssh -c (client flags)",
+      "occurrences": 11,
+      "status": "OK"
+    },
+    {
+      "doc": "aws_04",
+      "command": "aws ec2 describe-instance-status",
+      "occurrences": 9,
+      "status": "OK"
+    },
+    {
+      "doc": "aws_04",
+      "command": "aws ec2 get-console-output",
+      "occurrences": 2,
+      "status": "OK"
+    },
+    {
+      "doc": "aws_04",
+      "command": "aws ec2 attach-volume --volume-id",
+      "occurrences": 2,
+      "status": "OK"
+    },
+    {
+      "doc": "aws_04",
+      "command": "--instance-id flag",
+      "occurrences": 114,
+      "status": "OK"
+    },
+    {
+      "doc": "aws_03",
+      "command": "aws ec2 create-client-vpn-... / authorize-client-vpn-ingress",
+      "occurrences": 12,
+      "status": "OK"
+    }
+  ],
+  "check3_reproducibility": {
+    "status": "IDENTICAL",
+    "sha256": {
+      "aws_01.txt": "f91659a5fd5d59a3fa4c2149aabc3ff05183f9b53b2f604ed9853e4a4d7b11a6",
+      "aws_02.txt": "81aa12d103392510d9d44fe52e38a002be08d0bbf88126453da083854e2d5ab0",
+      "aws_03.txt": "85518edf21137c28d9af3a1bdc834c412d4ae77be4b598e750a13f653084ebf9",
+      "aws_04.txt": "175b648de2bfd9ec03036622ec8a8cc1c67d8921ef49cfc5c9015dc8a8f8b605",
+      "ms_01.txt": "8e8605a6489d3e6ba4572d94660f24c714ec598400d1ee7b52fe2de378a8164b",
+      "ms_02.txt": "3d77b685aa395ed46e4ec578630a5e512f856b3b4bb168064cdaf3ae775fdeee",
+      "ubuntu_01.txt": "c848466936599439bfdf6bff5f9756dee51c44320556404c372a24241671161c"
+    }
+  },
+  "check3_page_index_present": true
+}

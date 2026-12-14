@@ -1,0 +1,362 @@
+﻿pair_id,doc_id,pages,instruction,response,verdict,error_type,reviewer,reviewer_note
+aws_01_c0057_p0,aws_01,127-129,How do I check if my AWS Enterprise Support plan is still active?,"1. Log into the AWS Management Console.
+2. Click on the bell icon in the top navigation bar.
+3. Select Notification center from the dropdown menu.
+4. In the navigation pane, click on Notification configuration.
+5. Choose the event rule that corresponds to Support Plan Promotion Expiration.
+6. Review the regions where notifications are configured.
+7. Check the delivery channels selected for receiving notifications.
+8. View notifications by clicking the bell icon in the AWS Management Console navigation bar.",,,,
+aws_01_c0216_p0,aws_01,517-520,I'm getting yellow alerts on my DB clusters. What should I do?,"1. Check the alert criteria for DB clusters with heterogeneous parameter groups.
+2. Associate the DB instance with the DB parameter group associated with the writer instance in your DB cluster.
+3. Review the recommended action and execute it.
+4. Monitor the status to ensure the issue is resolved.",,,,
+aws_01_c0241_p0,aws_01,582-584,How do I create an IAM role for the AWS Support App?,"1. Sign in to the AWS Management Console and open the IAM console at https://console.aws.amazon.com/iam/.
+2. In the navigation pane, choose Roles, and then choose Create role.
+3. For Select trusted entity, choose AWS service.
+4. Choose AWS Support App.
+5. Choose Next: Permissions.
+6. Enter the policy name. You can choose the AWS managed policy or choose a customer managed policy that you created, such as AWSSupportAppRolePolicy. Then select the check box next to the policy.
+7. Choose Next: Tags.
+8. (Optional) You can use tags as key-value pairs to add metadata to the role.
+9. Choose Next: Review.
+10. For Role name, enter a name, such as AWSSupportAppRole.
+11. (Optional) For Role description, enter a description for the role.",,,,
+aws_01_c0264_p0,aws_01,637-640,How do I create a support permit for a specific AWS RDS cluster?,"1. Sign in to the AWS Support Center Console.
+2. In the navigation pane, choose Support authorization.
+3. In the Pending access requests section, find the request for the specific RDS cluster.
+4. Choose Manage support access.
+5. Create a new support permit covering the required actions and resources.
+6. Submit the support permit.",,,,
+aws_01_c0270_p0,aws_01,649-651,How do I list all my support permits in AWS Support Center?,"1. Sign in to the AWS Support Center Console.
+2. In the navigation pane, choose Support authorization.
+3. In the Granted access section, use the ListSupportPermits command with the appropriate flag.
+   aws supportauthz list-support-permits --support-permit-statuses '[""ACTIVE""]'
+4. Review the results displayed on the console or the output of the command.",,,,
+aws_01_c0270_p1,aws_01,649-651,What should I do if I need to revoke a support permit?,"1. Sign in to the AWS Support Center Console.
+2. In the navigation pane, choose Support authorization.
+3. In the Granted access section, locate the support permit you wish to revoke.
+4. Select the support permit and choose the Revoke access option.
+5. Confirm the action as prompted.",,,,
+aws_01_c0270_p3,aws_01,649-651,How do I check the status of a specific support permit using the AWS CLI?,"1. Sign in to the AWS Management Console and open the AWS Support Center.
+2. In the navigation pane, choose Support authorization.
+3. Identify the support permit by name or ARN.
+4. Use the GetSupportPermit command with the support permit identifier.
+   aws supportauthz get-support-permit --support-permit-identifier ""AuroraDBPermit""
+5. Review the output for the status, creation date, and other details.",,,,
+aws_02_c0014_p1,aws_02,44-47,"What should I do if I encounter the error ""StackSet is not empty"" or ""StackSet already exists"" when enabling trusted access?","1. Choose Turn off trusted access.
+2. Wait until you see a banner at the top of the screen indicating that the operation was successful.
+3. Choose Turn on trusted access.",,,,
+aws_02_c0014_p3,aws_02,44-47,What steps are involved in disabling trusted access in Reachability Analyzer?,"1. Sign in to the management account.
+2. Open the Network Manager console at https://console.aws.amazon.com/networkmanager/home.
+3. From the navigation pane, choose Reachability Analyzer, Settings.
+4. For Trusted Access, choose Turn off trusted access.
+5. Do not close or navigate away from this page until you see a success notification indicating that trusted access is turned off.",,,,
+aws_03_c0021_p0,aws_03,45-47,How do I add a rule to allow traffic from the Client VPN endpoint security group to my resource?,"1. Open the Amazon VPC console at https://console.aws.amazon.com/vpc/.
+2. In the navigation pane, choose Security Groups.
+3. Choose the security group associated with your resource or application, then choose Actions, Edit inbound rules.
+4. Choose Add rule.
+5. For Type, select All traffic. Or, for restricted access, choose a specific type of traffic.
+6. For Source, enter the ID of the security group associated with the Client VPN endpoint.
+7. Choose Save rules.",,,,
+aws_03_c0040_p0,aws_03,87-89,I'm trying to revoke a client certificate and generate a CRL. Can you guide me through the process?,"1. Open a command prompt.
+2. Navigate to the EasyRSA-3.x.x directory.
+3. Run the EasyRSA-Start.bat file.
+4. In the EasyRSA shell, revoke the client certificate.
+5. Generate the client revocation list.
+6. The CRL will be located at c:\Users\windows\EasyRSA-3.x.x\pki\crl.pem",,,,
+aws_03_c0045_p3,aws_03,97-99,What steps should I take if I encounter issues with IPv6 Client Route Enforcement on a Windows client?,"1. Use the `netsh interface ipv6 show route` command to view the IPv6 routing table.
+2. Check for any conflicting routes.
+3. Ensure your ISP supports IPv6.
+4. Review client logs for error messages related to IPv6 Client Route Enforcement.
+5. Contact AWS Support if issues persist.",,,,
+aws_03_c0068_p2,aws_03,141-143,What steps should I follow to remove a policy from an AWS Client VPN endpoint?,"1. Use the `aws ec2 modify-client-vpn-endpoint-authorization-policy` command with the `--shadow-mode disabled` flag.
+2. Specify the client-vpn-endpoint-id of the endpoint you wish to modify.
+3. Confirm the removal of the policy with the `get-client-vpn-endpoint-authorization-policy` command.
+4. Remove the trust provider from the endpoint's device posture options.
+5. Have users download the client configuration again and re-import the profile.
+6. Ensure the device posture configuration is no longer present.",,,,
+aws_03_c0092_p1,aws_03,189-191,I'm having trouble accessing a peered VPC through the Client VPN. How should I proceed?,"1. Add an authorization rule for the IPv4 CIDR range of the peered VPC in the Client VPN endpoint.
+2. Ensure that the route table for the associated subnets includes a route entry pointing to the peered VPC.
+3. Verify that the route table has a route entry for the gateway VPC endpoint if you need access to Amazon S3.
+4. Test connectivity to the peered VPC by pinging an IP address within the peered VPC.",,,,
+aws_03_c0097_p2,aws_03,198-201,How can I verify the bandwidth limit for a Client VPN endpoint using the AWS CLI?,"1. Start the server-side iperf3 test:
+   sudo iperf3 -s -V
+2. On the client side, initiate a bandwidth test:
+   sudo iperf -c server IP address -p port -w 512k -P 60
+3. Analyze the output to confirm the bandwidth limit meets the minimum requirement of 10 Mbps per user connection.",,,,
+aws_04_c0114_p1,aws_04,276-278,What steps should I take to check for unauthorized public SSH keys on my instance?,"1. Find the authorized_keys files: `[ec2-user ~]$ sudo find / -name ""authorized_keys"" -print -exec cat {} \;`
+2. Review the contents of the authorized_keys files to identify any unexpected public keys.",,,,
+aws_04_c0121_p3,aws_04,291-294,How do I check the current state and criteria of the Allowed AMIs in the AWS Management Console?,"1. Open the Amazon EC2 console at https://console.aws.amazon.com/ec2/.
+2. In the navigation pane, choose Dashboard.
+3. On the Account attributes card, under Settings, choose Allowed AMIs.
+4. On the Allowed AMIs tab, Allowed AMIs settings is set to Enabled, Disabled, or Audit mode.
+5. If the state of Allowed AMIs is either Enabled or Audit mode, AMI criteria will display the AMI criteria in JSON format.",,,,
+aws_04_c0142_p3,aws_04,341-344,How can I check the status of the image organization path stamping feature in my AWS Regions?,"1. Enable trusted access for Amazon EC2 in AWS Organizations.
+   aws organizations enable-aws-service-access --service-principal organizations.ec2.amazonaws.com
+2. Turn on the integration in Amazon EC2.
+   aws ec2 enable-aws-organizations-management --features image-organization-path-stamping
+3. Check the feature state in a specific region.
+   aws ec2 get-aws-organizations-feature-state --feature image-organization-path-stamping",,,,
+aws_04_c0143_p0,aws_04,344-347,How do I enable image organization path stamping on my AWS EC2 instance?,"1. Open PowerShell.
+2. Run the command `Enable-EC2AwsOrganizationsFeature -Feature image-organization-path-stamping`.
+3. Confirm the feature is enabled by running `Get-EC2AwsOrganizationsFeatureState -Feature image-organization-path-stamping`.
+4. Verify the stamping is applied to new AMIs by creating a new AMI and checking its organization path.",,,,
+aws_04_c0187_p0,aws_04,432-435,What is the current default credit specification for T2 instances?,"1. Open the Amazon EC2 console at https://console.aws.amazon.com/ec2/.
+2. In the navigation pane, choose Dashboard.
+3. On the Account attributes card, under Settings, choose Default credit specification.
+4. Choose Manage.
+5. Click on the T2 instance family to view its default credit specification.",,,,
+aws_04_c0187_p1,aws_04,432-435,How do I set the default credit specification for T2 instances to unlimited?,"1. Open the Amazon EC2 console at https://console.aws.amazon.com/ec2/.
+2. In the navigation pane, choose Dashboard.
+3. On the Account attributes card, under Settings, choose Default credit specification.
+4. Choose Manage.
+5. Select Unlimited for the T2 instance family.
+6. Choose Update.",,,,
+aws_04_c0209_p2,aws_04,479-481,What's the difference between enabling and disabling SIP settings selectively?,"1. To enable all SIP settings, use the --mac-system-integrity-protection-status parameter with ""enabled"".
+2. To disable all SIP settings, use the --mac-system-integrity-protection-status parameter with ""disabled"".
+3. To specify a custom configuration that selectively enables or disables specific SIP settings, use both --mac-system-integrity-protection-status and --mac-system-integrity-protection-configuration parameters.
+4. For selective changes, provide a JSON string in the --mac-system-integrity-protection-configuration parameter to enable or disable individual SIP settings.",,,,
+aws_04_c0299_p0,aws_04,977-980,How do I change the number of vCPUs for an EC2 instance using the AWS Management Console?,"1. Open the Amazon EC2 console at https://console.aws.amazon.com/ec2/.
+2. In the left navigation pane, choose Instances. This opens the list of instances that are defined for the current AWS Region.
+3. Select the instance from the Instances list. Alternatively, you can select the instance link to open the instance detail page.
+4. If the instance is running, you must stop it before you proceed. Choose Stop instance from the Instance state menu.
+5. To change the vCPU configuration, choose Change CPU options from Instance settings in the Actions menu. This opens the Change CPU options page.
+6. Choose one of the following CPU options to change the configuration for your instance.
+   - Use default CPU options: Resets your instance to the default number of vCPUs for the instance type.
+   - Specify CPU options: Enables configuration of the number of vCPUs that are running on your instance.
+7. If you chose Specify CPU options, the Active vCPUs fields are displayed.
+   - Use the first selector to configure the number of threads for each CPU core. To disable simultaneous multithreading, choose 1.
+8. After making changes, choose Save to apply the new CPU options.",,,,
+aws_04_c0300_p2,aws_04,980-982,How can I disable simultaneous multithreading on an instance using PowerShell?,"1. Open a PowerShell window.
+2. Type `Edit-EC2InstanceCpuOption -InstanceId 'i-1234567890abcdef0' -CoreCount 8 -ThreadsPerCore 1` and press Enter.
+3. Wait for the operation to complete.
+4. Verify the change by running `Edit-EC2InstanceCpuOption -InstanceId 'i-1234567890abcdef0'`.",,,,
+aws_04_c0300_p3,aws_04,980-982,Can you guide me on how to increase the number of active vCPUs from 8 to 16 on an m6i.4xlarge instance?,"1. Open a PowerShell window.
+2. Type `Edit-EC2InstanceCpuOption -InstanceId 'i-1234567890abcdef0' -CoreCount 8 -ThreadsPerCore 2` and press Enter.
+3. Wait for the operation to complete.
+4. Verify the change by running `Edit-EC2InstanceCpuOption -InstanceId 'i-1234567890abcdef0'`.",,,,
+aws_04_c0548_p1,aws_04,1491-1493,What are the steps to create a launch template using the AWS CLI that references a Systems Manager parameter?,"1. Open a terminal window.
+2. Run the `aws ec2 create-launch-template` command.
+3. Enter a descriptive name for the launch template.
+4. Add a tag for the launch template, such as `purpose=production`.
+5. Provide the path to a JSON file that contains the instance configuration data.
+6. Set `ImageId` to the Systems Manager parameter name in the required format, e.g., `resolve:ssm:golden-ami`.
+7. Specify the instance type to launch, such as `m5.4xlarge`.
+8. Execute the command to create the launch template.",,,,
+aws_04_c0550_p1,aws_04,1496-1498,How do I modify a launch template version using PowerShell?,"1. Use the `New-EC2LaunchTemplateVersion` cmdlet.
+2. Specify `-LaunchTemplateId` as `lt-0abcd290751193123`.
+3. Set `-VersionDescription` to `WebVersion2`.
+4. Use `-SourceVersion` to reference an existing version, e.g., `1`.
+5. Define `-LaunchTemplateData` with the new parameters, such as `ImageId=ami-0abcdef1234567890`.
+6. Execute the cmdlet to modify the launch template version.",,,,
+aws_04_c0677_p2,aws_04,1747-1750,How can I enable simplified automatic recovery for an EC2 instance?,"1. Open the Amazon EC2 console at https://console.aws.amazon.com/ec2/.
+2. In the navigation pane, choose Instances.
+3. Select the instance, and then choose Actions, Instance settings, Change auto-recovery behavior.
+4. Choose Default (On), and then choose Save.",,,,
+aws_04_c0803_p1,aws_04,2095-2098,What steps should I follow to install the AMD driver on my Windows instance?,"1. Connect to your Windows instance and open a PowerShell window.
+2. Configure default credentials for the AWS Tools for Windows PowerShell on your Windows
+   instance.
+3. Set the key prefix according to your version of Windows:
+   • Windows 10 and Windows 11
+   $KeyPrefix = ""latest/AMD_GPU_WINDOWS10""
+   • Windows Server 2016
+   $KeyPrefix = ""archives""
+   • Windows Server 2019
+   $KeyPrefix = ""latest/AMD_GPU_WINDOWS_2K19"" # use ""archives"" for Windows Server
+   • Windows Server 2022
+   $KeyPrefix = ""latest/AMD_GPU_WINDOWS_2K22""
+4. Download the drivers from Amazon S3 to your desktop using the following PowerShell commands.
+   $Bucket = ""ec2-amd-windows-drivers""
+   $LocalPath = ""$home\Desktop\AMD""
+   $Objects = Get-S3Object -BucketName $Bucket -KeyPrefix $KeyPrefix -Region us-east-1
+   foreach ($Object in $Objects) {
+   $LocalFileName = $Object.Key
+   if ($LocalFileName -ne '' -and $Object.Size -ne 0) {
+   $LocalFilePath = Join-Path $LocalPath $LocalFileName
+   Copy-S3Object -BucketName $Bucket -Key $Object.Key -LocalFile $LocalFilePath -Region us-east-1
+   }
+   }
+5. Extract the downloaded file.
+   $ tar -xzf amdgpu-pro-*rhel*.tar.gz
+6. Install the amdgpu-install package.
+   $ cd rhel_7/version/x86_64/a/
+   $ sudo yum install -y ./amdgpu-install-*.el7.noarch.rpm
+7. Edit /etc/yum.repos.d/amdgpu.repo and set baseurl to the extracted x86_64 directory.
+8. Edit /etc/yum.repos.d/amdgpu-proprietary.repo and set baseurl to the same directory.
+9. Edit /etc/yum.repos.d/rocm.repo and set baseurl to the same directory.
+10. Install the AMD GPU driver for Amazon Linux 2.
+    $ sudo amdgpu-install --usecase=workstation --vulkan=pro --accept-eula -y
+11. Reboot the instance.
+    $ sudo reboot
+12. Confirm that the driver is functional.
+    $ sudo dmesg | grep amdgpu
+Initialize the AMD GPU",,,,
+aws_04_c0864_p0,aws_04,2236-2239,How do I check the version of EC2Launch v2 installed on my Windows instance?,"1. Launch an instance from your AMI and connect to it.
+2. Open PowerShell and run the following command to verify the installed version of EC2Launch v2:
+   & ""C:\Program Files\Amazon\EC2Launch\EC2Launch.exe"" version
+3. Note the output which shows the version number of EC2Launch v2.",,,,
+aws_04_c0956_p2,aws_04,2452-2454,How do I confirm that the security groups are correctly configured for both the EC2 instance and the RDS database?,"1. Open the Amazon RDS console at https://console.aws.amazon.com/rds/.
+2. In the navigation page, choose Databases.
+3. Choose the RDS database that you created for this tutorial.
+4. On the Connectivity & security tab, under Security, VPC security groups, verify that a security group called rds-ec2-x is displayed.
+5. Choose the rds-ec2-x security group. The Security Groups screen in the EC2 console opens.
+6. Choose the Inbound rules tab.
+7. Verify that the following security group rule exists, as follows:
+   - Type: MYSQL/Aurora
+   - Port range: 3306
+   - Source: sg-0987654321example / ec2-rds-x – This is the security group that is assigned to the EC2 instance that you verified in the preceding steps.
+   - Description: Rule to allow connections from EC2 instances with sg-1234567890example attached
+8. Open the Amazon EC2 console at https://console.aws.amazon.com/ec2/.
+9. In the navigation pane, choose Instances.
+10. Choose the EC2 instance that you selected to connect to the RDS database in the previous task, and choose the Security tab.
+11. Under Security details, Security groups, verify that a security group called ec2-rds-x is in the list.",,,,
+aws_04_c1037_p0,aws_04,2640-2642,How do I create an EventBridge rule to trigger a Lambda function when an instance in an EC2 Fleet changes state?,"1. Open the Amazon EventBridge console at https://console.aws.amazon.com/events/.
+2. Choose Create rule.
+3. For Define rule detail, do the following:
+   a. Enter a Name for the rule, and, optionally, a description.
+   b. For Event bus, choose default.
+   c. For Rule type, choose Rule with an event pattern.
+   d. Choose Next.
+4. For Build event pattern, do the following:
+   a. For Event source, choose AWS services.
+   b. For AWS Service, choose EC2 Fleet.
+   c. For Event type, choose EC2 Fleet Instance Change.
+   d. Choose Edit pattern, and add ""detail"": {""sub-type"": [""launched""]} to match the example event pattern.
+5. For Select target(s), do the following:
+   a. For Target types, choose AWS service.
+   b. For Select a target, choose SNS topic to send an email, text message, or mobile push notification when the event occurs.
+   c. For Topic, choose Lambda function, and for Function, choose the function that you created to respond when the event occurs.
+6. Choose Next.
+7. Review and complete the rule creation process.",,,,
+aws_04_c1081_p0,aws_04,2749-2752,How do I assign an IPv6 address to an instance launched with the AWS CLI?,"1. Open a terminal or command prompt.
+2. Run the following command to assign an IPv6 address manually:
+   aws ec2 assign-ipv6-addresses --network-interface-id eni-1234567890abcdef0 --ipv6-addresses 2001:db8::1234:5678:1.2.3.4 2001:db8::1234:5678:5.6.7.8
+3. To let Amazon EC2 choose the IPv6 address, use the --ipv6-address-count option instead:
+   aws ec2 assign-ipv6-addresses --network-interface-id eni-1234567890abcdef0 --ipv6-address-count 2
+4. View the IPv6 addresses using the describe-instances command:
+   aws ec2 describe-instances --instance-ids i-1234567890abcdef0 --query ""Reservations[*].Instances[].Ipv6Address"" --output text",,,,
+aws_04_c1090_p0,aws_04,2770-2773,I want to check the current hostname type and DNS names for an instance.,"1. Open the Amazon EC2 console at https://console.aws.amazon.com/ec2/.
+2. In the navigation pane, choose Instances.
+3. Select the checkbox for the instance.
+4. On the Network tab, under Hostname and DNS, find the following:
+   • Public hostname type
+   • Public DNS
+   • IPv4-only IP based name
+   • IPv6-only - IP based name
+   • Dualstack - IP based name",,,,
+aws_04_c1109_p1,aws_04,2809-2812,What are the steps to associate an Elastic IP address with an instance using the AWS CLI?,"1. Use the `associate-address` command to link the Elastic IP address to an instance.
+2. Specify the instance ID and the allocation ID of the Elastic IP address using the `--instance-id` and `--allocation-id` flags respectively.
+3. Execute the command to associate the Elastic IP address with the instance.",,,,
+aws_04_c1113_p1,aws_04,2817-2820,What is the process to release an Elastic IP address?,"1. Open the Amazon EC2 console at https://console.aws.amazon.com/ec2/.
+2. In the navigation pane, choose Elastic IPs.
+3. Select the Elastic IP address you wish to release and choose Actions, Release Elastic IP addresses.
+4. Choose Release.",,,,
+aws_04_c1388_p1,aws_04,3539-3541,I need to add an instance store volume to my Linux instance. Can you guide me through the process?,"1. Connect to your Linux instance using an SSH client.
+2. Use the `df -h` command to view the volumes that are formatted and mounted.
+3. Use the `lsblk` command to view any volumes that were mapped at launch but not formatted and mounted.
+4. Create a file system on the device using the `mkfs -t xfs` command.
+5. Create a directory on which to mount the device using the `mkdir` command.
+6. Mount the device on the newly created directory using the `mount` command.
+7. Verify the mount by checking the filesystem usage with `df -h`.
+8. You can now use the new instance store volume as needed.",,,,
+aws_04_c1520_p1,aws_04,3824-3827,What is the process to display DiskWriteBytes for instances in an Auto Scaling group using the AWS CLI?,"1. Open a terminal.
+2. Run the following command:
+   ```
+   aws cloudwatch get-metric-statistics --namespace AWS/EC2 --metric-name DiskWriteBytes --period 3600 --statistics ""Sum"" ""SampleCount"" --dimensions Name=AutoScalingGroupName,Value=my-asg --start-time 2022-10-16T23:18:00 --end-time 2022-10-18T23:18:00
+   ```
+3. Review the output for the sum of DiskWriteBytes.",,,,
+aws_04_c1520_p2,aws_04,3824-3827,How can I retrieve average CPU utilization across all EC2 instances using the AWS CLI?,"1. Open a terminal.
+2. Run the following command:
+   ```
+   aws cloudwatch get-metric-statistics \
+       --namespace AWS/EC2 \
+       --metric-name CPUUtilization \
+       --period 3600  --statistics ""Average"" ""SampleCount"" \
+       --start-time 2022-10-11T23:18:00 \
+       --end-time 2022-10-12T23:18:00
+   ```
+3. Examine the output for the average CPU utilization.",,,,
+aws_04_c1556_p0,aws_04,3907-3909,"I'm trying to connect to my EC2 instance via SSH but I keep getting ""Permission denied (publickey)"". What should I do?","1. Check the permissions of the .ssh directory and authorized_keys file.
+2. Adjust the permissions to 700 for the .ssh directory and 600 for the authorized_keys file.
+3. Attempt to connect again using the correct private key file.
+4. If the issue persists, verify that the correct public key is being used for authentication.
+5. If you're connecting from Windows, ensure that the private key file has the correct permissions.
+6. Run the command to reset and remove explicit permissions for the .pem file.
+7. Grant Read permissions to the current user for the .pem file.
+8. Try connecting again after making these changes.",,,,
+ms_01_c0003_p0,ms_01,8-12,I'm having trouble connecting to the internet. What should I check first?,"1. Open Network and Sharing Center by clicking the Windows logo in the bottom left corner, then selecting Network and Sharing Center.
+2. Click on Manage network connections.
+3. Right-click on your network connection and select Status.
+4. If prompted, enter your administrator password.
+5. Check if the connection is working normally by looking for the time clock to the right of Duration. If it's not counting, click Diagnose and follow the prompts.",,,,
+ms_02_c0023_p2,ms_02,48-50,How do I create a backup of my base station settings?,"1. Open the Base Station Management Tool.
+2. Click Management.
+3. On the Management menu, click Back Up and Restore.
+4. Click Back Up Settings.
+5. If prompted, choose to save the file rather than open it.
+6. Name the file (e.g., Config.bin) and specify the folder where you want to save it.
+7. Click Save.",,,,
+ms_02_c0023_p3,ms_02,48-50,"If I want to change the base station password, what steps should I follow?","1. Open the Base Station Management Tool.
+2. Click Management.
+3. On the Management menu, click Back Up and Restore.
+4. Click Back Up Settings.
+5. If prompted, choose to save the file rather than open it.
+6. Name the file (e.g., Config.bin) and specify the folder where you want to save it.
+7. Click Save.
+8. To change the password, go through the setup wizard or modify settings directly in the Base Station Management Tool.",,,,
+ms_02_c0034_p2,ms_02,65-66,How do I find the IP address of the computer that will host the virtual DMZ?,"1. Open the Base Station Management Tool.
+2. Go to the Home page.
+3. Look at the DHCP client list to find the IP address assigned to the computer that will host the virtual DMZ.",,,,
+ms_02_c0037_p0,ms_02,70-71,I'm trying to set up my broadband networking but the wizard won't start. What should I do?,"1. Ensure your computer meets the minimum system requirements for the Microsoft Broadband Networking Wired Base Station.
+2. Check that your Ethernet cables are properly connected and not damaged.
+3. Verify that your Ethernet cable is straight-through and not crossed-over.
+4. Confirm that your base station is plugged into a functioning power outlet.
+5. Restart your computer and try running the Setup Wizard again.",,,,
+ubuntu_01_c0096_p0,ubuntu_01,158-159,How do I create a private key and self-signed CA certificate for my LDAP server?,"1. Install required packages: `sudo apt install gnutls-bin ssl-cert`
+2. Generate a private key for the CA: `sudo certtool --generate-privkey --bits 4096 --outfile /etc/ssl/private/mycakey.pem`
+3. Create CA information file: `/etc/ssl/ca.info` with details like `cn = Example Company`, `ca`, etc.
+4. Generate self-signed CA certificate: `sudo certtool --generate-self-signed --load-privkey /etc/ssl/private/mycakey.pem --template /etc/ssl/ca.info --outfile /usr/local/share/ca-certificates/mycacert.crt`
+5. Run `update-ca-certificates` to add the new CA certificate to trusted CAs: `sudo update-ca-certificates`",,,,
+ubuntu_01_c0144_p0,ubuntu_01,212-213,How do I check the number of NTS connections established by my chrony server?,"1. Run the command `sudo chronyc -N serverstats`.
+2. Look for the line ""NTS-KE connections accepted: [number]"" in the output.
+3. The number represents the count of NTS connections accepted.",,,,
+ubuntu_01_c0166_p3,ubuntu_01,237-239,How do I add a new user for SMTP-AUTH with SASL in Exim4 on my Ubuntu Server?,"1. Run `sudo /usr/share/doc/exim4-base/examples/exim-adduser` to add a new user for SMTP-AUTH with SASL.
+2. Follow the prompts to enter the username and password for the new user.
+3. After adding the user, protect the password file with `sudo chown root:Debian-exim /etc/exim4/passwd` and `sudo chmod 640 /etc/exim4/passwd`.
+4. Update the Exim4 configuration with `sudo update-exim4.conf`.
+5. Restart the Exim4 service with `sudo systemctl restart exim4.service`.",,,,
+ubuntu_01_c0267_p0,ubuntu_01,358-359,How do I configure SSH to use smart card authentication?,"1. Edit the SSH server configuration file `/etc/ssh/sshd_config` and uncomment the `PubkeyAuthentication` line by removing the leading `#`.
+2. Restart the SSH service with `sudo systemctl restart sshd`.
+3. Generate the public key from the smart card using `ssh-keygen -D /usr/lib/x86_64-linux-gnu/opensc-pkcs11.so > smartcard.pub`.
+4. Copy the generated public key to the server using `ssh-copy-id -f -i smartcard.pub ubuntu@server-2`.
+5. Ensure the smart card is properly inserted and the correct user is logged in on the client.",,,,
+ubuntu_01_c0330_p0,ubuntu_01,430-432,I want to monitor the disk space on my server02. How do I set up the NRPE check?,"1. On server01, add the service check to `/etc/nagios3/conf.d/server02.cfg`:
+   ```text
+   define service {
+   use
+   generic-service
+   host_name
+   server02
+   service_description
+   nrpe-disk
+   check_command
+   check_nrpe_1arg!check_all_disks!172.18.100.101
+   }
+   ```
+2. On server02, edit `/etc/nagios/nrpe.cfg` and change:
+   ```ini
+   allowed_hosts=172.18.100.100
+   ```
+   Then add:
+   ```
+   command[check_all_disks]=/usr/lib/nagios/plugins/check_disk -w 20% -c 10%
+   ```
+3. Restart the nagios-nrpe-server service on server02:
+   ```sh
+   sudo systemctl restart nagios-nrpe-server.service
+   ```
+4. Restart the Nagios service on server01:
+   ```sh
+   sudo systemctl restart nagios3.service
+   ```",,,,
