@@ -2040,3 +2040,1275 @@ aws_04_c1006_p3,aws_04,ungrounded_number,What PowerShell cmdlet should I use to 
 2. Use the `Get-EC2FleetList` cmdlet with the `-FleetId` parameter set to your fleet ID.
 3. For example: `Get-EC2FleetList -FleetId fleet-12345678-90ab-cdef-0123-456789abcdef`.
 4. This will display information about your EC2 Fleet."
+aws_04_c1046_p0,aws_04,ungrounded_command,How do I create a Capacity Reservation in us-east-1a?,"1. Run the following command to create a Capacity Reservation in us-east-1a:
+   ```bash
+   aws ec2 create-capacity-reservation \
+       --availability-zone us-east-1a \
+       --instance-type c5.xlarge \
+       --instance-platform Linux/UNIX \
+       --instance-count 3 \
+       --instance-match-criteria targeted
+   ```
+2. To get the Capacity Reservation ID, check the output for the `CapacityReservationId`."
+aws_04_c1046_p1,aws_04,ungrounded_command,What is the next step after creating a Capacity Reservation in us-east-1a?,"1. After creating a Capacity Reservation in us-east-1a, proceed to create a Capacity Reservation resource group.
+2. Use the `create-group` command to create a resource group named `my-cr-group`:
+   ```bash
+   aws resource-groups create-group \
+       --name my-cr-group \
+       --configuration '{""Type"":""AWS::EC2::CapacityReservationPool""}'
+   ```"
+aws_04_c1046_p2,aws_04,ungrounded_command,How do I add the Capacity Reservations to the resource group?,"1. Use the `group-resources` command to add the Capacity Reservations to the resource group `my-cr-group`.
+2. Provide the ARNs of the Capacity Reservations created earlier:
+   ```bash
+   aws resource-groups group-resources \
+       --group my-cr-group \
+       --resource-arns \
+         arn:aws:ec2:us-east-1:123456789012:capacity-reservation/cr-1234567890abcdef1 \
+         arn:aws:ec2:us-east-1:123456789012:capacity-reservation/cr-54321abcdef567890
+   ```"
+aws_04_c1046_p3,aws_04,ungrounded_command,How do I verify that the Capacity Reservations are added to the resource group?,"1. Use the `list-group-resources` command to view the resources in the resource group `my-cr-group`.
+2. The command should return the ARNs of the Capacity Reservations:
+   ```bash
+   aws resource-groups list-group-resources --group my-cr-group
+   ```"
+aws_04_c1046_p4,aws_04,ungrounded_number,How do I create a launch template that uses the Capacity Reservations?,"1. Use the `create-launch-template` command to create a launch template named `my-launch-template`.
+2. Specify the Capacity Reservations by referencing the resource group `my-cr-group`:
+   ```bash
+   aws ec2 create-launch-template \
+       --launch-template-name my-launch-template \
+       --launch-template-data '{""LaunchTemplateData"":{""InstanceType"":""c5.xlarge"",""ImageId"":""ami-0abcdef1234567890"",""InstanceMatchCriteria"":""TARGETED"",""CapacityReservationSpecification"":{""CapacityReservationResourceGroup"":{""ResourceGroupArn"":""arn:aws:resourcegroups:us-east-1:123456789012:group/my-cr-group""}}}}'
+   ```"
+aws_04_c1068_p0,aws_04,low_overlap,How do I launch an instance with a specific subnet in Amazon EC2?,"1. Open the Amazon EC2 console.
+2. In the navigation pane, choose Instances.
+3. Click Launch Instance.
+4. On the Select an Amazon Machine Image (AMI) page, choose an AMI.
+5. On the Configure Instance Details page, under Network & Security, choose a subnet.
+6. Review your selections and click Next: Storage.
+7. Click Next: Tags.
+8. Click Next: Security Groups."
+aws_04_c1068_p2,aws_04,low_overlap,How do I assign an Elastic IP address to an instance in Amazon EC2?,"1. Log in to the Amazon EC2 console.
+2. In the navigation pane, choose Elastic IPs.
+3. Click Allocate new address.
+4. In the Allocate new address dialog box, choose an option to associate the Elastic IP address with an existing instance or a new one.
+5. Click Allocate.
+6. Once allocated, find the Elastic IP address in the list and click Actions > Associate Address.
+7. Select the instance or network interface to associate the Elastic IP address with.
+8. Click Associate."
+aws_04_c1068_p3,aws_04,low_overlap,How can I configure an instance to receive a public IP address in Amazon EC2?,"1. Open the Amazon EC2 console.
+2. In the navigation pane, choose Instances.
+3. Select the instance you want to modify.
+4. Click Edit.
+5. Under Network & Security, choose a subnet that allows public IP addresses.
+6. Under Public IP, choose Assign public IP.
+7. Click Save changes."
+aws_04_c1081_p2,aws_04,ungrounded_flag_or_path,How do I check if my instance supports IPv6 addresses?,"1. Open a terminal or command prompt.
+2. Run the following command to check if the instance supports IPv6 addresses:
+   aws ec2 describe-instance-attribute --instance-id i-1234567890abcdef0 --attribute ipv6-info
+3. Look for the ""Ipv6Addresses"" attribute in the output. If it's present, the instance supports IPv6.
+4. Alternatively, you can check the instance type in the AWS Management Console under the instance details page."
+aws_04_c1090_p2,aws_04,response_length,What PowerShell command should I use to get the hostname type and DNS names of a network interface?,"1. Open PowerShell.
+2. Use the following command:
+   (Get-EC2NetworkInterface -NetworkInterfaceId eni-1234567890abcdef0).PublicIpDnsNameOptions
+3. This will display the DNS hostname type and other related DNS names."
+aws_04_c1109_p3,aws_04,ungrounded_command,Can you guide me through the process of disassociating an Elastic IP address using the AWS CLI?,"1. Use the `disassociate-address` command to remove the association between the Elastic IP address and an instance or network interface.
+2. Specify the instance ID or the network interface ID along with the allocation ID of the Elastic IP address.
+3. Execute the command to disassociate the Elastic IP address."
+aws_04_c1113_p2,aws_04,response_length,How do I approve an Elastic IP address transfer using PowerShell?,"1. Open PowerShell.
+2. Use the following command to approve the Elastic IP transfer:
+   ```powershell
+   Approve-EC2AddressTransfer -Address 100.21.184.216
+   ```
+3. Confirm the action by running the command."
+aws_04_c1113_p3,aws_04,ungrounded_command,How can I recover an Elastic IP address that was released?,"1. Open the AWS CLI.
+2. Use the following command to recover the Elastic IP address:
+   ```bash
+   aws ec2 allocate-address --domain vpc --address 203.0.113.3
+   ```
+3. Confirm the recovery by running the command."
+aws_04_c1126_p0,aws_04,low_overlap,How do I modify the idle connection tracking timeouts for a network interface?,"1. Open a terminal or command prompt.
+2. Use the `aws ec2 modify-network-interface-attribute` command with the appropriate parameters.
+3. For TCP established timeout, set `TcpEstablishedTimeout` to the desired value.
+4. For UDP timeout, set `UdpTimeout` to the desired value.
+5. For UDP stream timeout, set `UdpStreamTimeout` to the desired value.
+6. Replace `eni-1234567890abcdef0` with your actual network interface ID.
+7. Run the command and verify the changes by checking the network interface attributes again.
+8. ### END"
+aws_04_c1126_p1,aws_04,low_overlap,What are the steps to enable source/destination checking for a network interface?,"1. Open a terminal or command prompt.
+2. Use the `aws ec2 modify-network-interface-attribute` command with the appropriate parameters.
+3. Set `SourceDestCheck` to `true`.
+4. Replace `eni-1234567890abcdef0` with your actual network interface ID.
+5. Run the command and verify the changes by checking the network interface attributes again.
+6. ### END"
+aws_04_c1126_p2,aws_04,ungrounded_command,How can I change the termination behavior of a network interface?,"1. Open a terminal or command prompt.
+2. Use the `aws ec2 modify-network-interface-attribute` command with the appropriate parameters.
+3. Set `Attachment.DeleteOnTermination` to `false`.
+4. Replace `eni-attach-43348162abEXAMPLE` with your actual attachment ID.
+5. Run the command and verify the changes by checking the network interface attributes again.
+6. ### END"
+aws_04_c1126_p3,aws_04,low_overlap,Can you guide me on how to modify the description of a network interface?,"1. Open a terminal or command prompt.
+2. Use the `aws ec2 modify-network-interface-attribute` command with the appropriate parameters.
+3. Set `Description` to the new description.
+4. Replace `eni-1234567890abcdef0` with your actual network interface ID.
+5. Run the command and verify the changes by checking the network interface attributes again.
+6. ### END"
+aws_04_c1138_p1,aws_04,ungrounded_command,What should I do if I want to change the bandwidth weighting for an instance that's already running?,"1. Stop the instance from the EC2 console.
+2. Once the instance is in the Stopped state, use the ModifyInstanceAttribute command.
+3. Specify the --network-performance-options BandwidthWeighting parameter with the desired value.
+4. For example: `aws ec2 modify-instance-attribute --instance-id i-1234567890abcdef0 --network-performance-options BandwidthWeighting=vpc-1`
+5. Start the instance again after making the changes."
+aws_04_c1138_p3,aws_04,ungrounded_command,Can I configure bandwidth weighting for an instance using PowerShell?,"1. Open a PowerShell session.
+2. Use the New-EC2Instance cmdlet to launch an instance.
+3. Add the --network-performance-options BandwidthWeighting parameter with the desired value.
+4. For example: `New-EC2Instance -ImageId ami-0abcdef1234567890 -InstanceType t2.micro --network-performance-options BandwidthWeighting=vpc-1`
+5. Wait for the instance to be created."
+aws_04_c1159_p0,aws_04,low_overlap,How do I modify the ENA queue count for a specific network interface?,"1. Use the AWS CLI to describe the network interface and its attachment details.
+2. Identify the network interface ID and attachment ID.
+3. Modify the ENA queue count using the `modify-network-interface-attribute` command.
+4. Verify the changes by describing the network interface again."
+aws_04_c1159_p3,aws_04,response_length,How do I stop an instance before changing its instance type?,"1. Stop the instance using the AWS CLI.
+2. Verify the instance status to ensure it has stopped."
+aws_04_c1180_p0,aws_04,low_overlap,I'm trying to enable ENA Express on my network interface. Can you guide me through the process?,"1. Open the AWS Management Console and navigate to EC2 Dashboard.
+2. Select the network interface you want to attach to an instance, then click on the ""Actions"" dropdown and choose ""Modify"".
+3. In the Modify Network Interface Attribute section, add `EnaSrdEnabled=true` under the ""ENA SRD Specification"".
+4. Click ""Apply"" to save the changes.
+5. To verify that ENA Express is enabled, go back to the network interface details page and check the ""ENA SRD Enabled"" status."
+aws_04_c1200_p0,aws_04,ungrounded_number,How do I configure receive side scaling (RSS) for my Windows EC2 instance?,"1. Open PowerShell with administrative privileges.
+2. Run the command `Set-NetAdapterRSS -Name YourNetworkInterfaceName -QueueCount 8`.
+3. Ensure logical processors 0 and 1 are excluded by running `Set-NetAdapter -Name YourNetworkInterfaceName -DedicatedCpuAffinity 0,1`.
+4. Verify the configuration with `Get-NetAdapterRSS -Name YourNetworkInterfaceName`."
+aws_04_c1214_p0,aws_04,ungrounded_command,How do I add Open MPI 5 to my PATH environment variable?,"1. Run the following command to add Open MPI 5 to your PATH.
+   $ module load openmpi5
+2. To ensure it persists across sessions, add the command to your shell startup script.
+   For bash: Add `module load openmpi5` to /home/username/.bashrc.
+   For csh: Add `module load openmpi5` to /home/username/.cshrc.
+3. Save the file and exit the editor.
+4. Reload your shell configuration by running `source ~/.bashrc` or `source ~/.cshrc`."
+aws_04_c1214_p1,aws_04,ungrounded_command,What should I do if I want to remove Open MPI 5 from my PATH environment variable?,"1. Run the following command to remove Open MPI 5 from your PATH.
+   $ module unload openmpi5
+2. To ensure it persists across sessions, add the command to your shell startup script.
+   For bash: Add `module unload openmpi5` to /home/username/.bashrc.
+   For csh: Add `module unload openmpi5` to /home/username/.cshrc.
+3. Save the file and exit the editor.
+4. Reload your shell configuration by running `source ~/.bashrc` or `source ~/.cshrc`."
+aws_04_c1214_p2,aws_04,ungrounded_flag_or_path,How do I install Intel MPI if I plan to use it alongside Open MPI?,"1. Download the Intel MPI installation script from the Intel website.
+2. Visit the Intel website and choose the link for the Intel MPI Library for Linux Offline installer.
+3. Run the installation script with sudo permissions.
+   $ sudo bash installation_script_name.sh
+4. Choose Accept & install in the installer.
+5. Read the Intel Improvement Program and choose the appropriate option.
+6. Choose Begin Installation.
+7. When the installation completes, choose Close.
+8. Configure Intel MPI to use the Libfabric that ships with the EFA installer.
+   - For bash: Add `export I_MPI_OFI_LIBRARY_INTERNAL=0` to /home/username/.bashrc and /home/username/.bash_profile.
+   - For csh: Add `setenv I_MPI_OFI_LIBRARY_INTERNAL 0` to /home/username/.cshrc.
+9. Source the vars.sh script to set up the compiler environment.
+   - For bash: Add `source /opt/intel/oneapi/mpi/latest/env/vars.sh` to /home/username/.bashrc and /home/username/.bash_profile.
+   - For csh: Add `source /opt/intel/oneapi/mpi/latest/env/vars.csh` to /home/username/.cshrc."
+aws_04_c1214_p3,aws_04,ungrounded_flag_or_path,How do I configure Intel MPI to use the Libfabric that comes with the EFA installer?,"1. Set the environment variable to use the EFA Libfabric.
+   - For bash: Add `export I_MPI_OFI_PROVIDER=efa` to /home/username/.bashrc and /home/username/.bash_profile.
+   - For csh: Add `setenv I_MPI_OFI_PROVIDER efa` to /home/username/.cshrc.
+2. Ensure Intel MPI defaults to the EFA network stack if EFA is available.
+3. By default, Intel MPI uses its internal Libfabric. To switch to the EFA Libfabric, set the environment variable.
+   - For bash: Add `export I_MPI_OFI_PROVIDER=efa` to /home/username/.bashrc and /home/username/.bash_profile.
+   - For csh: Add `setenv I_MPI_OFI_PROVIDER efa` to /home/username/.cshrc.
+4. Verify the Libfabric provider used by Intel MPI.
+   - For bash: Add `export I_MPI_OFI_PROVIDER=efa` to /home/username/.bashrc and /home/username/.bash_profile.
+   - For csh: Add `setenv I_MPI_OFI_PROVIDER efa` to /home/username/.cshrc.
+5. Check the version of the Libfabric used by Intel MPI.
+   - For bash: Add `export I_MPI_OFI_PROVIDER=efa` to /home/username/.bashrc and /home/username/.bash_profile.
+   - For csh: Add `setenv I_MPI_OFI_PROVIDER efa` to /home/username/.cshrc."
+aws_04_c1226_p2,aws_04,response_length,"After installing EFA, my instance needs to be rebooted. How do I proceed?","1. Follow the note in Step 6: If the EFA installer prompts you to reboot the instance, do so.
+2. After rebooting, log back into the instance."
+aws_04_c1226_p3,aws_04,low_overlap,I want to check if EFA and NCCL are installed correctly. How do I do that?,"1. Navigate to the /opt directory: `cd /opt`.
+2. Run the `fi_info` command with the appropriate options: `$ fi_info -p efa -t FI_EP_RDM`.
+3. Verify that the output contains information about the Libfabric EFA interfaces."
+aws_04_c1235_p1,aws_04,response_length,What should I do if the EFA installer prompts me to reboot the instance after installation?,"1. Reboot the instance as prompted by the EFA installer.
+2. After rebooting, log back into the instance.
+3. Proceed with any remaining installation steps or configurations."
+aws_04_c1235_p2,aws_04,ungrounded_command,Where can I find instructions for installing NIXL on Amazon Linux 2023?,"1. Install the required dependencies for NIXL.
+   - Example: `$ sudo dnf install -y python3.11 python3.11-pip`
+2. Install NIXL using pip.
+   - Example: `$ pip3.11 install nixl`
+3. Navigate to your home directory.
+   - Example: `$ cd $HOME`
+4. Clone the official NIXL repository.
+   - Example: `$ sudo git clone https://github.com/ai-dynamo/nixl.git`
+5. Navigate into the local cloned repository.
+   - Example: `$ cd nixl`
+6. Build and install NIXL specifying the path to the Libfabric installation directory.
+   - Example: `$ sudo meson setup . nixl --prefix=/usr/local/nixl -Dlibfabric_path=/opt/amazon/efa`
+7. Build and install NIXL.
+   - Example: `$ cd nixl && sudo ninja && sudo ninja install`"
+aws_04_c1235_p3,aws_04,ungrounded_command,How do I install NIXL on Ubuntu 24.04?,"1. Install the required dependencies for NIXL.
+   - Example: `$ sudo apt install pip`
+2. Install NIXL using pip.
+   - Example: `$ pip install nixl`
+3. Navigate to your home directory.
+   - Example: `$ cd $HOME`
+4. Clone the official NIXL repository.
+   - Example: `$ sudo git clone https://github.com/ai-dynamo/nixl.git`
+5. Navigate into the local cloned repository.
+   - Example: `$ cd nixl`
+6. Build and install NIXL specifying the path to the Libfabric installation directory.
+   - Example: `$ sudo meson setup . nixl --prefix=/usr/local/nixl -Dlibfabric_path=/opt/amazon/efa`
+7. Build and install NIXL.
+   - Example: `$ cd nixl && sudo ninja && sudo ninja install`"
+aws_04_c1254_p0,aws_04,ungrounded_command,How do I troubleshoot an issue with my AWS EC2 instance where the NIC utilization is high?,"1. Check the current QP utilization on NIC 0 using `ibv_query_qp -qpn <qp_num>`.
+2. Review the logs for any specific error messages related to NIC utilization.
+3. Verify if there are any pending tasks or requests that could be causing high utilization.
+4. Adjust the NIC settings or increase the buffer sizes if necessary.
+5. Consider scaling up the instance type if the current one is consistently overutilized."
+aws_04_c1255_p0,aws_04,ungrounded_command,I'm having trouble with my AWS EC2 instance. The CQE processes have incorrect QP numbers. How can I verify and correct them?,"1. Check the current QP numbers by running `qpc -l`.
+2. Compare the output with the expected QP numbers for your setup.
+3. If discrepancies are found, update the QP numbers using `qpc -u qp_number`.
+4. Verify the updates with `qpc -l` again to ensure the numbers are correct."
+aws_04_c1317_p0,aws_04,low_overlap,How do I create a new security group and add inbound rules?,"1. Open the Amazon EC2 console.
+2. In the navigation pane, choose ""Security Groups"".
+3. Click ""Create Security Group"".
+4. Enter a name and description for the security group.
+5. In the ""VPC"" section, select the VPC to which you want to associate the security group.
+6. Choose ""Inbound Rules"" tab.
+7. Add an inbound rule by clicking ""Add Rule"".
+8. Select ""Custom TCP"" or another appropriate protocol, set the port range, and click ""Save""."
+aws_04_c1328_p0,aws_04,ungrounded_command,How do I attach an existing IAM role to an instance using the AWS CLI?,"1. Open a terminal window.
+2. Run the following command replacing `i-1234567890abcdef0` with your instance ID and `TestRole-1` with your IAM role name.
+```bash
+aws ec2 associate-iam-instance-profile \
+    --instance-id i-1234567890abcdef0 \
+    --iam-instance-profile Name=""TestRole-1""
+```"
+aws_04_c1328_p1,aws_04,ungrounded_command,What steps should I follow to modify the IAM role associated with an instance using the AWS CLI?,"1. Open a terminal window.
+2. Run the following command replacing `i-1234567890abcdef0` with your instance ID and `TestRole-2` with your new IAM role name.
+```bash
+aws ec2 associate-iam-instance-profile \
+    --instance-id i-1234567890abcdef0 \
+    --iam-instance-profile Name=""TestRole-2""
+```"
+aws_04_c1328_p2,aws_04,ungrounded_command,How do I replace an existing IAM role for an instance using the AWS CLI?,"1. Open a terminal window.
+2. First, find the association ID of the current IAM role using the following command:
+   ```bash
+   aws ec2 describe-iam-instance-profile-associations \
+       --filters Name=instance-id,Values=i-1234567890abcdef0 \
+       --query IamInstanceProfileAssociations.AssociationId
+   ```
+3. Then, replace the IAM role by running the following command:
+   ```bash
+   aws ec2 replace-iam-instance-profile-association \
+       --association-id iip-assoc-0044d817db6c0a4ba \
+       --iam-instance-profile Name=""TestRole-2""
+   ```"
+aws_04_c1328_p3,aws_04,response_length,How do I attach an existing IAM role to an instance using the PowerShell cmdlets?,"1. Open a PowerShell window.
+2. Use the following cmdlet to attach the IAM role:
+   ```powershell
+   Register-EC2IamInstanceProfile `
+       -InstanceId i-1234567890abcdef0 `
+       -IamInstanceProfile_Name TestRole-1
+   ```"
+aws_04_c1373_p0,aws_04,response_length,How do I launch an instance with a specific Windows AMI and instance type?,"1. Run `aws ec2 run-instances --image-id ami-0abcdef1234567890 --instance-type t2.micro --region us-west-2`.
+2. Ensure you replace `ami-0abcdef1234567890` with the correct AMI ID and `t2.micro` with the desired instance type."
+aws_04_c1373_p1,aws_04,ungrounded_command,What steps should I follow to disable memory integrity in a supported scenario?,"1. Connect to your instance via Remote Desktop Protocol (RDP) using an administrator account.
+2. Open Command Prompt by searching for ""cmd"" in the Start menu.
+3. Execute `gpedit.msc` to open Local Group Policy Editor.
+4. Navigate to `Computer Configuration > Administrative Templates > System > Device Guard`.
+5. Enable `Turn On Virtualization Based Security` and click `Edit`.
+6. Set `Virtualization Based Protection of Code Integrity` to `Disabled`.
+7. Click `Apply` to save changes.
+8. Reboot the instance to apply the changes."
+aws_04_c1373_p2,aws_04,ungrounded_command,How do I turn on Credential Guard after launching a Windows instance with a supported instance type and compatible AMI?,"1. Connect to your instance via Remote Desktop Protocol (RDP) using an administrator account.
+2. Open Command Prompt by searching for ""cmd"" in the Start menu.
+3. Execute `gpedit.msc` to open Local Group Policy Editor.
+4. Navigate to `Computer Configuration > Administrative Templates > System > Device Guard`.
+5. Enable `Turn On Virtualization Based Security` and click `Edit`.
+6. Set `Virtualization Based Protection of Code Integrity` to `Enabled`.
+7. Choose `Secure Boot and DMA Protection` for `Select Platform Security Level`.
+8. Set `Credential Guard Configuration` to `Enabled with UEFI lock`.
+9. Reboot the instance to apply the changes."
+aws_04_c1373_p3,aws_04,ungrounded_command,How do I ensure Credential Guard is turned on after launching a Windows instance with a supported instance type and compatible AMI?,"1. Connect to your instance via Remote Desktop Protocol (RDP) using an administrator account.
+2. Open Command Prompt by searching for ""cmd"" in the Start menu.
+3. Execute `gpedit.msc` to open Local Group Policy Editor.
+4. Navigate to `Computer Configuration > Administrative Templates > System > Device Guard`.
+5. Enable `Turn On Virtualization Based Security` and click `Edit`.
+6. Set `Virtualization Based Protection of Code Integrity` to `Enabled`.
+7. Choose `Secure Boot and DMA Protection` for `Select Platform Security Level`.
+8. Set `Credential Guard Configuration` to `Enabled with UEFI lock`.
+9. Reboot the instance to apply the changes."
+aws_04_c1388_p0,aws_04,low_overlap,I'm trying to connect to my Windows instance via Remote Desktop. How do I do that?,"1. Open the Start menu and search for ""Remote Desktop Connection"".
+2. Click on ""Remote Desktop Connection"" to start the application.
+3. In the ""Computer"" field, enter the IP address or DNS name of your Windows instance.
+4. Click ""Options"" and ensure that ""Show advanced options"" is checked.
+5. Under ""Connection security"", select ""Use RDP over HTTPS"" if available.
+6. Click ""OK"" to close the options window and then click ""Connect"".
+7. Enter your Windows username and password when prompted.
+8. Click ""Connect"" to establish the Remote Desktop session."
+aws_04_c1388_p3,aws_04,ungrounded_number,I'm having trouble connecting to my Windows instance via Remote Desktop. What could be the issue?,"1. Ensure that Remote Desktop is enabled on your Windows instance.
+2. Check the firewall settings to allow Remote Desktop traffic (usually port 3389).
+3. Verify that the Remote Desktop service is running on the instance.
+4. Confirm that the instance's public IP address is correct and accessible.
+5. Test the connection using a different Remote Desktop client or tool.
+6. Check the instance's network configuration to ensure it's not restricted.
+7. If still unable to connect, review the instance logs for any error messages.
+8. Contact AWS Support if the issue persists."
+aws_04_c1410_p0,aws_04,low_overlap,My instance is showing an error message about missing block device mappings. How do I fix this?,"1. Open the Amazon EC2 console.
+2. In the navigation pane, choose Instances.
+3. Select the instance that is causing the issue.
+4. Choose Actions > Instance Settings.
+5. Under Block Device Mappings, click Edit.
+6. Add the necessary mappings as described in the documentation.
+7. Click Save."
+aws_04_c1412_p0,aws_04,ungrounded_number,How do I add an ephemeral volume to an instance using PowerShell?,"1. Open PowerShell as Administrator.
+2. Define the new ephemeral block device mapping.
+3. Add the ephemeral volume to the instance's block device mapping.
+4. Apply the changes by updating the instance attributes.
+1. $bdm = Get-EC2InstanceAttribute -InstanceId <instance-id>
+2. $bdm.BlockDeviceMappings += New-Object Amazon.EC2.Model.BlockDeviceMapping
+3. $bdm.BlockDeviceMappings[0].DeviceName = ""/dev/sdc""
+4. $bdm.BlockDeviceMappings[0].VirtualName = ""ephemeral0""
+5. Set-EC2InstanceAttribute -InstanceId <instance-id> -BlockDeviceMappings $bdm"
+aws_04_c1412_p1,aws_04,low_overlap,What should I do if my root volume is not persistent after launching an instance?,"1. Open PowerShell as Administrator.
+2. Retrieve the current block device mappings of the instance.
+3. Modify the root device mapping to ensure persistence.
+4. Update the instance attributes with the modified block device mappings.
+1. $bdm = Get-EC2InstanceAttribute -InstanceId <instance-id>
+2. $root = $bdm.BlockDeviceMappings | Where-Object { $_.DeviceName -eq ""/dev/xvda"" }
+3. $root.Ebs.DeleteOnTermination = $false
+4. Set-EC2InstanceAttribute -InstanceId <instance-id> -BlockDeviceMappings $bdm"
+aws_04_c1412_p2,aws_04,ungrounded_number,How can I prevent a specific volume from being attached to an instance during launch?,"1. Open PowerShell as Administrator.
+2. Define the block device mapping without the unwanted volume.
+3. Update the instance attributes with the new block device mapping.
+1. $bdm = Get-EC2InstanceAttribute -InstanceId <instance-id>
+2. $bdm.BlockDeviceMappings = @(
+    New-Object -TypeName Amazon.EC2.Model.BlockDeviceMapping -Property @{
+        DeviceName = ""/dev/xvda""
+        Ebs = New-Object -TypeName Amazon.EC2.Model.EbsBlockDevice -Property @{
+            VolumeSize = 100
+        }
+    },
+    New-Object -TypeName Amazon.EC2.Model.BlockDeviceMapping -Property @{
+        DeviceName = ""/dev/sdh""
+        Ebs = New-Object -TypeName Amazon.EC2.Model.EbsBlockDevice -Property @{
+            VolumeSize = 300
+        }
+    },
+    New-Object -TypeName Amazon.EC2.Model.BlockDeviceMapping -Property @{
+        DeviceName = ""/dev/sdc""
+        VirtualName = ""ephemeral0""
+    }
+)
+3. Set-EC2InstanceAttribute -InstanceId <instance-id> -BlockDeviceMappings $bdm"
+aws_04_c1412_p3,aws_04,ungrounded_number,How do I add a new EBS volume to an instance using the AWS CLI?,"1. Open a terminal and navigate to the directory containing the `mapping.json` file.
+2. Create a JSON file named `mapping.json` with the new EBS volume configuration.
+3. Run the `modify-instance-attribute` command with the `--block-device-mappings` option.
+4. Specify the path to the `mapping.json` file.
+1. aws ec2 modify-instance-attribute --instance-id <instance-id> --block-device-mappings file://mapping.json
+2. Create `mapping.json` with the following content:
+   [
+     {
+       ""DeviceName"": ""/dev/xvdb"",
+       ""Ebs"": {
+         ""VolumeSize"": 200,
+         ""DeleteOnTermination"": false
+       }
+     }
+   ]"
+aws_04_c1433_p0,aws_04,ungrounded_command,How do I create VSS based EBS snapshots using the AWS CLI?,"1. Open a terminal window.
+2. Run the command `aws ssm send-command --document-name ""AWSEC2-VssInstallAndSnapshot"" --instance-ids ""i-01234567890abcdef"" --parameters '{""ExcludeBootVolume"":[""False""],""description"":[""Description""],""tags"":[]}'`.
+3. Check the command status using `aws ssm list-command-invocations --command-id <command-id>` where `<command-id>` is the ID obtained from the previous command.
+4. View the output for any errors or success messages."
+aws_04_c1442_p0,aws_04,low_overlap,I can't connect to my EC2 instance via SSH. What should I do?,"1. Open the EC2 console.
+2. Find your instance and click on the ""Security Groups"" tab.
+3. Edit the default security group and add a rule allowing inbound traffic on port 22 from anywhere.
+4. Save the changes."
+aws_04_c1442_p2,aws_04,low_overlap,How do I add a new security group to allow SSH access to my EC2 instance?,"1. Go to the EC2 dashboard.
+2. Select ""Security Groups"" from the left-hand menu.
+3. Click on the ""Create Security Group"" button.
+4. Name the security group and select the VPC associated with your EC2 instance.
+5. In the inbound rules section, add a new rule.
+6. Set the type to SSH, protocol to TCP, port range to 22, and source to ""Anywhere 0.0.0.0/0"".
+7. Apply the changes and associate the security group with your EC2 instance."
+aws_04_c1442_p3,aws_04,low_overlap,Why can't I see my S3 file system after mounting it to my EC2 instance?,"1. Ensure the S3 file system ID is correct and accessible.
+2. Check the mount point directory exists and is writable.
+3. Run the `mount` command to verify the S3 file system is mounted.
+4. If the mount fails, try unmounting and remounting the file system.
+5. Use the `df -h` command to check the file system status.
+6. If still inaccessible, review the IAM role permissions for the S3 file system."
+aws_04_c1464_p0,aws_04,ungrounded_command,How do I add a tag to an EC2 instance using the AWS CLI?,"1. Open a terminal window.
+2. Run the following command replacing `i-1234567890abcdef0` with your instance ID.
+   ```
+   aws ec2 create-tags --resources i-1234567890abcdef0 --tags Key=Environment,Value=Production
+   ```
+3. Press Enter to execute the command.
+4. No output will be displayed if the command is successful."
+aws_04_c1536_p0,aws_04,ungrounded_command,I'm having trouble connecting to my Ubuntu instance. How do I check if the SSH port is open?,"1. Run the command `aws ec2 describe-security-group-rules --filters Name=group-id,Values=sg-01dd3383691d02f42 --query 'SecurityGroupRules[?IpProtocol==`tcp` && FromPort==22 && ToPort==22] | [0].IpRanges[0].CidrIp'` to see if there's an inbound rule allowing SSH access.
+2. If no rules are found, check the inbound rules for the security group by running `aws ec2 describe-security-group-rules --filters Name=group-id,Values=sg-01dd3383691d02f42 --query 'SecurityGroupRules[?IsEgress==`false`]'`.
+3. Ensure that the security group associated with your instance allows inbound traffic on port 22.
+4. Verify that the security group is attached to the correct subnet."
+aws_04_c1546_p3,aws_04,low_overlap,The recovery console screen appears when trying to log into my Windows instance. What should I do next?,"1. Open the Amazon EC2 console at https://console.aws.amazon.com/ec2/.
+2. In the left navigation pane, choose Instances.
+3. Select your instance.
+4. Choose Actions, then choose Connect.
+5. Follow the instructions to try logging in again.
+6. If the issue persists, consider checking the Windows event logs for more details."
+aws_04_c1556_p1,aws_04,ungrounded_flag_or_path,I'm having trouble mounting a volume attached to my temporary EC2 instance. Can you guide me through the process?,"1. Connect to the temporary EC2 instance via SSH.
+2. Create a mount point directory where you want to mount the volume.
+3. Mount the volume using the appropriate device name, e.g., /dev/xvdf.
+4. Verify that the volume is mounted correctly by checking the mount point.
+5. If the volume is not mounted automatically, manually mount it using the mount command.
+6. Once mounted, check the permissions of the mounted directory.
+7. Ensure that the permissions allow read/write access for the intended user.
+8. Unmount the volume when done using the umount command."
+aws_04_c1580_p1,aws_04,ungrounded_command,What should I do if my EC2 instance is not managed by AWS Systems Manager Session Manager and I need to enable Remote Desktop?,"1. Stop the unreachable instance from the EC2 console.
+2. Detach the root volume of the unreachable instance and attach it to a reachable instance in the same Availability Zone.
+3. On the reachable instance, run `diskmgmt.msc` to open Disk Management.
+4. Right-click the newly attached volume and choose Online.
+5. Run `regedit` to open the Windows Registry Editor.
+6. Load the SYSTEM hive from the unreachable instance's volume.
+7. Navigate to `HKEY_LOCAL_MACHINE\your-key-name\ControlSet001\Control\Terminal Server`.
+8. Set fDenyTSConnections to 0."
+aws_04_c1580_p2,aws_04,low_overlap,How do I check if my EC2 instance's public IP address changes without using an Elastic IP?,"1. Check the instance's network configuration.
+2. Ensure the instance is not using an Elastic IP address.
+3. Public IP addresses assigned to instance store volumes will change over time.
+4. This behavior is expected and cannot be prevented without Elastic IP allocation."
+aws_04_c1580_p3,aws_04,low_overlap,Why is data stored in instance store volumes lost?,"1. Instance store volumes are ephemeral and do not persist across instance restarts.
+2. Data stored in these volumes is lost when the instance is terminated or restarted.
+3. To avoid data loss, ensure critical data is backed up to EBS volumes or other persistent storage solutions."
+aws_04_c1590_p2,aws_04,ungrounded_command,I keep getting errors about disk signature collisions. Can you guide me through resolving this?,"1. Open Command Prompt as Administrator.
+2. Type `regedit.exe` and press Enter to open Registry Editor.
+3. Navigate to `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager\BootExecute`.
+4. Check for any entries that might have disk signature collisions.
+5. If found, remove or modify those entries to resolve the issue.
+6. Restart your instance to apply changes."
+aws_04_c1609_p0,aws_04,ungrounded_command,I'm having trouble connecting to my Windows instance via SSH. What should I do?,"1. Open a terminal on your local machine.
+2. Run `ssh -i /path/to/your/key.pem ec2-user@your-instance-public-dns`.
+3. If prompted, enter your password.
+4. If the connection fails, try running `ec2-rescue` on your instance.
+5. Connect to your instance using SSH again after running `ec2-rescue`.
+6. Follow the prompts to diagnose and resolve the issue."
+aws_04_c1632_p0,aws_04,ungrounded_command,I'm trying to connect to my Ubuntu server via SSH but keep getting connection refused. What should I do?,"1. Ensure your server's IP address is correct.
+2. Open your terminal and run `ssh username@your_server_ip` where `username` is your server's username.
+3. If prompted, enter your password.
+4. If still refused, check if the SSH service is running by running `sudo systemctl status ssh`.
+5. If SSH is not running, start it with `sudo systemctl start ssh`.
+6. Verify SSH is enabled in your firewall with `sudo ufw status` and allow SSH traffic if necessary with `sudo ufw allow ssh`."
+aws_04_c1632_p1,aws_04,ungrounded_command,My Ubuntu server is taking too long to boot. How can I speed it up?,"1. Connect to your Ubuntu server via SSH.
+2. Edit the GRUB configuration file with `sudo nano /etc/default/grub`.
+3. Change `GRUB_TIMEOUT_STYLE=menu` to `GRUB_TIMEOUT_STYLE=hidden`.
+4. Save the file and exit the text editor.
+5. Update GRUB with `sudo update-grub`.
+6. Reboot your server to apply the changes."
+aws_04_c1632_p2,aws_04,ungrounded_command,I want to add a serial console to my RHEL server. Can you guide me through it?,"1. Connect to your RHEL server via SSH.
+2. Edit the GRUB configuration file with `sudo nano /etc/default/grub`.
+3. Add or modify the following lines:
+   - Remove `GRUB_TERMINAL_OUTPUT`.
+   - Add `GRUB_TERMINAL=""console serial""`.
+   - Add `GRUB_SERIAL_COMMAND=""serial --speed=115200""`.
+4. Save the file and exit the text editor.
+5. Apply the updated configuration with `sudo grub2-mkconfig -o /boot/grub2/grub.cfg`.
+6. Reboot your server to see the changes."
+aws_04_c1638_p0,aws_04,low_overlap,How do I connect to my Linux instance's serial console using SysRq?,"1. Press the SysRq key followed by the 'p' key to print the current kernel messages.
+2. Press the SysRq key followed by the 'r' key to reboot the system.
+3. Press the SysRq key followed by the 'e' key to enable the serial console.
+4. Press the SysRq key followed by the 'b' key to break into the kernel debugger.
+5. Press the SysRq key followed by the 'c' key to continue execution.
+6. Press the SysRq key followed by the 'k' key to kill the current process.
+7. Press the SysRq key followed by the 'u' key to update the kernel.
+8. Press the SysRq key followed by the 'm' key to show the memory usage."
+aws_04_c1661_p0,aws_04,ungrounded_number,My Windows instance isn't booting up properly. What should I do?,"1. Check the instance status by running `aws ec2 describe-instance-status --instance-ids i-0abcdef1234567890`.
+2. If the instance is in a `stopped` state, start it with `aws ec2 start-instances --instance-ids i-0abcdef1234567890`.
+3. Verify the instance status again with `aws ec2 describe-instance-status --instance-ids i-0abcdef1234567890`.
+4. If still not booting, check the instance logs using `aws cloudwatch get-log-events --log-group-name /aws/ec2/i-0abcdef1234567890/instance-init`."
+aws_04_c1674_p0,aws_04,ungrounded_number,My EC2 instance isn't connecting to the internet. What should I do?,"1. Check the network settings of your instance to ensure it's configured to use a NAT gateway or an elastic IP address.
+2. Verify that the security group associated with your instance allows outbound traffic on port 80 and 443.
+3. Confirm that your instance is in a VPC and that the VPC has a route table correctly pointing to a NAT gateway.
+4. If using an elastic IP address, ensure it's properly attached to your instance.
+5. Test connectivity from the instance to a known external website to isolate the issue."
+ms_01_c0000_p0,ms_01,low_overlap,How do I set up a basic home network using Ethernet cables?,"1. Purchase at least one computer and ensure each has an Ethernet adapter.
+2. Obtain Ethernet cables and a router if you plan to connect to the internet.
+3. Connect each computer to the router using Ethernet cables.
+4. Configure the network settings on each computer to join the same network.
+5. Test connectivity by accessing shared files or printers on another computer."
+ms_01_c0001_p0,ms_01,low_overlap,I'm having trouble connecting my laptop to the Wi-Fi network. How do I check if my laptop has a wireless adapter?,"1. Open Device Manager by searching for ""Device Manager"" in the Start menu.
+2. In Device Manager, expand the ""Network adapters"" category.
+3. Look for a device listed as ""Wireless Network Adapter"". If present, it indicates your laptop has a wireless adapter.
+4. If no wireless adapter is found, you may need to install a wireless network adapter card."
+ms_01_c0002_p0,ms_01,low_overlap,How do I connect two computers directly without a router?,"1. Connect both computers using a crossover Ethernet cable.
+2. Plug one end of the cable into the Ethernet port on the back of each computer.
+3. Power on both computers.
+4. On one computer, open the Network and Sharing Center by clicking the Start button, selecting Control Panel, then Network and Internet > Network and Sharing Center.
+5. Ensure that both computers are set to detect the network automatically.
+6. Check the status of the network connections under the Change adapter settings.
+7. If issues persist, restart both computers and check the network cables for proper connection."
+ms_01_c0004_p0,ms_01,low_overlap,I'm having trouble connecting my computer to the network. What should I do first?,"1. Ensure all network cables are securely connected, including those from your computer to the router or modem.
+2. Verify that your computer is powered on and connected to the power outlet.
+3. Check if the router or modem lights are blinking normally, indicating that they are functioning.
+4. Restart both your computer and the router/modem to clear any temporary issues."
+ms_01_c0004_p1,ms_01,low_overlap,My computer isn't showing up in the network list. What could be causing this?,"1. Open Device Manager and ensure that your network adapter is recognized and not marked as ""disabled.""
+2. Update the drivers for your network adapter to the latest version available.
+3. Disable and then re-enable your network adapter in Device Manager.
+4. Run the Network troubleshooter in Control Panel to automatically fix common network problems."
+ms_01_c0004_p2,ms_01,low_overlap,I recently installed new software and now my network connection is unstable. How can I resolve this?,"1. Check your network connection settings to ensure they haven’t been altered by the new software installation.
+2. Reboot your computer to reset any changes made by the new software.
+3. If the issue persists, uninstall the new software and revert to the previous configuration.
+4. Consider checking for updates to the operating system and other software to ensure compatibility."
+ms_01_c0004_p3,ms_01,low_overlap,"When I try to connect to another computer on the network, I get an error message. What should I do?","1. On the target computer, go to Control Panel > Network and Sharing Center > Change adapter settings.
+2. Right-click on the network adapter and select Properties.
+3. In the properties window, disable and then enable the network adapter.
+4. Restart the target computer to apply the changes and attempt the connection again."
+ms_01_c0005_p0,ms_01,low_overlap,I'm having trouble connecting my laptop to the wireless network. What should I do first?,"1. Open Network and Sharing Center by clicking the Windows logo in the bottom left corner, then click Network and Sharing Center.
+2. Click on Change adapter settings in the left pane, then right-click your wireless network adapter and select Properties.
+3. Ensure that the correct network is selected under the Wireless Network Connection tab.
+4. Check the box next to Enable network discovery and file sharing to improve connectivity.
+5. Restart your computer to apply changes and reconnect to the network."
+ms_01_c0006_p0,ms_01,low_overlap,I'm having trouble connecting my laptop to the Wi-Fi at work. The light on the router blinks but I can't connect. What should I do?,"1. Click the Start button and select Control Panel.
+2. Double-click Network and Sharing Center.
+3. Click Change adapter settings.
+4. Right-click your Wi-Fi connection and select Properties.
+5. Uncheck the ""Internet Protocol Version 4 (TCP/IPv4)"" and click Properties.
+6. Select ""Use the following IP address"" and enter the default gateway manually.
+7. Click OK to apply changes and restart your device."
+ms_01_c0008_p0,ms_01,low_overlap,How do I change the default administrator name and password on my router?,"1. Log in to your router’s web interface using the default admin username and password.
+2. Navigate to the section for changing passwords, usually found under the Administration or Setup menu.
+3. Enter the current default password, then set a new strong password.
+4. Save the changes and log out of the router’s management interface."
+ms_01_c0008_p1,ms_01,low_overlap,What should I do if my wireless network is overlapping with another network?,"1. Check the SSID (network name) of both networks to see if they are similar.
+2. Change the SSID of your network to something unique and less likely to overlap.
+3. Adjust the location of your router to reduce the range of your wireless signal.
+4. Consider using a wireless signal analyzer tool to identify overlapping areas."
+ms_01_c0008_p2,ms_01,low_overlap,How do I protect my network by changing the default name (SSID)?,"1. Refer to the documentation that came with your router for specific instructions on changing the SSID.
+2. Once changed, ensure that the new SSID is unique and not easily guessable.
+3. Inform users who connect to your network about the new SSID to prevent unauthorized access.
+4. Regularly update the SSID to maintain security."
+ms_01_c0009_p3,ms_01,response_length,How do I share files from the Public folder on my Windows computer?,"1. Open Documents by clicking the Windows logo in the bottom left corner of your display, then clicking Documents.
+2. In the Navigation pane, under Favorite Links, click Public."
+ms_02_c0000_p0,ms_02,low_overlap,How do I connect my second computer to the base station?,"1. Plug the Ethernet cable into the back of the second computer's network adapter.
+2. Connect the other end of the Ethernet cable to one of the base station's Ethernet ports.
+3. Power on both the second computer and the base station.
+4. Open the User’s Guide to find instructions on how to configure the network settings on the second computer.
+5. Follow the on-screen prompts to complete the network setup process."
+ms_02_c0002_p3,ms_02,response_length,Why does the Power indicator light stay green after resetting?,NONE
+ms_02_c0005_p0,ms_02,low_overlap,How do I connect a second computer to my network setup?,"1. Purchase and install an Ethernet adapter compatible with your motherboard on the second computer.
+2. Obtain a blue Ethernet cable from the provided items.
+3. Connect the blue Ethernet cable from the base station to the Ethernet port on the second computer.
+4. Power on both computers and ensure they are within range of the base station's wireless signal.
+5. Restart the base station to apply the new device.
+6. On the second computer, open Network Connections, right-click the Ethernet connection, select Properties, and ensure the base station is selected under the ""Connect using:"" dropdown.
+7. Check the network settings to confirm the second computer is now part of the network."
+ms_02_c0009_p0,ms_02,low_overlap,How do I connect my Ethernet device to the base station?,"1. Identify the Ethernet port on the back of the base station (port 2, 3, or 4).
+2. Plug one end of the Ethernet cable into the identified port.
+3. Connect the other end of the Ethernet cable to your Ethernet device.
+4. Power on both the base station and your device to ensure they are communicating."
+ms_02_c0013_p0,ms_02,low_overlap,How do I share a printer on my network?,"1. Right-click the printer icon in the system tray and select ""Printer Properties.""
+2. Go to the ""Sharing"" tab and check the ""Share this printer"" checkbox.
+3. Enter a name for the printer share in the ""Share name"" field.
+4. Click ""Apply"" and then ""OK"" to save changes."
+ms_02_c0013_p1,ms_02,low_overlap,What steps do I follow to install a printer driver on a networked computer?,"1. Open Device Manager by typing ""devmgmt.msc"" in the Start search bar.
+2. Expand ""Printers and Faxes.""
+3. Right-click the printer icon and select ""Update Driver.""
+4. Choose ""Search automatically for updated driver software.""
+5. Follow the prompts to complete the installation process."
+ms_02_c0013_p3,ms_02,low_overlap,Why can't I share a scanner or camera on my network?,"1. Scanners, cameras, and CD-ROM burners typically cannot be shared over a network.
+2. These devices usually require direct connection to a specific computer.
+3. If you need to share these devices, consider connecting them directly to the networked computer."
+ms_02_c0016_p0,ms_02,response_length,How do I check my broadband internet connection status?,"1. Click the Broadband Network Utility icon in the system tray.
+2. Right-click the icon and select ""Check Status.""
+3. Review the status information displayed."
+ms_02_c0016_p1,ms_02,response_length,What should I do if my network connection is not working?,"1. Open Microsoft Broadband Network Utility.
+2. Go to the Troubleshooting section.
+3. Click the appropriate troubleshooting tool.
+4. Follow the on-screen instructions to resolve the issue."
+ms_02_c0016_p2,ms_02,response_length,How do I refresh the list of network devices?,"1. Right-click any icon in the network device list.
+2. Select ""Refresh"" from the context menu."
+ms_02_c0016_p3,ms_02,response_length,How can I remove an inactive device from the network device list?,"1. Right-click the dimmed icon for the device.
+2. Select ""Remove from List."""
+ms_02_c0018_p0,ms_02,response_length,How do I reset my base station's settings?,"1. Open the Base Station Management Tool.
+2. Click the Management menu item.
+3. Select Reset the base station.
+4. Follow the on-screen instructions to complete the reset process."
+ms_02_c0023_p1,ms_02,ungrounded_number,What should I do if I need to restore factory default settings but forgot the password?,"1. Press and hold the reset button on the base station for 10 seconds until the power light turns off.
+2. Release the reset button and wait for the power light to turn on again.
+3. After the power light is solid green, enter the admin password when prompted.
+4. Navigate to the Base Station Management Tool.
+5. Click Back Up and Restore.
+6. Click Back Up Settings to create a backup of your current settings.
+7. Power cycle the base station again by holding down the reset button for 10 seconds.
+8. When the power light turns on, enter the admin password to access the management tool."
+ms_02_c0025_p2,ms_02,low_overlap,How do I change the base station's password?,"1. Launch the Base Station Management Tool.
+2. Navigate to the Management section and select Change Password.
+3. Enter your current password (if prompted).
+4. Create a new password of your choice.
+5. Confirm the new password.
+6. Click Apply to save the new password."
+ms_02_c0027_p0,ms_02,response_length,How do I change the IP address of my base station?,"1. Open the Base Station Management Tool.
+2. Click Local Area Network.
+3. Type a new IP address for the base station.
+4. Click Apply to save the changes."
+ms_02_c0029_p3,ms_02,low_overlap,Where can I find the security settings for my base station?,"1. Launch the Base Station Management Tool.
+2. Navigate to the Security section.
+3. Review the available security features and customization options.
+4. Make changes as needed, but be cautious as altering these settings may impact network connectivity."
+ms_02_c0034_p0,ms_02,response_length,How do I enable connection control on my base station?,"1. Open the Base Station Management Tool, and then click Security.
+2. On the Security menu, click Connection Control.
+3. Click Enable.
+4. Click Apply to save the changes."
+ms_02_c0035_p0,ms_02,ungrounded_command,I'm trying to connect my laptop to the internet but I keep getting a connection error. What should I do?,"1. Open Command Prompt as Administrator.
+2. Type `ipconfig /all` and press Enter to view your network configuration details.
+3. Check your IP address, subnet mask, and default gateway.
+4. If your IP address is set to automatic, try setting it manually to a static IP address.
+5. Restart your router and modem.
+6. If the issue persists, run `ping www.google.com` to test connectivity.
+7. If still not working, check your firewall settings.
+8. If everything looks correct, contact your internet service provider."
+ms_02_c0035_p1,ms_02,low_overlap,My laptop can't connect to other wireless clients on the network. How can I fix this?,"1. Open Device Manager.
+2. Expand Network adapters.
+3. Right-click your wireless network adapter and select Properties.
+4. Go to the Power Management tab and uncheck ""Allow the computer to turn off this device to save power.""
+5. Go to the Advanced tab and ensure ""Wake on LAN"" is enabled.
+6. Restart your computer.
+7. Try restarting your wireless router.
+8. If issues persist, check your wireless network settings in Control Panel."
+ms_02_c0037_p1,ms_02,low_overlap,I keep getting an error message during the setup process. How can I fix it?,"1. Refer to the error message for specific instructions on how to resolve the issue.
+2. Look at the provided table for common error messages and their potential causes and solutions.
+3. If the error is related to your broadband modem, ensure it is powered on and connected to the internet.
+4. Verify that your base station is connected to the correct port on your modem.
+5. If the problem persists, turn off Network Address Translation (NAT) on your modem."
+ms_02_c0037_p2,ms_02,low_overlap,My broadband modem has a built-in NAT that conflicts with my base station. How do I resolve this?,"1. Turn off Network Address Translation (NAT) on your broadband modem.
+2. Disconnect any devices that are currently using NAT on your network.
+3. Reconnect your base station to your modem without NAT enabled.
+4. Power cycle both your modem and base station to apply changes.
+5. Attempt to set up your broadband networking again."
+ms_02_c0040_p0,ms_02,ungrounded_command,I can't connect to the internet at home. My router says it's connected but I can't browse the web.,"1. Open Command Prompt as Administrator.
+2. Type `ipconfig /all` and press Enter to view your current network settings.
+3. Look for your default gateway and DNS server addresses.
+4. If they are incorrect, use `netsh int ip set address` to manually set them.
+5. Restart your modem and router.
+6. Check your ISP's website for any recent service outages.
+7. Contact your ISP for further assistance."
+ms_02_c0040_p2,ms_02,low_overlap,My printer isn't being recognized by other computers on the network.,"1. Turn off and then turn back on the printer.
+2. Ensure the USB cable connecting the printer to the computer is securely plugged in.
+3. Test the printer's self-test function by going to the printer's control panel or manual.
+4. If the self-test fails, consult your printer's troubleshooting guide.
+5. If the self-test passes, check the network connection and printer drivers.
+6. Open the Control Panel and go to Devices and Printers.
+7. Right-click your printer and select Properties.
+8. Go to the Driver tab and update the printer driver if necessary."
+ms_02_c0040_p3,ms_02,low_overlap,I can't access shared files over my network.,"1. Open File Explorer and click on This PC.
+2. Right-click on the network location where you want to share files and select Properties.
+3. Go to the Sharing tab and enable file and printer sharing.
+4. Click on Change advanced sharing settings and enable sharing for the network location.
+5. Restart the computer to apply changes.
+6. On the computer where you want to access the shared files, open File Explorer and navigate to the network location.
+7. Right-click on the shared folder and select ""Share with"" > ""Specific people"" or ""Public Folder.""
+8. Select the users or groups you want to grant access to."
+ms_02_c0042_p0,ms_02,ungrounded_command,My network adapter isn't working properly. What should I do?,"1. Check if the network adapter is recognized by running `ipconfig /all` in Command Prompt.
+2. Ensure the network adapter is enabled in Device Manager by expanding Network adapters and checking the status.
+3. Restart the computer to apply changes and ensure the network adapter is detected.
+4. If still not working, try updating the driver for the network adapter through Device Manager."
+ms_02_c0046_p0,ms_02,ungrounded_command,My network adapter isn't working properly. How do I check if it's connected correctly?,"1. Open Command Prompt as Administrator.
+2. Type `ipconfig /all` and press Enter to view all network connections.
+3. Look for your network adapter in the list and note its IP address.
+4. Check if the adapter is connected by pinging a known server, e.g., `ping www.microsoft.com`.
+5. If the ping fails, try restarting your computer.
+6. If the issue persists, run a network diagnostic tool specific to your operating system."
+ms_02_c0048_p0,ms_02,ungrounded_command,How do I connect my computer to the internet using a broadband networking base station?,"1. Connect the broadband networking base station to your modem using an Ethernet cable.
+2. Power on both the base station and the modem.
+3. Open Command Prompt as Administrator and run `ipconfig /renew` to request a new IP address via DHCP.
+4. Check the network connection status by running `ping www.microsoft.com`.
+5. If the ping fails, try restarting the base station and modem."
+ubuntu_01_c0000_p0,ubuntu_01,ungrounded_command,I'm trying to set up a network connection but keep getting errors. Can you help me troubleshoot?,"1. Check the network interfaces by running `ip addr show`.
+2. Verify the network settings with `cat /etc/network/interfaces` or `/etc/netplan/*.yaml`.
+3. Restart the networking service with `sudo systemctl restart networking` or `sudo systemctl restart NetworkManager`.
+4. If using netplan, apply the configuration again with `sudo netplan apply`.
+5. Ensure there are no conflicting network scripts or configurations.
+6. Test the connection using `ping google.com` to see if the network is reachable.
+7. Check the logs for any error messages related to networking with `journalctl -xe`.
+8. If still facing issues, consult the specific network-related how-to guides for further assistance."
+ubuntu_01_c0010_p0,ubuntu_01,low_overlap,I'm trying to set up a backup using Bacula. Can you guide me through the process?,"1. Install Bacula with:
+   sudo apt install bacula-server bacula-client
+2. Configure Bacula Director and Storage Daemon according to the official Bacula documentation.
+3. Start the Bacula Director service:
+   sudo systemctl start bacula-dir
+4. Start the Bacula Storage Daemon service:
+   sudo systemctl start bacula-sd
+5. Ensure Bacula is running properly by checking the status:
+   sudo systemctl status bacula-dir bacula-sd"
+ubuntu_01_c0017_p2,ubuntu_01,ungrounded_command,How can I ensure the CD-ROM is properly mounted before booting the system?,"1. Check the status of the virtual CDROM: `ipmitool -I lanplus -H 10.245.246.247 -U ADMIN -P <password> chassis health`
+2. Look for the message: `Device 1 There is an iso file mounted`.
+3. If not mounted, follow the steps to mount the CD-ROM in the BMC.
+4. Verify the CD-ROM is selected in the Petitboot menu.
+5. Proceed with booting the system using the command: `ipmitool -I lanplus -H 10.245.246.247 -U ADMIN -P <password> power on`."
+ubuntu_01_c0017_p3,ubuntu_01,low_overlap,How do I configure the network settings for the system to boot from CD-ROM?,"1. In the Petitboot menu, select Network: `execute netboot enP2p1s0f0 (pxelinux.0)`
+2. Configure the network settings as follows:
+   - Select Network: DHCP on all active interfaces.
+   - Set DNS servers if necessary.
+3. Exit Petitboot and reboot the system.
+4. After booting, check the network settings again to confirm they were applied."
+ubuntu_01_c0023_p0,ubuntu_01,low_overlap,How do I enable a specific device in Zdev setup?,"1. Navigate to the Zdev setup screen.
+2. Scroll down to find the device you want to enable, such as `dasd-eckd`.
+3. Click on the `Enable` button next to the device name.
+4. Confirm the change by pressing `Enter` or `Y`."
+ubuntu_01_c0026_p0,ubuntu_01,ungrounded_command,I'm trying to update my Ubuntu Server but I keep getting errors. How do I fix this?,"1. Open a terminal window.
+2. Type `sudo apt update` and press Enter to update the package list.
+3. Followed by `sudo apt upgrade` to install any available updates.
+4. After running the upgrade, check the status with `sudo apt full-upgrade`.
+5. If there are any issues, try `sudo apt autoremove` to clean up unused packages.
+6. Finally, reboot the server with `sudo reboot` to apply changes."
+ubuntu_01_c0032_p0,ubuntu_01,low_overlap,How do I enable a device listed in Zdev setup?,"1. Navigate to the Zdev setup section.
+2. Find the device you want to enable (e.g., dasd-eckd).
+3. Change the ONLINE status to Enable.
+4. Save changes by pressing [Continue]."
+ubuntu_01_c0032_p1,ubuntu_01,low_overlap,What steps should I follow to configure a network connection?,"1. Go to Network connections.
+2. Click on 'Create bond' or 'Create VLAN' based on your needs.
+3. Configure the interface type and settings as required.
+4. Apply the changes and save the configuration."
+ubuntu_01_c0032_p2,ubuntu_01,response_length,How do I set up a proxy for internet access?,"1. Navigate to Configure proxy.
+2. Enter the proxy address if needed.
+3. Provide any necessary proxy credentials.
+4. Confirm the proxy settings and proceed."
+ubuntu_01_c0032_p3,ubuntu_01,low_overlap,Where can I find information about configuring a storage layout?,"1. Go to Guided storage configuration.
+2. Choose either 'Use an entire disk' or 'Custom storage layout'.
+3. Follow the prompts to set up your storage layout.
+4. Review and finalize the storage configuration."
+ubuntu_01_c0040_p0,ubuntu_01,ungrounded_command,How do I configure the keyboard layout in Ubuntu Server?,"1. Open the terminal.
+2. Edit the keyboard configuration file using a text editor: `sudo nano /etc/default/keyboard`.
+3. Change the `XKBLAYOUT` setting to the desired layout, e.g., `XKBLAYOUT=""fr""` for French.
+4. Save the file and exit the text editor.
+5. Apply the changes by restarting the keyboard service: `sudo service keyboard-setup restart`."
+ubuntu_01_c0043_p0,ubuntu_01,ungrounded_number,How do I configure a partition for my Ubuntu Server installation?,"1. To create a partition for the boot system, use the following command:
+   ```sh
+   sudo growpart /dev/sda 1
+   ```
+2. Next, create a partition for the root file system:
+   ```sh
+   sudo parted /dev/sda --script 'mkpart primary ext4 2048s 20G'
+   ```
+3. Then, create a partition for the data storage:
+   ```sh
+   sudo parted /dev/sda --script 'mkpart primary ext4 20G 100%'
+   ```
+4. Format the partitions:
+   ```sh
+   sudo mkfs.ext4 /dev/sda1
+   sudo mkfs.ext4 /dev/sda2
+   sudo mkfs.ext4 /dev/sda3
+   ```"
+ubuntu_01_c0048_p0,ubuntu_01,low_overlap,How do I enable a DASD ECKD disk on my z/VM system?,"1. Open a terminal on your z/VM system.
+2. Run the command `chzdev dasd -e 1f00` to enable the DASD ECKD disk.
+3. Verify the disk is enabled by checking the output of `chzdev dasd`.
+4. No additional steps are required for this specific command."
+ubuntu_01_c0065_p0,ubuntu_01,ungrounded_command,How do I create a database container using Docker Compose?,"1. Install Docker Compose if not already installed: `$ sudo apt-get update && sudo apt-get install -y docker.io docker-compose`
+2. Clone the PostgreSQL repository: `$ git clone https://git.launchpad.net/~canonical-server/ubuntu-docker-images/+git/postgresql my-postgresql-oci`
+3. Navigate to the cloned repository: `$ cd my-postgresql-oci/`
+4. Checkout a specific branch: `$ git checkout origin/14-22.04 -b my-postgresql-oci-branch`
+5. Modify the `docker-compose.yml` file to include your custom database settings.
+6. Add your custom SQL file to the repository: `$ mv -iv ~/my-color-database.sql ./examples/`
+7. Commit the changes: `$ git add ./examples/my-color-database.sql && git commit -a -m ""Add a color database definition""`
+8. Start the PostgreSQL container: `$ cd ./examples/ && sudo docker-compose up -d`"
+ubuntu_01_c0066_p0,ubuntu_01,ungrounded_number,"I'm getting an error about a missing type ""sometypo"" when trying to run psql. How do I fix this?","1. Open the SQL script `my-color-database.sql` located in `/docker-entrypoint-initdb.d/`.
+2. Replace `SOMETYP0` with `sometypo` on line 10.
+3. Save the changes and try running `psql` again.
+4. If the error persists, ensure the database schema is recreated by running `dropdb my-color-database` followed by `createdb my-color-database`.
+5. Then retry connecting with `psql -h localhost -U postgres`."
+ubuntu_01_c0066_p1,ubuntu_01,ungrounded_command,The Postgres container is not starting correctly. What should I do?,"1. Stop the Postgres container using `sudo docker-compose down`.
+2. Start the Postgres container again with `sudo docker-compose up`.
+3. If the issue still occurs, check the logs for errors by running `docker-compose logs examples_postgres_1`.
+4. Ensure the PostgreSQL configuration file is correct and accessible.
+5. Verify the database user and password are correct.
+6. Check if the database directory exists and is empty.
+7. If the problem continues, consider reinstalling the PostgreSQL image."
+ubuntu_01_c0066_p2,ubuntu_01,ungrounded_command,How do I resolve the error message about the database being not properly shut down?,"1. Run `sudo docker-compose down` to stop the containers.
+2. Restart the Postgres container with `sudo docker-compose up`.
+3. If the issue persists, manually remove any leftover database files by navigating to the Postgres data directory and deleting the `pg_xlog`, `pg_clog`, and `pg_wal` directories.
+4. After removing the files, try restarting the Postgres container again.
+5. If the problem still exists, check the Docker logs for any additional error messages."
+ubuntu_01_c0066_p3,ubuntu_01,ungrounded_command,"After fixing the Postgres issue, how do I verify that the data loaded correctly?","1. Connect to the Postgres container using `docker exec -it examples_postgres_1 psql -U postgres`.
+2. Enter the following SQL command to list tables: `\dt`.
+3. Execute a simple query to fetch data: `SELECT * FROM color LIMIT 10;`.
+4. Verify that the data matches what you expect.
+5. If the data is incorrect, review the SQL scripts and ensure they were applied correctly."
+ubuntu_01_c0072_p1,ubuntu_01,ungrounded_number,What should I do if I don't have enough free disk space before upgrading my Ubuntu server?,"1. Identify the amount of free disk space available by running `df -h`.
+2. Check the size of the packages that will be downloaded during the upgrade by running `apt-cache policy <package-name>` for packages you suspect might take up space.
+3. Remove unnecessary files or applications to free up space.
+4. Ensure there is at least 1 GB of free space available for the upgrade process.
+5. Once space is freed, repeat the update and upgrade commands."
+ubuntu_01_c0072_p2,ubuntu_01,low_overlap,Why should I back up my data before upgrading my Ubuntu server?,"1. Review the release notes for the new release to identify any known issues or important changes.
+2. Backup any and all data to prevent loss in case of unexpected problems during the upgrade.
+3. Ensure your backups are accessible and tested to confirm they can restore your data.
+4. Consider backing up important configuration files and scripts specific to your environment."
+ubuntu_01_c0072_p3,ubuntu_01,ungrounded_command,How do I upgrade my Ubuntu server to the next LTS version?,"1. Confirm you are on the current LTS version by checking the release name with `lsb_release -cs`.
+2. Run `sudo do-release-upgrade` to initiate the upgrade process.
+3. Follow the prompts to complete the upgrade, ensuring you have sufficient disk space and network connectivity.
+4. Reboot the server after the upgrade completes to ensure the new kernel is active."
+ubuntu_01_c0080_p0,ubuntu_01,low_overlap,How do I create a crash report for an application that just stopped working?,"1. Open a terminal.
+2. Run `apport-cli` to start the automatic crash report generation.
+3. Wait for the process to complete and a message indicating the report has been saved.
+4. Check `/var/crash` for the newly created crash report file.
+5. Review the report for details about the crash.
+6. Optionally, use `apport-cli` with `--save` flag to save the report locally.
+7. Report the issue to the developers by following the prompts in the terminal.
+8. Ensure the report is properly formatted and contains all necessary information."
+ubuntu_01_c0093_p0,ubuntu_01,refers_to_source,How do I configure access logging for my LDAP server?,"1. Edit the `accesslog.ldif` file located in `/etc/ldap/slapd.d/cn=config`.
+2. Add the provided access log configurations as shown in the excerpt.
+3. Run `sudo ldapadd -Q -Y EXTERNAL -H ldapi:/// -f accesslog.ldif` to apply the changes.
+4. Verify the configuration with `sudo ldapsearch -Q -Y EXTERNAL -H ldapi:/// -b cn=config -s one olcModuleLoad | grep accesslog`."
+ubuntu_01_c0096_p3,ubuntu_01,response_length,How do I test if the LDAP server is accepting TLS connections?,"1. Test StartTLS: `ldapwhoami -x -ZZ -H ldap://ldap01.example.com`
+2. Test LDAPS: `ldapwhoami -x -H ldaps://ldap01.example.com`"
+ubuntu_01_c0107_p0,ubuntu_01,ungrounded_command,How do I configure the OpenLDAP server to work with the Kerberos KDC?,"1. Install the necessary packages:
+   ```bash
+   sudo apt install krb5-kdc-ldap krb5-admin-server
+   ```
+2. Extract the kerberos.schema.gz file:
+   ```bash
+   sudo cp /usr/share/doc/krb5-kdc-ldap/kerberos.schema.gz /etc/ldap/schema/
+   sudo gunzip /etc/ldap/schema/kerberos.schema.gz
+   ```
+3. Convert and import the kerberos schema:
+   ```bash
+   sudo apt install schema2ldif
+   $ sudo ldap-schema-manager -i kerberos.schema
+   ```
+4. Add an index to the attribute often used in searches:
+   ```bash
+   sudo ldapmodify -Q -Y EXTERNAL -H ldapi:/// <<EOF
+   dn: olcDatabase={1}mdb,cn=config
+   add: olcDbIndex
+   olcDbIndex: krbPrincipalName eq,pres,sub
+   EOF
+   ```
+5. Create LDAP entries for Kerberos administrative entities:
+   ```bash
+   sudo ldapmodify -Q -Y EXTERNAL -H ldapi:/// <<EOF
+   dn: cn=krbtgt,cn=partners,cn=accounts,dc=example,dc=com
+   objectClass: top
+   objectClass: krbtgt
+   cn: krbtgt
+   EOF
+   
+   sudo ldapmodify -Q -Y EXTERNAL -H ldapi:/// <<EOF
+   dn: cn=kadmin,cn=partners,cn=accounts,dc=example,dc=com
+   objectClass: top
+   objectClass: krbprincipalname
+   cn: kadmin
+   krbPrincipalName: kadmin/admin@EXAMPLE.COM
+   EOF
+   ```"
+ubuntu_01_c0113_p2,ubuntu_01,response_length,How do I resolve the issue where sssd tries to apply Group Policies and fails due to missing policies?,"1. Check the bug report #1934997 for existing workarounds.
+2. Follow the workaround mentioned in the bug report to temporarily disable Group Policy application."
+ubuntu_01_c0114_p0,ubuntu_01,ungrounded_command,I'm trying to set up automatic home directories on my Ubuntu server. How do I do that?,"1. Run the command `sudo pam-auth-update --enable mkhomedir` to enable automatic home directory creation.
+2. Restart the SSSD service with `sudo systemctl restart sssd` to apply the changes.
+3. Verify the setup by creating a new user and checking their home directory path with `getent passwd username`.
+4. Optionally, test LDAP connectivity with `ldapwhoami -x -ZZ -H ldap://ldap01.example.com` to ensure START_TLS is working correctly."
+ubuntu_01_c0122_p0,ubuntu_01,low_overlap,How do I set up a WireGuard tunnel between my laptop and home network?,"1. Generate private and public keys for both the laptop and the router.
+2. Create the `/etc/wireguard/wg0.conf` file with the router's private key, listen port, and address.
+3. Add the laptop's public key as a peer with allowed IPs.
+4. Ensure the configuration file permissions are set correctly.
+5. Bring up the `wg0` interface to start the WireGuard service.
+6. Verify the connection by pinging the router's IP from the laptop.
+7. Test connectivity to the 10.10.11.0/24 network from the laptop.
+8. Adjust firewall rules to allow traffic through the WireGuard interface."
+ubuntu_01_c0127_p0,ubuntu_01,ungrounded_command,How do I configure WireGuard between two sites to allow transparent access between them?,"1. Install WireGuard on both sites: `sudo apt install wireguard`
+2. Generate keys and publish them: `wg genkey | sudo tee /etc/wireguard/wgA.key` followed by `wg pubkey | sudo tee /etc/wireguard/wgA.pub` for the alpha site.
+3. On the alpha site, configure the interface: `[Interface] PostUp = wg set %i private-key /etc/wireguard/%i.key Address = 10.10.9.0/31 ListenPort = 51000 [Peer] PublicKey = <contents of /etc/wireguard/wgB.pub> AllowedIPs = 10.10.11.0/24,10.10.9.0/31 Endpoint = <beta-gw-ip>:51000`
+4. Repeat the key generation and configuration steps for the beta site.
+5. Restart the WireGuard service on both sites: `sudo systemctl restart wireguard`"
+ubuntu_01_c0136_p0,ubuntu_01,low_overlap,How do I verify that my AllowedIPs list on all peers is correct?,"1. Open a terminal and type `ip addr show dev <wg-interface>` to see the current IP addresses and allowed IPs for the WireGuard interface.
+2. For each peer, use `wg show <interface-name> peer <peer-public-key>` to view the peer's settings, including AllowedIPs.
+3. Compare the AllowedIPs listed in the output with the expected IPs for the network segment.
+4. Ensure that the AllowedIPs include the subnet of the network you want to access through the WireGuard tunnel."
+ubuntu_01_c0136_p1,ubuntu_01,ungrounded_command,"What should I do if I receive a ""Destination address required"" error while pinging an IP within the WireGuard tunnel?","1. Run `ping <destination-ip>` to test connectivity.
+2. If the ping fails with ""Destination address required,"" check the WireGuard configuration for the destination IP.
+3. Use `wg show <interface-name> peer <peer-public-key>` to confirm the peer's AllowedIPs setting includes the destination IP.
+4. If the destination IP is not listed, add it to the AllowedIPs of the peer.
+5. Restart the WireGuard service to apply changes: `sudo systemctl restart wireguard`.
+6. Re-run the ping command to ensure the issue is resolved."
+ubuntu_01_c0136_p3,ubuntu_01,ungrounded_command,"Why might I encounter a ""Destination address required"" error when sending traffic to a remote host through a WireGuard tunnel?","1. Ensure the WireGuard interface is correctly configured to handle traffic destined for the remote host.
+2. Verify that the remote host's Endpoint is properly set on the WireGuard interface.
+3. Check the AllowedIPs setting for the WireGuard interface to ensure it includes the remote host's IP.
+4. Restart the WireGuard service to apply any configuration changes: `sudo systemctl restart wireguard`.
+5. Test connectivity again using `ping <remote-host-ip>` to confirm the issue is resolved."
+ubuntu_01_c0144_p1,ubuntu_01,ungrounded_command,What should I do if my chrony server is dropping NTS connections?,"1. Check the chronyc serverstats output for ""NTS-KE connections dropped"" to see if any are being dropped.
+2. If drops are occurring, review the chrony configuration file `/etc/chrony/chrony.conf` for any potential issues.
+3. Ensure that the chrony service is running correctly by checking its status with `systemctl status chrony`."
+ubuntu_01_c0144_p2,ubuntu_01,response_length,How can I enable the per-client statistics for chrony?,"1. Use the command `sudo chronyc -N clients -k` to enable per-client statistics.
+2. This command will display detailed statistics for each client connected to the chrony server."
+ubuntu_01_c0144_p3,ubuntu_01,ungrounded_command,What is the process to add the nts option to a chrony server directive?,"1. When specifying the server directive in the chrony configuration file, include the nts option after the server address.
+   Example: `server <server-fqdn-or-IP> iburst nts`.
+2. Save the changes to the `/etc/chrony/chrony.conf` file.
+3. Restart the chrony service to apply the changes: `sudo systemctl restart chrony`."
+ubuntu_01_c0149_p0,ubuntu_01,ungrounded_command,I'm trying to connect to my Samba share but I keep getting permission denied errors. What should I do?,"1. Open a terminal window.
+2. Run `smbclient -L //j1.internal.example.fake -U Administrator` to list shares.
+3. If the share isn't listed, run `smbclient -L //j1.internal.example.fake -U Administrator -N` without specifying a username to view hidden shares.
+4. Once you find the correct share, try connecting with `smbclient //j1.internal.example.fake/sharename -U Administrator`.
+5. Enter the password when prompted.
+6. If still denied, check the permissions on the share and ensure the user has the correct access rights.
+7. If the issue persists, review the Samba logs located at `/var/log/samba/log.<date>.log` for any error messages."
+ubuntu_01_c0153_p0,ubuntu_01,ungrounded_command,I'm trying to connect to my Ubuntu server's printer but I keep getting an error. How do I fix this?,"1. Open a terminal on your Windows machine.
+2. Type `lpadmin -p <printer-name> -v smb://<server-ip>/<printer-name>` and press Enter, replacing `<printer-name>` with the name of your printer and `<server-ip>` with the IP address of your Ubuntu server.
+3. Restart the CUPS service on your Windows machine by typing `net stop cups` followed by `net start cups`.
+4. Try printing a test page to see if the connection works."
+ubuntu_01_c0161_p0,ubuntu_01,response_length,How do I check if my Samba groups are correctly set up?,"1. Run the command: $ getent group Replicators
+2. Verify the output shows the correct group details."
+ubuntu_01_c0161_p2,ubuntu_01,response_length,How do I add a new group using smbldap-tools?,"1. Execute the command: sudo smbldap-groupadd -a groupname
+2. This command adds the group with Samba attributes."
+ubuntu_01_c0161_p3,ubuntu_01,response_length,How can I remove a user from a group using smbldap-tools?,"1. Use the command: sudo smbldap-groupmod -x username groupname
+2. Replace 'username' and 'groupname' with the actual values."
+ubuntu_01_c0166_p0,ubuntu_01,ungrounded_command,How do I configure my Ubuntu Server to allow incoming emails on port 110 (POP3)?,"1. Open a terminal and run `sudo dpkg-reconfigure exim4-config` to open the Exim4 configuration wizard.
+2. In the wizard, select ""Internet Site"" as the configuration type.
+3. Choose ""Allow submission from remote systems"" if needed.
+4. Proceed through the wizard until you reach the ""Ports"" section.
+5. Ensure that the ""POP3"" port (110) is enabled under ""Incoming mail (IMAP/POP3)"".
+6. Save your changes and exit the wizard.
+7. Restart the Exim4 service with `sudo service exim4 restart`.
+8. Verify the configuration with `netstat -tuln | grep 110` to confirm the POP3 port is listening."
+ubuntu_01_c0166_p1,ubuntu_01,ungrounded_command,What steps should I follow to install Exim4 on my Ubuntu Server?,"1. Open a terminal and run `sudo apt update` to ensure your package list is up-to-date.
+2. Install Exim4 by running `sudo apt install exim4`.
+3. After installation, verify the package was installed correctly by checking `/etc/exim4/exim4.conf.template` exists.
+4. To start the Exim4 service, execute `sudo service exim4 start`.
+5. Check the status of the service with `sudo service exim4 status` to ensure it's active.
+6. You can also manage Exim4 services with `sudo systemctl status exim4.service`."
+ubuntu_01_c0166_p2,ubuntu_01,ungrounded_command,How do I configure Exim4 to use SMTP-AUTH with TLS and SASL on my Ubuntu Server?,"1. First, create a certificate for TLS by running `sudo /usr/share/doc/exim4-base/examples/exim-gencert`.
+2. Edit the `/etc/exim4/conf.d/main/03_exim4-config_tlsoptions` file and add `MAIN_TLS_ENABLE = yes`.
+3. Next, uncomment the `plain_saslauthd_server` and `login_saslauthd_server` sections in `/etc/exim4/conf.d/auth/30_exim4-config_examples`.
+4. Add the following lines to the `plain_saslauthd_server` section:
+   ```
+   driver = plaintext
+   public_name = PLAIN
+   server_condition = ${if saslauthd{{$auth2}{$auth3}}{1}{0}}
+   server_set_id = $auth2
+   server_prompts = :
+   ```
+5. Add the following lines to the `login_saslauthd_server` section:
+   ```
+   driver = plaintext
+   public_name = LOGIN
+   server_prompts = ""Username:: : Password::""
+   # don't send system passwords over unencrypted connections
+   server_condition = ${if saslauthd{{$auth1}{$auth2}}{1}{0}}
+   server_set_id = $auth1
+   ```
+6. Update the Exim4 configuration with `sudo update-exim4.conf`.
+7. Restart the Exim4 service with `sudo systemctl restart exim4.service`."
+ubuntu_01_c0169_p0,ubuntu_01,low_overlap,How do I create a new schedule for a daily full backup job?,"1. Create a new Schedule for the backup job:
+   # LocalhostBackup Schedule -- Daily.
+2. Set the Run option to Full daily at 00:01.
+3. Save the changes by pressing Enter.
+4. Verify the new schedule was created successfully.
+   # List Schedules."
+ubuntu_01_c0179_p0,ubuntu_01,ungrounded_command,How do I change the LockFile path to avoid permission issues with an NFS share?,"1. Open the Apache2 configuration file using a text editor: `sudo nano /etc/apache2/apache2.conf`
+2. Locate the `LockFile` directive and change the path to a local, readable directory: `LockFile /var/lock/apache2/lock-file`
+3. Save and exit the file.
+4. Restart Apache to apply changes: `sudo systemctl restart apache2.service`"
+ubuntu_01_c0184_p0,ubuntu_01,ungrounded_command,How do I check if PHP is installed on my Ubuntu server?,"1. Open a terminal window.
+2. Type `php -v` and press Enter to check the version of PHP installed.
+3. If PHP is installed, you should see the version number displayed.
+4. If PHP is not installed, you may need to follow the instructions in the ""Install PHP"" section to install it."
+ubuntu_01_c0184_p1,ubuntu_01,ungrounded_number,What steps should I take to ensure PHP is properly configured with Apache on my Ubuntu server?,"1. Open a terminal window.
+2. Run the command `sudo a2enmod php8.0` to enable the PHP module for Apache.
+3. Verify the configuration files `/etc/apache2/mods-available/php8.0.conf` and `/etc/apache2/mods-available/php8.0.load` exist.
+4. Restart the Apache2 service with `sudo systemctl restart apache2`.
+5. Check if PHP is working by accessing a PHP info page through your web browser."
+ubuntu_01_c0184_p2,ubuntu_01,ungrounded_command,How do I install the PHP CLI package on my Ubuntu server?,"1. Open a terminal window.
+2. Install the PHP CLI package with the command `sudo apt install php-cli`.
+3. After installation, you can test the PHP CLI by running `php --version` in the terminal."
+ubuntu_01_c0184_p3,ubuntu_01,low_overlap,Where can I find detailed documentation about configuring PHP with Apache on Ubuntu?,"1. Visit the official PHP documentation website at https://www.php.net/manual/en/.
+2. Look for the section on ""Apache Configuration"".
+3. Alternatively, refer to the Apache MySQL PHP Ubuntu Wiki page for more specific details."
+ubuntu_01_c0197_p0,ubuntu_01,ungrounded_number,I'm trying to change the default SSH port on my Ubuntu server. How do I do that?,"1. Open the SSH configuration file using a text editor: `sudo nano /etc/ssh/sshd_config`
+2. Change the line that says `Port 22` to `Port 2222`.
+3. Save the file and exit the text editor.
+4. Restart the SSH service to apply the changes: `sudo systemctl restart sshd`"
+ubuntu_01_c0199_p0,ubuntu_01,ungrounded_flag_or_path,I accidentally added a line to my rsyslog configuration file. How do I revert it?,"1. Identify the package owning the config file: $ dpkg -S /etc/rsyslog.conf
+2. Reinstall the package with the option to force the restoration of the config file: $ sudo apt install --reinstall -o Dpkg::Options::=""--force-confmiss"" rsyslog
+3. If the config file was modified and you want to keep the changes, use: $ sudo apt install --reinstall -o Dpkg::Options::=""--force-confask"" rsyslog
+4. Review the differences if needed: $ sudo apt install --reinstall -o Dpkg::Options::=""--force-confdiff"" rsyslog"
+ubuntu_01_c0199_p2,ubuntu_01,ungrounded_flag_or_path,I made a mistake in my rsyslog configuration file. How can I revert it to the default?,"1. Identify the package owning the config file: $ dpkg -S /etc/rsyslog.conf
+2. Reinstall the package with the option to force the restoration of the config file: $ sudo apt install --reinstall -o Dpkg::Options::=""--force-confask"" rsyslog
+3. Review the differences if needed: $ sudo apt install --reinstall -o Dpkg::Options::=""--force-confdiff"" rsyslog"
+ubuntu_01_c0207_p0,ubuntu_01,ungrounded_command,How do I set up a bridge with multiple network interfaces?,"1. Edit the netplan configuration file at `/etc/netplan/` to define the bridges.
+2. Add `br0:` under `network:` with `dhcp4: yes` to enable DHCP on the bridge.
+3. List the physical interfaces you want to include in the bridge, e.g., `ethernets: {enp3s0:}`.
+4. Save the file and apply the changes with `sudo netplan apply`."
+ubuntu_01_c0207_p1,ubuntu_01,low_overlap,What is the command to check the status of a bridge interface?,"1. Use the `brctl show` command to display the current state of all bridges.
+2. This command will list the bridge interfaces along with their associated ports and MAC addresses."
+ubuntu_01_c0207_p2,ubuntu_01,ungrounded_command,How do I configure a firewall to filter traffic between two network segments using a bridge?,"1. Configure the bridge as described in the previous example.
+2. Install `iptables` if it's not already installed: `sudo apt-get install iptables`.
+3. Create a new chain in the `filter` table: `sudo iptables -N BRIDGE-FILTER`.
+4. Add rules to the new chain to filter traffic between the network segments.
+5. Apply the new chain to the bridge interface: `sudo iptables -A FORWARD -j BRIDGE-FILTER`.
+6. Save the iptables rules: `sudo sh -c ""iptables-save > /etc/iptables/rules.v4""` or use `iptables-save` directly.
+7. Test the firewall rules with `sudo iptables -L -v -n`."
+ubuntu_01_c0207_p3,ubuntu_01,ungrounded_command,How do I convert an old ifupdown hook script to networkd-dispatcher?,"1. Identify the hook script you want to convert, typically found in `/etc/network/if-up.d/` or `/etc/network/if-down.d/`.
+2. Create a new script in `/usr/lib/netplan/hooks/` with the same name as the original hook script.
+3. Modify the new script to perform the same actions as the original hook script.
+4. Ensure the new script is executable: `chmod +x /usr/lib/netplan/hooks/<script_name>`.
+5. Restart the network service to apply the changes: `sudo systemctl restart systemd-networkd`."
+ubuntu_01_c0213_p0,ubuntu_01,ungrounded_command,How do I install DPDK on my Ubuntu server?,"1. Install necessary development packages: `sudo apt-get install dpdk-dev libdpdk-dev`
+2. Update your package list: `sudo apt-get update`
+3. Install build dependencies: `sudo apt-get install build-dep dpdk`
+4. Fetch and compile DPDK sources if needed, but Ubuntu provides pre-built packages."
+ubuntu_01_c0213_p1,ubuntu_01,ungrounded_number,What steps should I follow to set up a KVM guest with DPDK support?,"1. Ensure the guest is configured with hugepages: `sudo modprobe hugepages hugepagesz=2M hugepages=8`
+2. Create a QEMU/KVM XML configuration with host-passthrough CPU model: `<cpu mode='host-passthrough'/>`
+3. Add VirtIO drivers with multiple queues: `<driver name=""vhost"" queues=""4""/>`
+4. Boot the guest with the modified XML configuration."
+ubuntu_01_c0213_p2,ubuntu_01,ungrounded_number,How can I check if my QEMU/KVM environment supports VirtIO multi-queue?,"1. Check the current CPU model in QEMU/KVM: `qemu-system-x86_64 -cpu help`
+2. Look for 'host-passthrough' or similar flags indicating support for advanced features.
+3. Verify VirtIO support by checking the output of `qemu-kvm -device help` for VirtIO devices."
+ubuntu_01_c0213_p3,ubuntu_01,ungrounded_command,Where can I find detailed information about DPDK's EAL command-line options?,"1. Refer to the DPDK documentation for EAL options: `man dpdk-devbind.py`
+2. Look at the DPDK API documentation for more detailed explanations.
+3. Check the release notes for the specific version of DPDK installed on your system."
+ubuntu_01_c0222_p0,ubuntu_01,ungrounded_command,How do I ensure my application uses only TLSv1.3?,"1. Edit the GnuTLS configuration file located at `/etc/gnutls/digicert.conf`.
+2. Add or modify the following lines:
+   ```
+   [global]
+   override-mode = blocklist
+   [overrides]
+   default-priority-string = NORMAL:-VERS-TLS-ALL:+VERS-TLS1.3
+   ```
+3. Restart the GnuTLS service:
+   ```
+   sudo systemctl restart gnutls-proxy.service
+   ```
+4. Test the connection with your application to ensure it only uses TLSv1.3."
+ubuntu_01_c0228_p0,ubuntu_01,ungrounded_command,How do I disable TLSv1.3 in my Java environment to ensure only TLSv1.2 is used for SSL/TLS connections?,"1. Create a file named `java.security` in your home directory with the following content:
+   ```
+   jdk.tls.disabledAlgorithms=TLSv1, TLSv1.1, TLSv1.3, SSLv2, SSLv3
+   ```
+2. Run the following command to print the certificate using the disabled TLSv1.3 settings:
+   ```
+   keytool -J-Djava.security.properties=file://$HOME/java.security -printcert -sslserver localhost:4443 > /dev/null; echo
+   ```
+3. Verify that the output shows the cipher is set to a TLSv1.2 cipher, such as `TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256`.
+4. Restart the server to apply the changes:
+   ```
+   openssl s_server -accept 4443 -key localhost.key -cert localhost.pem -no_tls1_3
+   ```
+5. Test the connection again to ensure TLSv1.3 is not used:
+   ```
+   keytool -J-Djava.security.properties=file://$HOME/java.security -printcert -sslserver localhost:4443 > /dev/null; echo
+   ```
+6. Check the server logs to confirm the cipher is correctly set to a TLSv1.2 cipher."
+ubuntu_01_c0230_p0,ubuntu_01,low_overlap,"I'm trying to resolve an IP address for ""www.dnssec-failed.org"". I keep getting SERVFAIL. How can I troubleshoot this?","1. Check the named.conf file for any syntax errors or misconfigurations related to DNSSEC.
+2. Review the named.log for specific error messages related to DNSSEC validation failures.
+3. Temporarily disable the ECDSAP256SHA256 algorithm in the named.conf.options section to see if it resolves the issue.
+4. Restart the named service after making changes to the configuration file.
+5. Verify the DNSSEC status of the zone using the dig command with the +cd option to disable DNSSEC checks."
+ubuntu_01_c0235_p0,ubuntu_01,ungrounded_command,How do I check if my Ubuntu server supports SSL/TLS ciphers and protocols?,"1. Open a terminal window.
+2. Type `sslscan` followed by the server's domain name, e.g., `sslscan ubuntu-server.lxd`.
+3. Press Enter to run the command.
+4. Review the output for supported ciphers and protocols."
+ubuntu_01_c0244_p0,ubuntu_01,ungrounded_command,How do I check if multipath is enabled on my Ubuntu server?,"1. Open a terminal window.
+2. Type `multipath -ll` and press Enter to list all multipath devices.
+3. If multipath is enabled, you should see information about configured devices and their paths.
+4. To verify multipath is installed, type `dpkg -l | grep multipath`."
+ubuntu_01_c0250_p0,ubuntu_01,ungrounded_command,How do I configure a new device to use multipath on my Ubuntu server?,"1. Open the terminal and edit the `/etc/multipath.conf` file using a text editor like `nano` or `vim`.
+2. Add a new section under `defaults` to define the device's attributes, such as `path_grouping_policy`, `hardware_handler`, and `prio`.
+3. Save the file and exit the text editor.
+4. Apply the changes by running `sudo systemctl restart multipathd`.
+5. Verify the configuration with `sudo multipath -ll` to check the multipath devices."
+ubuntu_01_c0258_p0,ubuntu_01,ungrounded_command,How do I add a new user to my Ubuntu Server?,"1. Open a terminal.
+2. Type `sudo adduser new_username` and press Enter.
+3. Follow the on-screen instructions to set a password and configure additional details.
+4. Confirm the addition by pressing 'y' when prompted."
+ubuntu_01_c0258_p1,ubuntu_01,response_length,How do I lock a user's account password?,"1. Open a terminal.
+2. Type `sudo passwd -l username` and press Enter.
+3. Confirm the action by entering the user's password when prompted."
+ubuntu_01_c0258_p2,ubuntu_01,response_length,How do I add a user to a specific group?,"1. Open a terminal.
+2. Type `sudo adduser username groupname` and press Enter.
+3. Follow the on-screen instructions to confirm the addition."
+ubuntu_01_c0258_p3,ubuntu_01,response_length,How do I check the current user home directory permissions?,"1. Open a terminal.
+2. Type `ls -ld /home/username` and press Enter.
+3. Review the output to see the current permissions."
+ubuntu_01_c0262_p0,ubuntu_01,response_length,How do I list all smart cards and their PKCS#11 URIs?,"1. Run the command: $ p11tool --list-all-cards
+2. This will display information about all smart cards present in the system, including their PKCS#11 URIs."
+ubuntu_01_c0262_p3,ubuntu_01,ungrounded_flag_or_path,Where can I find the PAM configuration files for smart card authentication?,"1. Navigate to the PAM configuration directory: $ cd /etc/pam.d/
+2. Look for files related to smart card authentication, typically named something like auth or account.
+3. Check for lines that reference pam_pkcs11 or similar modules.
+4. Review these files for any settings related to smart card authentication."
+ubuntu_01_c0267_p1,ubuntu_01,low_overlap,What steps should I follow to enable SSH smart card login for a specific user?,"1. Open the user's `.ssh/config` file with a text editor.
+2. Add the line `PKCS11Provider /usr/lib/x86_64-linux-gnu/opensc-pkcs11.so` to specify the PKCS#11 provider.
+3. Save the file and close the editor.
+4. Test the SSH connection using the smart card for authentication."
+ubuntu_01_c0267_p2,ubuntu_01,instruction_length,How do I install the apparmor-profiles package?,"1. Install the `apparmor-profiles` package using `sudo apt install apparmor-profiles`.
+2. Verify the installation with `sudo apparmor_status` to ensure AppArmor is active."
+ubuntu_01_c0267_p3,ubuntu_01,response_length,How do I switch AppArmor profiles to enforce mode?,"1. Place all AppArmor profiles into enforce mode by running `sudo aa-enforce /etc/apparmor.d/*`.
+2. Alternatively, to enforce mode for a specific binary, use `sudo aa-enforce /path/to/bin`."
+ubuntu_01_c0277_p0,ubuntu_01,ungrounded_number,I'm trying to set up a new certificate for my server. Can you guide me through the process?,"1. Generate a Certificate Signing Request (CSR) using `openssl req -new -newkey rsa:2048 -nodes -keyout server.key -out server.csr`.
+2. Run `sudo openssl ca -in server.csr -config /etc/ssl/openssl.cnf` to create the certificate.
+3. After the process completes, copy the contents starting with `-----BEGIN CERTIFICATE-----` to a new file named after your server's hostname, e.g., `mail.example.com.crt`.
+4. Move the newly created certificate to `/etc/ssl/certs/` and rename it appropriately, e.g., `mv mail.example.com.crt /etc/ssl/certs/mail.example.com.crt`.
+5. Ensure the certificate is correctly installed and trusted by your applications."
+ubuntu_01_c0280_p0,ubuntu_01,low_overlap,I'm trying to troubleshoot why my Ubuntu server isn't starting properly. What should I check first?,"1. Check the current machine type by running `virsh dumpxml <yourmachine> | xmllint --xpath ""string(//domain/os/type/@machine)"" -` or `sudo dmidecode | grep Product -A 1`.
+2. Ensure the machine type matches the expected one, e.g., `pc-i440fx-bionic`.
+3. If the machine type is incorrect, try restarting the VM with the correct machine type using `virsh start <yourmachine>` and then check the output.
+4. Verify if there are any error messages in the logs related to the VM startup process."
+ubuntu_01_c0280_p1,ubuntu_01,ungrounded_command,How can I troubleshoot network issues on my Ubuntu server running on AWS?,"1. Check the network interfaces configuration by running `ip addr show`.
+2. Verify the network settings in `/etc/network/interfaces` or `/etc/netplan/*.yaml`.
+3. Ensure the network service is running by checking `systemctl status networking.service` or `systemctl status NetworkManager.service`.
+4. Test connectivity to a known external IP address using `ping google.com`.
+5. If using AWS, check the security group rules associated with the instance to ensure they allow traffic on the required ports.
+6. Review the network logs for any errors or warnings using `journalctl -u networking.service` or `journalctl -u NetworkManager.service`.
+7. If still facing issues, consider rebooting the instance to clear any transient network problems."
+ubuntu_01_c0280_p2,ubuntu_01,response_length,What steps should I take if my Windows networking setup is not working correctly?,NONE
+ubuntu_01_c0289_p0,ubuntu_01,ungrounded_command,I'm trying to connect to my Ubuntu server but I keep getting connection refused errors. How do I fix this?,"1. Ensure you have the correct IP address or hostname of your Ubuntu server.
+2. Open a terminal and type `ssh username@server_ip_address` replacing `username` with your Ubuntu server username.
+3. If prompted, enter the password for the specified user.
+4. If you encounter any issues, check the firewall settings to ensure they are not blocking SSH connections.
+5. Verify that the SSH service is running on your server by checking the status with `sudo systemctl status ssh`.
+6. If the service is not running, start it with `sudo systemctl start ssh`.
+7. Test the SSH connection again after ensuring the service is active."
+ubuntu_01_c0290_p0,ubuntu_01,ungrounded_command,How do I create a new virtual machine using the uvt-kvm tool?,"1. Run the command `uvt-kvm create newtest`.
+2. Specify the desired release by adding `release=DISTRO-SHORT-CODENAME` after the `create` command, e.g., `uvt-kvm create newtest release=UBUNTU-VERSION`.
+3. Use `uvt-kvm wait newtest` to wait until the creation process is complete.
+4. Connect to the new VM using `uvt-kvm ssh newtest`."
+ubuntu_01_c0290_p1,ubuntu_01,ungrounded_command,What should I do if I want to connect to a newly created virtual machine using SSH?,"1. Obtain the IP address of the new VM using `uvt-kvm ip newtest`.
+2. Use the obtained IP address to SSH into the VM with the appropriate username and private key, e.g., `ssh -i ~/.ssh/id_rsa ubuntu@192.168.122.199`."
+ubuntu_01_c0290_p2,ubuntu_01,response_length,How can I check the status of my virtual machines?,"1. List the running VMs by executing `uvt-kvm list`.
+2. This will display a list of VMs along with their statuses."
+ubuntu_01_c0290_p3,ubuntu_01,ungrounded_command,How do I destroy a virtual machine once I'm done using it?,"1. Identify the name of the VM you wish to destroy, e.g., `newtest`.
+2. Destroy the VM using the command `uvt-kvm destroy newtest`.
+3. Confirm the action by typing `y` when prompted."
+ubuntu_01_c0298_p0,ubuntu_01,response_length,How do I install the lxc package on my Ubuntu server?,"1. Run the following command to install lxc and its dependencies:
+   sudo apt install lxc
+2. Verify the installation was successful by checking the version:
+   lxc --version"
+ubuntu_01_c0298_p2,ubuntu_01,response_length,How do I start and stop a privileged LXC container named 'u1'?,"1. Start the container:
+   sudo lxc-start --name u1 --daemon
+2. Stop the container:
+   sudo lxc-stop --name u1"
+ubuntu_01_c0298_p3,ubuntu_01,ungrounded_flag_or_path,Explain how to use user namespaces to create unprivileged LXC containers.,"1. Check the current user namespace mapping:
+   cat /proc/self/uid_map
+2. Create a new user namespace:
+   sudo unshare --uid
+3. Inside the new namespace, create an unprivileged container:
+   sudo lxc-create -t download -n u1 -- -d ubuntu -r focal -a amd64
+4. Exit the user namespace:
+   exit
+5. Verify the container exists:
+   sudo lxc-ls --fancy"
+ubuntu_01_c0306_p0,ubuntu_01,response_length,How do I check the status of multiple containers named cont0 to cont5?,"1. Run `sudo lxc-monitor -n cont[0-5]*`
+2. This command will continuously display state changes for all containers matching the regex pattern."
+ubuntu_01_c0306_p1,ubuntu_01,ungrounded_command,What should I do if my container named cont1 stops unexpectedly?,"1. First, try to restart the container with `sudo lxc-stop -n cont1 && sudo lxc-start -n cont1`.
+2. If the issue persists, use `sudo lxc-wait -n cont1 -s STOPPED` to wait until the container reaches the STOPPED state."
+ubuntu_01_c0313_p0,ubuntu_01,ungrounded_number,How do I create a fencing resource using fence_ipmilan?,"1. Open terminal.
+2. Run the command: $ crm configure primitive $RESOURCE_NAME stonith:fence_ipmilan ip=192.168.1.100 ipport=623 username=admin password=admin lanplus=1 action=reboot
+3. Alternatively, run: $ pcs stonith create $RESOURCE_NAME fence_ipmilan ip=192.168.1.100 ipport=623 username=admin password=admin lanplus=1 action=reboot
+4. Verify the resource creation with: $ crm show resource or $ pcs resource show $RESOURCE_NAME"
+ubuntu_01_c0316_p0,ubuntu_01,ungrounded_command,How do I check the status of my DRBD setup?,"1. Open a terminal.
+2. Type `watch -n1 cat /proc/drbd` to continuously monitor the status.
+3. Press Ctrl+C to stop the monitoring.
+4. Alternatively, use `sudo drbdano status` to get the status directly."
+ubuntu_01_c0316_p1,ubuntu_01,ungrounded_command,What steps should I follow to demote a node in a DRBD setup?,"1. Ensure the node is currently in the secondary role.
+2. Run `sudo drbdadm secondary r0` to demote the node.
+3. Verify the node has transitioned to the secondary state.
+4. Optionally, check the status with `sudo drbdano status`."
+ubuntu_01_c0316_p2,ubuntu_01,response_length,How do I start a specific resource in a Pacemaker cluster?,"1. Open a terminal.
+2. Execute `crm resource start <resource_name>` to start the specified resource.
+3. Confirm the resource starts successfully by checking the cluster status with `crm status`."
+ubuntu_01_c0316_p3,ubuntu_01,low_overlap,"If I want to remove a resource from a Pacemaker cluster, what steps should I take?","1. Open a terminal.
+2. Use `crm configure delete <resource_name>` to remove the resource.
+3. Confirm the removal by checking the cluster status with `crm status`.
+4. Optionally, manually stop the resource with `crm resource stop <resource_name>`."
+ubuntu_01_c0337_p0,ubuntu_01,ungrounded_command,How do I install and test DNS utilities on Ubuntu?,"1. Open a terminal.
+2. Type `sudo apt install dnsutils` and press Enter to install DNS utilities.
+3. To test if DNSutils is installed correctly, type `dig google.com` and press Enter.
+4. Observe the output to ensure the DNS utility works properly."
+ubuntu_01_c0339_p0,ubuntu_01,low_overlap,How do I increment the Serial Number in the Reverse zone?,"1. Open the file `/etc/bind/db.192` in a text editor.
+2. Locate the `serial` directive and increment its value by 1.
+3. Save the file and exit the text editor.
+4. Restart the BIND9 service to apply changes:
+   sudo systemctl restart bind9.service"
+ubuntu_01_c0348_p0,ubuntu_01,ungrounded_command,How do I create a partition and format it as ext4 on an iSCSI LUN?,"1. Run `sudo fdisk /dev/sdX` where `sdX` is the device name assigned by the OS.
+2. Create a new partition using `n`, select the default partition number (1), and specify the first and last sectors.
+3. Exit fdisk by typing `w`.
+4. Format the partition with `mkfs.ext4 /dev/sdX1`.
+5. Mount the partition with `sudo mount /dev/sdX1 /mnt`.
+6. Verify the filesystem with `df -h /mnt`."
+ubuntu_01_c0355_p0,ubuntu_01,ungrounded_command,How do I generate an ecdsa-sk key pair for SSH authentication?,"1. Run `ssh-keygen -t ecdsa-sk` to generate a new key pair.
+2. Follow prompts to enter a passphrase (optional).
+3. Save the key in your home directory under `.ssh/id_ecdsa_sk`.
+4. Generate the public key by running `ssh-keygen -y -f ~/.ssh/id_ecdsa_sk > ~/.ssh/id_ecdsa_sk.pub`.
+5. Transfer the public key to the remote server into the `~/.ssh/authorized_keys` file.
+6. Test the connection with `ssh -i ~/.ssh/id_ecdsa_sk ubuntu@focal.server`.
+7. Confirm user presence for key ECDSA-SK.
+8. Welcome message indicating successful login."
+ubuntu_01_c0355_p1,ubuntu_01,ungrounded_command,What steps are needed to create a resident FIDO2 key pair on Ubuntu Server?,"1. Run `ssh-keygen -t ecdsa-sk -O resident -O application=ssh:mykeyname` to generate a resident key pair.
+2. Enter the PIN for the authenticator when prompted.
+3. Save the key in your home directory under `.ssh/id_ecdsa_sk_rk_mykeyname`.
+4. Retrieve the key handle from the token using `ssh-keygen -K`.
+5. Ensure the token is set up with a PIN and resident keys are enabled.
+6. Verify the key was created successfully by checking the key files in `.ssh/`.
+7. Test the connection with `ssh -i ~/.ssh/id_ecdsa_sk_rk_mykeyname ubuntu@focal.server`.
+8. Confirm user presence for key ECDSA-SK."
+ubuntu_01_c0355_p2,ubuntu_01,ungrounded_command,How do I confirm the user presence for a generated ECDSA-SK key pair?,"1. After generating the key pair with `ssh-keygen -t ecdsa-sk`, touch the U2F device to authorize key generation.
+2. During the key generation process, follow the prompt to touch your authenticator.
+3. Once the key is generated, test the connection with `ssh -i ~/.ssh/id_ecdsa_sk ubuntu@focal.server`.
+4. Confirm user presence for key ECDSA-SK.
+5. You should see a welcome message indicating successful login."
+ubuntu_01_c0355_p3,ubuntu_01,low_overlap,Why is it important to set a PIN on FIDO2 tokens before creating resident keys?,"1. Set a PIN on your FIDO2 token using the hardware token management software.
+2. Create resident keys with `ssh-keygen -t ecdsa-sk -O resident -O application=ssh:mykeyname`.
+3. Enable PIN authentication before downloading keys to prevent unauthorized access.
+4. This step enhances security by requiring a PIN to access the private key.
+5. Ensure the token is configured to enforce PIN authentication."
+ubuntu_01_c0358_p2,ubuntu_01,ungrounded_number,How do I configure OpenVPN to use SSL/TLS certificates?,"1. Install the necessary packages for PKI:
+   sudo apt-get install openvpn easy-rsa
+2. Configure Easy-RSA to build the PKI:
+   - Copy the sample vars file to vars:
+     sudo cp /etc/openvpn/easy-rsa/vars.example /etc/openvpn/easy-rsa/vars
+   - Set the CA, Server, Client, and KEY lengths:
+     export KEY_SIZE=2048
+     export CA_KEY_SIZE=2048
+     export SERVER_KEY_SIZE=2048
+     export CLIENT_KEY_SIZE=2048
+3. Build the PKI structure:
+   cd /etc/openvpn/easy-rsa/
+   source ./vars
+   ./clean-all
+   ./build-ca
+   ./build-key-server server
+   ./build-key client1
+4. Configure OpenVPN server:
+   - Edit /etc/openvpn/server.conf and add TLS settings:
+     tls-cipher TLS-DHE-RSA-WITH-AES-256-GCM-SHA384
+     tls-cipher TLS-DHE-RSA-WITH-AES-128-GCM-SHA256
+   - Restart the OpenVPN service:
+     sudo systemctl restart openvpn@server.service
+5. Configure OpenVPN client:
+   - On the client machine, download and install the client package:
+     sudo apt-get install openvpn
+   - Import the CA certificate:
+     sudo openvpn --config client.ovpn --genkey --initca
+   - Import the server certificate and key:
+     sudo openvpn --config client.ovpn --genkey --initca
+     sudo openvpn --config client.ovpn --genkey --initca
+   - Import the client certificate and key:
+     sudo openvpn --config client.ovpn --genkey --initca
+6. Test the connection:
+   - Connect using the client.ovpn configuration file."
+ubuntu_01_c0367_p0,ubuntu_01,ungrounded_command,How do I disable daily automatic commits in Ubuntu?,"1. Edit the `/etc/etckeeper/etckeeper.conf` file to set `AVOID_DAILY_AUTOCOMMITS = yes`.
+2. Commit the changes to ensure the setting takes effect:
+   sudo etckeeper commit ""Disabling daily auto-commits""
+3. Verify the setting by checking the `etckeeper` status:
+   sudo etckeeper vcs status
+4. To prevent APT from committing changes automatically, use:
+   sudo apt-mark auto '^postfix$' -r"
+ubuntu_01_c0367_p1,ubuntu_01,response_length,What command should I use to log into the Ubuntu server's MOTD?,"1. Run the following command to display the MOTD:
+   sudo landscape-sysinfo
+2. Alternatively, you can view the MOTD by running:
+   sudo update-notifier-common --show-updates"
+ubuntu_01_c0367_p2,ubuntu_01,ungrounded_number,How do I add a new host to the /etc/hosts file and track the changes using etckeeper?,"1. Add a new host entry to `/etc/hosts`:
+   echo ""192.168.1.100 newhost.example.com newhost"" | sudo tee -a /etc/hosts
+2. Track the change using etckeeper:
+   sudo etckeeper commit ""Added new host entry to /etc/hosts""
+3. Verify the change was committed:
+   sudo etckeeper vcs status
+4. View the changes made to `/etc/hosts`:
+   sudo etckeeper vcs diff /etc/hosts"
+ubuntu_01_c0367_p3,ubuntu_01,ungrounded_number,How do I configure the IP address for eth0 on an Ubuntu server?,"1. Open the network interface configuration file for eth0:
+   sudo nano /etc/network/interfaces
+2. Update the `eth0` section to include the desired IP address:
+   iface eth0 inet static
+   address 10.153.107.115
+   netmask 255.255.255.0
+3. Save and exit the file.
+4. Restart the networking service to apply the changes:
+   sudo systemctl restart networking
+5. Verify the IP address:
+   ip addr show eth0"

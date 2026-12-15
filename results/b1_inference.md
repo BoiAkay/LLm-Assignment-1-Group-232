@@ -1,15 +1,15 @@
 ## B1 Inference
 
-1. **Observation:** 191 of 334 selected chunks produced 584 parsed pairs; 249 (42.6%) passed the automatic checks and 249 remain after review: 198 train and 51 eval (20.5%, split by chunk with seed 42).
-2. **Evidence:** rejections by reason: {'low_overlap': 157, 'ungrounded_command': 79, 'response_length': 54, 'ungrounded_number': 24, 'duplicate': 11, 'ungrounded_flag_or_path': 4, 'truncated': 3, 'instruction_length': 2, 'refers_to_source': 1}. Review: no pair has been reviewed by hand yet. Pairs per document: {'aws_04': 125, 'aws_01': 63, 'aws_03': 46, 'aws_02': 15}.
-3. **Mechanism:** The largest rejection reason was `low_overlap` (157 of 335): answers drifted from the source wording toward general model knowledge. The grounding check is lexical, so it cannot detect wrong step order or a wrong claim built from correct words; unreviewed pairs carry that risk.
-4. **Decision:** Do not freeze yet: 251 pairs short of the target; 143 selected chunks are not generated yet; only 0 review rows have a verdict (need 50).
+1. **Observation:** 334 of 334 selected chunks produced 928 parsed pairs; 378 (40.7%) passed the automatic checks and 351 remain after review: 280 train and 71 eval (20.2%, split by chunk with seed 42).
+2. **Evidence:** rejections by reason: {'low_overlap': 222, 'ungrounded_command': 163, 'response_length': 89, 'ungrounded_number': 45, 'ungrounded_flag_or_path': 12, 'duplicate': 11, 'instruction_length': 3, 'truncated': 3, 'refers_to_source': 2}. Review: 50 sampled pairs checked by hand (Member 1, Member 2); 27 marked drop, error rate 54.0%. Pairs per document: {'aws_04': 177, 'aws_01': 56, 'aws_03': 42, 'ubuntu_01': 28, 'ms_02': 27, 'aws_02': 15, 'ms_01': 6}.
+3. **Mechanism:** The largest rejection reason was `low_overlap` (222 of 550): answers drifted from the source wording toward general model knowledge. The grounding check is lexical, so it cannot detect wrong step order or a wrong claim built from correct words; unreviewed pairs carry that risk.
+4. **Decision:** Do not freeze yet: 149 pairs short of the target; review error rate 54% is high: tighten the generation prompt and regenerate.
 
 ### Size justification
-249 pairs (target about 500) at a mean of 152 tokens per chat example (median 132) give 30,146 training tokens per epoch (198 x 152). That is enough to shift the style and terminology of a 1.5B to 3B model with a small LoRA adapter and short enough for one QLoRA epoch on a 16 GB GPU, while keeping manual review feasible (0 reviewed pairs = 0% of the accepted pairs). It is too small to add new knowledge, so B2 watches eval loss for overfitting.
+351 pairs (target about 500) at a mean of 148 tokens per chat example (median 131) give 41,485 training tokens per epoch (280 x 148). That is enough to shift the style and terminology of a 1.5B to 3B model with a small LoRA adapter and short enough for one QLoRA epoch on a 16 GB GPU, while keeping manual review feasible (50 reviewed pairs = 13% of the accepted pairs). It is too small to add new knowledge, so B2 watches eval loss for overfitting.
 
 ### Generation settings
-Generator: `Qwen/Qwen2.5-3B-Instruct` (local, open weights), temperature 0.0 (greedy, do_sample=False), max_new_tokens 1400, seed 42, prompt version v2, 4 pairs requested per chunk, chunks of 400 to 600 words with 50-word overlap. Library versions: transformers 5.27.1, torch 2.15.0+cu132. Length limits: instruction 8 to 60 words, response 30 to 250 words; grounding overlap threshold 0.6.
+Generator: `Qwen/Qwen2.5-3B-Instruct` (local, open weights), temperature 0.0 (greedy, do_sample=False), max_new_tokens 1400, seed 42, prompt version v2, 4 pairs requested per chunk, chunks of 400 to 600 words with 50-word overlap. Library versions: transformers not recorded in this session, torch not recorded in this session. Length limits: instruction 8 to 60 words, response 30 to 250 words; grounding overlap threshold 0.6.
 
 ### Exact generation prompt
 System message:
