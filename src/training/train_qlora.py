@@ -267,6 +267,7 @@ def select_and_publish(repo, runs, chosen=None):
     plot_runs([best], res / "loss_curve.png", f"Adapter B ({best['run_id']}): train and eval loss")
     plot_runs(runs, res / "b2_sweep_curves.png", "Hyperparameter sweep")
     shutil.copytree(repo / best["adapter_dir"], repo / "adapters" / "adapter_B", dirs_exist_ok=True)
+    shutil.copy2(res / "training_args.json", repo / "adapters" / "adapter_B" / "training_args.json")     # roadmap: adapter_B holds the PEFT files plus training_args.json
     return best
 
 

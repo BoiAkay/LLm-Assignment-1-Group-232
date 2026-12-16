@@ -142,12 +142,12 @@ def agreement(r1, r2, k=5):
     return {"ratings": len(a), "exact": float((a == b).mean()), "within_1": float((np.abs(a - b) <= 1).mean()), "kappa": kappa}
 
 
-def final_table(repo):
+def final_table(repo, sheets=("b3_ratings_rater1.csv", "b3_ratings_rater2.csv"), names=("rater 1", "rater 2")):
     """Average of the two raters per prompt and model, joined to the side-by-side outputs; returns (table, overall, discussion text)."""
     repo = Path(repo)
     res = repo / "results"
     key = json.loads((res / "b3_blind_key.json").read_text(encoding="utf-8"))
-    (r1, h1), (r2, h2) = read_ratings(res / "b3_ratings_rater1.csv"), read_ratings(res / "b3_ratings_rater2.csv")
+    (r1, h1), (r2, h2) = read_ratings(res / sheets[0]), read_ratings(res / sheets[1])
     assert r1.index.equals(r2.index), "the two sheets have different rows"
     long = ((r1 + r2) / 2).assign(**{HALLU: (h1 + h2) / 2})
     long["model"] = [key[f"{p}_{lab}"] for p, lab in long.index]
@@ -175,7 +175,7 @@ def final_table(repo):
         o = ood.iloc[0]
         lines.append(f"- out-of-domain ({OOD['text']!r}): adapter answered {o.adapter_output[:120]!r}; NF4 base answered {o.base_nf4_output[:120]!r}; "
                      f"adapter repeat ratio {o.adapter_repeat_ratio:.2f}, domain words {int(o.adapter_domain_words)} vs base {int(o.base_nf4_domain_words)}.")
-    lines.append(f"- agreement of the two raters: exact {ag['exact']:.0%}, within 1 point {ag['within_1']:.0%}, quadratic kappa {ag['kappa']:.2f} over {ag['ratings']} ratings (3 prompts: unstable).")
+    lines.append(f"- agreement of {names[0]} and {names[1]}: exact {ag['exact']:.0%}, within 1 point {ag['within_1']:.0%}, quadratic kappa {ag['kappa']:.2f} over {ag['ratings']} ratings (3 prompts: unstable).")
     text = "\n".join(lines) + "\n"
     (res / "b3_discussion.txt").write_text(text, encoding="utf-8")
     return table, overall, text

@@ -1,7 +1,10 @@
-"""Member 2 checks on CPU with a tiny random model: assistant-only masking, sweep and publish, resume, B3 hand-off and final table."""
+"""Member 2 checks on CPU with a tiny random model: assistant-only masking, sweep and publish, resume, B3 hand-off, raters, final table and the G3 package."""
 import json
 import math
+import shutil
+import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 import pandas as pd
@@ -12,7 +15,7 @@ torch = pytest.importorskip("torch")
 pytest.importorskip("peft")
 from transformers import Qwen2Config, Qwen2ForCausalLM  # noqa: E402
 
-from src.training import b3_eval, load_model as lm, train_qlora as tq  # noqa: E402
+from src.training import b3_eval, handoff, load_model as lm, raters, train_qlora as tq  # noqa: E402
 from src.training.chat_format import IGNORE, encode_pair  # noqa: E402
 
 PAIRS = [{"instruction": f"How do I fix problem number {i} when SSH to my Ubuntu server fails?",
@@ -156,3 +159,143 @@ def test_auto_checks():
     chk = b3_eval.auto_checks(text, 150, b3_eval.corpus_words(CORPUS))
     assert chk["hit_limit"] and chk["numbered_steps"] == 3 and chk["unsupported_commands"] == 2
     assert b3_eval.auto_checks("go to the router and reset it now " * 6, 10, b3_eval.corpus_words(CORPUS))["repeat_ratio"] > 0.5
+
+
+GOOD = ("1. Run `sudo systemctl status ssh`.\n2. Run `sudo ufw allow 22/tcp`.\n3. Check /etc/ssh/sshd_config and journalctl.\n"
+        "4. Retry with ssh -v.\n5. Look at /var/log/auth.log.")
+INVENTED = "1. Run `sudo ufw allow in on-port 22`.\n2. Run `sudo foobar --nope /root/.ssh/id_rsa`."
+JUDGE_REPLY = "correctness: 4\nterminology: 4\ncompleteness: 3\nformat: 5"
+
+
+def b3_repo(root):
+    """Repo with the B3.1 hand-off files for p01-p03 (adapter answers GOOD / INVENTED) and the out-of-domain row."""
+    repo = make_repo(root)
+    texts = {"p01": GOOD, "p02": INVENTED, "p03": GOOD}
+    rows = [{"prompt_id": pid, "prompt": f"Question {i}: SSH to Ubuntu fails with connection refused?", "adapter_output": texts[pid], "new_tokens": 90,
+             "tokens_per_sec": 1.0, "base_nf4_output": "Paris", "base_nf4_new_tokens": 3} for i, pid in enumerate(texts, 1)]
+    rows.append({"prompt_id": "ood_01", "prompt": b3_eval.OOD["text"], "adapter_output": "1. Paris.\n2. It is in France.", "new_tokens": 8,
+                 "tokens_per_sec": 1.0, "base_nf4_output": "Paris", "base_nf4_new_tokens": 3})
+    b3_eval.export_handoff(repo, rows)
+    return repo
+
+
+def test_rule_rater_scores_and_strict_claims():
+    words = b3_eval.corpus_words(CORPUS)
+    question = "Why does SSH fail?"
+    good, bad_good, _ = raters.rule_scores("p01", question, GOOD, words)
+    none, bad_none, _ = raters.rule_scores("p01", question, "Just try again later.", words)
+    inv, bad_inv, _ = raters.rule_scores("p01", question, INVENTED, words)
+    assert bad_good == [] and bad_none == [] and len(bad_inv) == 2 and "on-port" in bad_inv[0] and "/root/.ssh/id_rsa" in bad_inv[1]
+    assert good["format"] == 5 and none["format"] == 1 and good["completeness"] == 5 and none["completeness"] == 1
+    assert good["correctness"] == 5 and none["correctness"] == 3 and inv["correctness"] == 1
+    assert all(1 <= v <= 5 for s in (good, none, inv) for v in s.values())
+    again = raters.rule_scores("p01", question, GOOD, words)
+    assert again[0] == good and again[1] == bad_good                      # deterministic
+    assert raters.key_hits("p02", "Reboot it, then stop and start it and read the system log.") == [
+        "reboot the instance after a failed instance status check", "stop and start the instance when the system status check keeps failing",
+        "read the system log, console output or screenshot of the unreachable instance"]
+
+
+def test_judge_reply_parsing_and_retry():
+    assert raters.parse_scores("correctness: 4\nterminology: 3/5\ncompleteness - 2\nformat: 5") == {
+        "correctness": 4, "terminology": 3, "completeness": 2, "format": 5}
+    assert raters.parse_scores("I cannot rate this") == {}
+    prompts = []
+
+    def gen(prompt):
+        prompts.append(prompt)
+        return "correctness: 4\nterminology: 3" if len(prompts) == 1 else JUDGE_REPLY
+
+    got, reply = raters.judge_scores("p01", "q?", "answer text", gen)
+    assert len(prompts) == 2 and got == {"correctness": 4, "terminology": 4, "completeness": 3, "format": 5} and reply == JUDGE_REPLY
+    assert "KEY POINTS" in prompts[0] and "check that the firewall allows port 22" in prompts[0] and "answer text" in prompts[0]
+
+
+def test_run_b3_two_raters_analysis_and_team_sheets(tmp_path):
+    repo, res, calls = b3_repo(tmp_path), tmp_path / "results", []
+
+    def gen(prompt):
+        calls.append(prompt)
+        return JUDGE_REPLY
+
+    out = raters.run_b3(repo, judge=True, generate=gen)
+    assert len(calls) == 6 and out["names"] == ("rule rater", "LLM judge") and set(out["overall"].index) == {"base", "adapted"}
+    assert [raters.sheet_state(res / s) for s in (raters.RULE_SHEET, raters.JUDGE_SHEET)] == ["complete", "complete"]
+    for f in ("b3_final_table.csv", "b3_analysis.md", "b3_discussion.txt", "b3_raters.json", "b3_blind_key.json"):
+        assert (res / f).exists(), f
+    text = (res / "b3_analysis.md").read_text(encoding="utf-8")
+    assert all(s in text for s in ("**Observation:**", "**Evidence:**", "**Mechanism:**", "**Decision:**", "rule rater", "LLM judge", "on-port"))
+    assert out["overall"].loc["adapted", b3_eval.HALLU] == pytest.approx(2 / 3) and out["overall"].loc["base", b3_eval.HALLU] == 0
+    raters.run_b3(repo, judge=True, generate=gen)
+    assert len(calls) == 6                                                  # the judge sheet is reused while the answers are unchanged
+    adapted = json.loads((res / "b3_adapted_outputs.json").read_text(encoding="utf-8"))
+    adapted[0]["response"] += "\n6. Reboot."
+    (res / "b3_adapted_outputs.json").write_text(json.dumps(adapted), encoding="utf-8")
+    raters.run_b3(repo, judge=True, generate=gen)
+    assert len(calls) == 12                                                 # changed answers are judged again
+
+    key = json.loads((res / "b3_blind_key.json").read_text(encoding="utf-8"))
+    answers = raters.load_answers(repo)
+    stamp = (res / raters.RULE_SHEET).stat().st_mtime_ns
+    for name, score in (("b3_ratings_rater1.csv", 2), ("b3_ratings_rater2.csv", 4)):
+        raters.write_sheet(res / name, raters.make_rows(answers, key, lambda a, text, s=score: ({c: s for c in b3_eval.CRITERIA}, 1, "team")))
+    team = raters.run_b3(repo, judge=True, generate=gen)
+    assert team["names"] == ("team rater 1", "team rater 2") and len(calls) == 12 and (res / raters.RULE_SHEET).stat().st_mtime_ns == stamp
+    assert team["overall"].loc["adapted", "correctness"] == 3.0
+    sheet = pd.read_csv(res / "b3_ratings_rater1.csv", dtype=str, keep_default_na=False)
+    sheet.loc[0, "format"] = ""
+    sheet.to_csv(res / "b3_ratings_rater1.csv", index=False)
+    assert raters.sheet_state(res / "b3_ratings_rater1.csv") == "partial"
+    assert raters.run_b3(repo, judge=True, generate=gen)["names"] == ("rule rater", "LLM judge")      # a half-scored team sheet is ignored
+
+
+def test_judge_that_cannot_answer_leaves_named_blank_cells(tmp_path):
+    repo = b3_repo(tmp_path)
+    with pytest.raises(AssertionError, match="blank cells"):
+        raters.run_b3(repo, judge=True, generate=lambda prompt: "I cannot rate this")
+    assert raters.sheet_state(tmp_path / "results" / raters.JUDGE_SHEET) == "partial"             # only the claim counts are filled
+    assert "judge_answers_sha" not in json.loads((tmp_path / "results" / "b3_raters.json").read_text(encoding="utf-8"))
+    with pytest.raises(AssertionError, match="is missing"):
+        raters.run_b3(b3_repo(tmp_path / "second"), judge=False)
+
+
+def test_adapter_package_verify_load_and_branch_push(tmp_path, tiny_dir):
+    repo = make_repo(tmp_path / "repo")
+    runs = [tq.train(small(tiny_dir, epochs=1), repo)]
+    tq.select_and_publish(repo, runs)
+    assert (repo / "adapters/adapter_B/training_args.json").exists()
+    man = handoff.package_adapter(repo)
+    zip_path = repo / "release" / handoff.ZIP_NAME
+    with zipfile.ZipFile(zip_path) as z:
+        assert sorted(z.namelist()) == ["adapter_B/adapter_config.json", "adapter_B/adapter_model.safetensors", "adapter_B/training_args.json"]
+    assert handoff.verify_package(repo)["selected_run"] == runs[0]["run_id"] and man["zip"]["sha256"] == handoff._sha(zip_path)
+    shutil.rmtree(repo / "adapters")
+    path = handoff.ensure_adapter(repo)
+    assert (path / "adapter_model.safetensors").stat().st_size == man["files"]["adapter_model.safetensors"]["bytes"]
+    tok, model = handoff.load_adapter_b(repo, model_id=tiny_dir)
+    assert lm.run_generation(model, tok, "Why does SSH fail?", 4)["new_tokens"] <= 4
+
+    bare = tmp_path / "remote.git"
+    seed = tmp_path / "seed"
+    git = lambda *a, cwd=None: subprocess.run(["git", *a], cwd=cwd, check=True, capture_output=True, text=True).stdout
+    git("init", "-q", "--bare", str(bare))
+    git("--git-dir", str(bare), "symbolic-ref", "HEAD", "refs/heads/main")
+    git("init", "-q", str(seed))
+    (seed / "README.md").write_text("seed", encoding="utf-8")
+    git("add", ".", cwd=seed)
+    git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "seed", cwd=seed)
+    git("push", "-q", str(bare), "HEAD:refs/heads/main", cwd=seed)
+    listing = lambda ref: sorted(git("--git-dir", str(bare), "ls-tree", "-r", "--name-only", ref).split())
+    dry = handoff.sync(repo, clone_url=str(bare), run=False)
+    assert not dry["pushed"] and "release/adapter_B.zip" in dry["files"] and "refs/heads/feat/m2-final-adapter" not in git("--git-dir", str(bare), "show-ref")
+    first = handoff.sync(repo, clone_url=str(bare), run=True)
+    pushed = listing("feat/m2-final-adapter")
+    assert first["pushed"] and "README.md" in pushed and "release/adapter_B.zip" in pushed and "results/training_args.json" in pushed
+    assert not any(f.startswith("adapters/") for f in pushed) and listing("main") == ["README.md"]
+    assert handoff.sync(repo, clone_url=str(bare), run=True)["head"] == first["head"]               # same files: no new commit
+    (repo / "results/training_args.json").write_text('{"changed": true}', encoding="utf-8")
+    third = handoff.sync(repo, clone_url=str(bare), run=True)
+    git("--git-dir", str(bare), "merge-base", "--is-ancestor", first["head"], third["head"])        # fast-forward, never forced
+    (repo / "results/b3_analysis.md").write_text("token ghp_" + "a" * 30, encoding="utf-8")
+    with pytest.raises(AssertionError, match="token-like text"):
+        handoff.sync(repo, clone_url=str(bare), run=True)
