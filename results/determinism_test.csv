@@ -1,0 +1,13 @@
+strategy,prompt_id,runs,identical_within_test,identical_to_C1_run
+greedy,p01,2,True,True
+greedy,p02,2,True,True
+greedy,p03,2,True,True
+beam,p01,2,True,True
+beam,p02,2,True,True
+beam,p03,2,True,True
+top_k,p01,2,True,True
+top_k,p02,2,True,True
+top_k,p03,2,True,True
+temp_0.7,p01,2,True,True
+temp_0.7,p02,2,True,True
+temp_0.7,p03,2,True,True

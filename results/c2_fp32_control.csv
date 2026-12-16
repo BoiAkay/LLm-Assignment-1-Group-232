@@ -1,0 +1,67 @@
+run,prompt_id,mode,num_assistant_tokens,output,new_tokens,seconds,tok_per_s,target_calls,tokens_per_target_call,est_acceptance,matches_target,first_diff_token,speedup_vs_target
+fp32,p01,target,0,"When you encounter a 'Connection refused' error on port 22 when trying to SSH into an Ubuntu server, there are several steps you can take to diagnose and fix the issue. Here’s a step-by-step guide:
+
+### 1. Verify SSH Service is Running
+First, ensure that the SSH service is running on the server. You can check this by running the following command:
+
+```bash
+sudo systemctl status ssh
+```
+
+If the service is not running, you can start it with:
+
+```bash
+sudo systemctl start ssh
+```
+
+### 2. Check SSH Configuration
+Ensure that the SSH configuration file (`/etc/ssh/sshd_config`) is correctly set up. Common issues include incorrect port numbers, authentication methods, and",150,6.0012,24.995,150,1.0,,True,150,1.0
+fp32,p01,speculative,3,"When you encounter a 'Connection refused' error on port 22 when trying to SSH into an Ubuntu server, there are several steps you can take to diagnose and fix the issue. Here’s a step-by-step guide:
+
+### 1. Verify SSH Service is Running
+First, ensure that the SSH service is running on the server. You can check this by running the following command:
+
+```bash
+sudo systemctl status ssh
+```
+
+If the service is not running, you can start it with:
+
+```bash
+sudo systemctl start ssh
+```
+
+### 2. Check SSH Configuration
+Ensure that the SSH configuration file (`/etc/ssh/sshd_config`) is correctly set up. Common issues include incorrect port numbers, authentication methods, and",150,7.9565,18.852,47,3.191,0.851,True,150,0.754
+fp32,p02,target,0,"When an Amazon EC2 instance fails its status checks and cannot be reached after launch or reboot, there are several steps you can take to diagnose and recover it. Here is a step-by-step guide:
+
+1. **Check the Instance Status:**
+   - Use the AWS Management Console to check the status of your instance. Go to the EC2 dashboard, select your instance, and look at the ""Status"" tab. This will show you the current status of your instance, including any errors or warnings.
+
+2. **Check the Instance Health:**
+   - Use the AWS CLI or the AWS Management Console to check the instance health. You can use the `describe-instances` command with the `--filters` option to filter by instance ID and",150,11.8832,12.623,150,1.0,,True,150,1.0
+fp32,p02,speculative,3,"When an Amazon EC2 instance fails its status checks and cannot be reached after launch or reboot, there are several steps you can take to diagnose and recover it. Here is a step-by-step guide:
+
+1. **Check the Instance Status:**
+   - Use the AWS Management Console to check the status of your instance. Go to the EC2 dashboard, select your instance, and look at the ""Status"" tab. This will show you the current status of your instance, including any errors or warnings.
+
+2. **Check the Instance Health:**
+   - Use the AWS CLI or the AWS Management Console to check the instance health. You can use the `describe-instances` command with the `--filters` option to filter by instance ID and",150,7.4675,20.087,49,3.061,0.824,True,150,1.591
+fp32,p03,target,0,"When users are unable to connect to an AWS Client VPN endpoint or reach resources behind it, there are several steps you can take to troubleshoot the issue. Here is a step-by-step check list:
+
+1. **Check the Client VPN Endpoint Configuration:**
+   - Ensure that the Client VPN endpoint is correctly configured and that the endpoint is accessible from the user's location.
+   - Verify that the endpoint is using the correct IP address range and that the endpoint is not behind a NAT or firewall that is blocking traffic.
+
+2. **Check the Network Configuration:**
+   - Ensure that the user's network is correctly configured to route traffic to the Client VPN endpoint.
+   - Check the user's network settings to ensure that they are using the correct IP address",150,6.8072,22.035,150,1.0,,True,150,1.0
+fp32,p03,speculative,3,"When users are unable to connect to an AWS Client VPN endpoint or reach resources behind it, there are several steps you can take to troubleshoot the issue. Here is a step-by-step check list:
+
+1. **Check the Client VPN Endpoint Configuration:**
+   - Ensure that the Client VPN endpoint is correctly configured and that the endpoint is accessible from the user's location.
+   - Verify that the endpoint is using the correct IP address range and that the endpoint is not behind a NAT or firewall that is blocking traffic.
+
+2. **Check the Network Configuration:**
+   - Ensure that the user's network is correctly configured to route traffic to the Client VPN endpoint.
+   - Check the user's network settings to ensure that they are using the correct IP address",150,8.1995,18.294,53,2.83,0.772,True,150,0.83
