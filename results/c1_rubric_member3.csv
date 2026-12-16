@@ -14,7 +14,7 @@ p02,temp_0.3,member3,3,3,2,5,1,Instance details fine; 'CloudWatch dashboard > EC
 p02,temp_0.7,member3,3,3,2,4,0,Check state and restart/recreate is reasonable; 'check the instance ID' step adds nothing.,abfda7ac4229
 p02,temp_1.2,member3,1,1,1,2,3,Invents 'PowerShell health checks' and 'Nowping'; garbled command line.,655110fe9e06
 p03,greedy,member3,4,3,2,5,0,"Nothing wrong, but generic (SGs, NACLs, client config, certificates); never names target-network associations, authorization rules or the route table the prompt asks about.",110d316219e0
-p03,beam,member3,4,4,3,5,0,Starts with target networks being specified and routed; rest generic client checks.,4c4ec60ccfad
+p03,beam,member3,2,3,2,5,1,Re-scored for the final run's text: suggests pinging a target network 'from the Client VPN endpoint' (not possible) and pinging a CIDR; DNS check is reasonable; authorization rules and routes not reached before the cut.,1e2eca45d300
 p03,top_k,member3,2,4,2,4,2,Treats authorization rules as a source-IP allow list and says security groups must include the client source IP; both misdescribe Client VPN.,c476c6da1f2f
 p03,top_p,member3,3,3,2,5,1,'Endpoint listens on a specific IP address' is muddled; client CIDR vs client network explained vaguely; drifts to NAT.,61a1a51f604f
 p03,temp_0.3,member3,4,4,3,5,0,"Follows the prompt's structure: target networks, then authorization rules; truncated just as the rules section starts.",64e16ae1f45a
