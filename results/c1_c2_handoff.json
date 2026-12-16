@@ -1,0 +1,74 @@
+{
+  "best_strategy": "temp_0.3",
+  "best_strategy_for_speculative": "temp_0.3",
+  "best_num_assistant_tokens": 3,
+  "c1_rubric_overall": {
+    "greedy": 3.67,
+    "beam": 3.75,
+    "top_k": 3.42,
+    "top_p": 3.42,
+    "temp_0.3": 3.83,
+    "temp_0.7": 3.25,
+    "temp_1.2": 1.83
+  },
+  "determinism_test_pass": true,
+  "fp32_speculative_equality_pass": true,
+  "memory_bf16_target_plus_draft_gb": {
+    "target_gb": 2.88,
+    "draft_gb": 0.92,
+    "allocated_gb": 3.8
+  },
+  "strategies": {
+    "greedy": {
+      "do_sample": false,
+      "num_beams": 1
+    },
+    "beam": {
+      "do_sample": false,
+      "num_beams": 4,
+      "early_stopping": true
+    },
+    "top_k": {
+      "do_sample": true,
+      "top_k": 50,
+      "top_p": 1.0,
+      "temperature": 1.0
+    },
+    "top_p": {
+      "do_sample": true,
+      "top_k": 0,
+      "top_p": 0.9,
+      "temperature": 1.0
+    },
+    "temp_0.3": {
+      "do_sample": true,
+      "top_k": 0,
+      "top_p": 1.0,
+      "temperature": 0.3
+    },
+    "temp_0.7": {
+      "do_sample": true,
+      "top_k": 0,
+      "top_p": 1.0,
+      "temperature": 0.7
+    },
+    "temp_1.2": {
+      "do_sample": true,
+      "top_k": 0,
+      "top_p": 1.0,
+      "temperature": 1.2
+    }
+  },
+  "gpu": "Tesla T4",
+  "compute_capability": "7.5",
+  "native_bf16": false,
+  "hourly_rate_inr": 3.5,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.27.1",
+  "bitsandbytes": "0.51.0",
+  "python": "3.13.18",
+  "target": "Qwen/Qwen2.5-1.5B-Instruct",
+  "draft": "Qwen/Qwen2.5-0.5B-Instruct",
+  "seed": 42,
+  "max_new_tokens": 150
+}
