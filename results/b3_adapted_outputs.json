@@ -1,0 +1,14 @@
+[
+  {
+    "prompt_id": "p01",
+    "response": "1. Verify that the OpenSSH service is running:\n   ```\n   sudo systemctl status sshd\n   ```\n   If not active, enable it using `sudo systemctl enable ssh`.\n   \n2. Check if the firewall allows incoming connections on port 22:\n   ```\n   sudo ufw allow in on-port 22\n   ```\n\n3. Ensure the root user has access to the server:\n   ```\n   sudo su -c \"ssh-keygen -o -N '' -f /root/.ssh/id_rsa\"\n   ```\n\n4. Test the connection again after making these changes.\n\n5. Review logs for any errors or warnings related to the OpenSSH service.\n   ```\n   sudo journalctl --since=\"now-10m"
+  },
+  {
+    "prompt_id": "p02",
+    "response": "1. Verify the instance's state using `aws ec2 describe-instances --instance-ids <instance-id>`.\n2. Check if the instance is in an unhealthy state with `aws ec2 describe-instance-status --instance-ids <instance-id> --query \"InstanceStatuses[0].InstanceStatus.State\"`.\n3. Review the instance's health check results with `aws ec2 describe-instance-health --instance-ids <instance-id> --query \"InstanceHealths[0].InstanceHealth.HealthCheckResults[0].ResultCode\"`.\n4. If the instance is not healthy, attempt to resolve any underlying issues.\n5. Reboot the instance using `aws ec2 reboot-instances --instance-ids <instance-id>` to"
+  },
+  {
+    "prompt_id": "p03",
+    "response": "1. Verify that the route table associated with the client's VPC contains a route for the Client VPN endpoint.\n2. Ensure that the security group attached to the Client VPN endpoint allows inbound traffic from the public subnet of the target network.\n3. Check if the target network has sufficient permissions to access the resources behind the Client VPN endpoint.\n4. Review the routing configuration in the target network to ensure that all necessary routes are present.\n5. Confirm that the Client VPN endpoint is correctly configured and accessible from the target network."
+  }
+]

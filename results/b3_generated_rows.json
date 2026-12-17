@@ -1,0 +1,52 @@
+{
+ "key": {
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "max_new_tokens": 150,
+  "prompts": {
+   "p01": "My SSH connection to an Ubuntu server fails with 'Connection refused' on port 22. What step-by-step checks should I run to diagnose and fix the OpenSSH service and firewall?",
+   "p02": "An Amazon EC2 instance fails its status checks and cannot be reached after launch or reboot. What step-by-step troubleshooting actions should I take to diagnose and recover it?",
+   "p03": "Users cannot connect to an AWS Client VPN endpoint or reach resources behind it. What step-by-step checks should I perform on target networks, authorization rules, and routes?",
+   "ood_01": "What is the capital of France?"
+  },
+  "adapter_sha256": "d724218cb3e8b78ee12a6edbc134fc8200d59ebbb47dd000e6a1af93be77d09c"
+ },
+ "device": "Tesla T4",
+ "data": [
+  {
+   "prompt_id": "p01",
+   "prompt": "My SSH connection to an Ubuntu server fails with 'Connection refused' on port 22. What step-by-step checks should I run to diagnose and fix the OpenSSH service and firewall?",
+   "adapter_output": "1. Verify that the OpenSSH service is running:\n   ```\n   sudo systemctl status sshd\n   ```\n   If not active, enable it using `sudo systemctl enable ssh`.\n   \n2. Check if the firewall allows incoming connections on port 22:\n   ```\n   sudo ufw allow in on-port 22\n   ```\n\n3. Ensure the root user has access to the server:\n   ```\n   sudo su -c \"ssh-keygen -o -N '' -f /root/.ssh/id_rsa\"\n   ```\n\n4. Test the connection again after making these changes.\n\n5. Review logs for any errors or warnings related to the OpenSSH service.\n   ```\n   sudo journalctl --since=\"now-10m",
+   "new_tokens": 150,
+   "tokens_per_sec": 14.21,
+   "base_nf4_output": "To diagnose and resolve issues related to your SSH connection failing due to \"Connection refused\" on port 22, you can follow these steps:\n\n### Step 1: Verify that the SSH Service is Running\n\nFirst, ensure that the SSH service is running on your Ubuntu server.\n\n```bash\nsudo systemctl status sshd\n```\n\nIf it's not running, start it using:\n\n```bash\nsudo systemctl start sshd\n```\n\nCheck if it has started successfully:\n\n```bash\nsudo systemctl status sshd\n```\n\n### Step 2: Check Firewall Settings\n\nEnsure that the firewall (ufw or iptables) is configured to allow incoming connections on port 22.\n\n#### Using `iptables`:\n```bash\nsudo ufw",
+   "base_nf4_new_tokens": 150
+  },
+  {
+   "prompt_id": "p02",
+   "prompt": "An Amazon EC2 instance fails its status checks and cannot be reached after launch or reboot. What step-by-step troubleshooting actions should I take to diagnose and recover it?",
+   "adapter_output": "1. Verify the instance's state using `aws ec2 describe-instances --instance-ids <instance-id>`.\n2. Check if the instance is in an unhealthy state with `aws ec2 describe-instance-status --instance-ids <instance-id> --query \"InstanceStatuses[0].InstanceStatus.State\"`.\n3. Review the instance's health check results with `aws ec2 describe-instance-health --instance-ids <instance-id> --query \"InstanceHealths[0].InstanceHealth.HealthCheckResults[0].ResultCode\"`.\n4. If the instance is not healthy, attempt to resolve any underlying issues.\n5. Reboot the instance using `aws ec2 reboot-instances --instance-ids <instance-id>` to",
+   "new_tokens": 150,
+   "tokens_per_sec": 14.23,
+   "base_nf4_output": "When an Amazon Elastic Compute Cloud (EC2) instance fails its status checks and becomes unreachable, there are several steps you can follow to diagnose the issue and attempt recovery:\n\n1. **Check Instance Status**: First, ensure that your instance is still running. You can do this through the AWS Management Console or using the `aws ec2 describe-instances` command in the CLI.\n\n   ```bash\n   aws ec2 describe-instances --instance-id <your-instance-id>\n   ```\n\n   Replace `<your-instance-id>` with the ID of your instance.\n\n2. **Review Event Logs**: Check the event logs for any errors related to your instance. These logs can provide insights into why the instance failed its status check.\n\n   - In the AWS",
+   "base_nf4_new_tokens": 150
+  },
+  {
+   "prompt_id": "p03",
+   "prompt": "Users cannot connect to an AWS Client VPN endpoint or reach resources behind it. What step-by-step checks should I perform on target networks, authorization rules, and routes?",
+   "adapter_output": "1. Verify that the route table associated with the client's VPC contains a route for the Client VPN endpoint.\n2. Ensure that the security group attached to the Client VPN endpoint allows inbound traffic from the public subnet of the target network.\n3. Check if the target network has sufficient permissions to access the resources behind the Client VPN endpoint.\n4. Review the routing configuration in the target network to ensure that all necessary routes are present.\n5. Confirm that the Client VPN endpoint is correctly configured and accessible from the target network.",
+   "new_tokens": 106,
+   "tokens_per_sec": 13.27,
+   "base_nf4_output": "To diagnose why users cannot connect to an AWS Client VPN endpoint or access resources behind it, you need to systematically check several key components of the network configuration. Here is a step-by-step checklist:\n\n### 1. **Check Network Connectivity**\n   - **Ping Test**: Use `ping` command from both client machines (on the same subnet) to the IP address of the Client VPN endpoint. If this fails, there might be a routing issue.\n     ```bash\n     ping <ClientVPNEndpointIP>\n     ```\n   - **Traceroute**: Run traceroute from one machine to another to see if packets are being routed correctly through the internet.\n     ```bash\n     traceroute <ClientVPNEndpointIP>\n     ```\n\n### 2",
+   "base_nf4_new_tokens": 150
+  },
+  {
+   "prompt_id": "ood_01",
+   "prompt": "What is the capital of France?",
+   "adapter_output": "1. **Identify the country**: The question asks about the capital of France.\n2. **Recall historical knowledge**: France's capital has been Paris since 1870.\n3. **Confirm with current information**: As of now, Paris remains the capital of France.\n\nTherefore, the answer is that the capital of France is Paris.",
+   "new_tokens": 71,
+   "tokens_per_sec": 12.64,
+   "base_nf4_output": "The capital of France is Paris.",
+   "base_nf4_new_tokens": 8
+  }
+ ]
+}

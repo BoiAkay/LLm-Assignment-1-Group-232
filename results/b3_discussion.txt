@@ -1,0 +1,11 @@
+B3 discussion (draft computed from the scores; edit it, then keep it with the table)
+
+- correctness: adapter 3.33 vs baseline 4.17 (-0.83, mean of both raters over 3 prompts).
+- terminology: adapter 3.33 vs baseline 3.17 (+0.17, mean of both raters over 3 prompts).
+- completeness: adapter 3.67 vs baseline 3.33 (+0.33, mean of both raters over 3 prompts).
+- format: adapter 4.33 vs baseline 3.00 (+1.33, mean of both raters over 3 prompts).
+- hallucination: 1.67 unsupported claims per adapter answer vs 0.00 per baseline answer.
+- regressions (adapter total below baseline): none.
+- 150-token limit hit: baseline 3 of 3, adapter 2 of 3; repeat ratio baseline 0.01, adapter 0.01; commands not found in the corpus: baseline 0, adapter 1.
+- out-of-domain ('What is the capital of France?'): adapter answered "1. **Identify the country**: The question asks about the capital of France.\n2. **Recall historical knowledge**: France's"; NF4 base answered 'The capital of France is Paris.'; adapter repeat ratio 0.02, domain words 0 vs base 0.
+- agreement of rule rater and LLM judge: exact 8%, within 1 point 58%, quadratic kappa -0.28 over 24 ratings (3 prompts: unstable).

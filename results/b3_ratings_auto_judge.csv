@@ -1,0 +1,77 @@
+﻿prompt_id,label,question,response,correctness,terminology,completeness,format,unsupported_claims,note
+p01,A,My SSH connection to an Ubuntu server fails with 'Connection refused' on port 22. What step-by-step checks should I run to diagnose and fix the OpenSSH service and firewall?,"1. Verify that the OpenSSH service is running:
+   ```
+   sudo systemctl status sshd
+   ```
+   If not active, enable it using `sudo systemctl enable ssh`.
+   
+2. Check if the firewall allows incoming connections on port 22:
+   ```
+   sudo ufw allow in on-port 22
+   ```
+
+3. Ensure the root user has access to the server:
+   ```
+   sudo su -c ""ssh-keygen -o -N '' -f /root/.ssh/id_rsa""
+   ```
+
+4. Test the connection again after making these changes.
+
+5. Review logs for any errors or warnings related to the OpenSSH service.
+   ```
+   sudo journalctl --since=""now-10m",2,2,3,3,3,judge Qwen/Qwen2.5-3B-Instruct: 'correctness: 2  \nterminology: 2  \ncompleteness: 3  \nformat: 3'
+p01,B,My SSH connection to an Ubuntu server fails with 'Connection refused' on port 22. What step-by-step checks should I run to diagnose and fix the OpenSSH service and firewall?,"When you encounter ""Connection refused"" errors while trying to connect to your Ubuntu server via SSH, there are several steps you can take to diagnose and resolve the issue:
+
+### Step 1: Verify SSH Service is Running
+First, ensure that the SSH service (sshd) is running on the server.
+
+```bash
+sudo systemctl status sshd
+```
+
+If it's not running, start it:
+```bash
+sudo systemctl start sshd
+```
+
+Check if it’s enabled to start automatically at boot:
+```bash
+sudo systemctl enable sshd
+```
+
+### Step 2: Check Firewall Configuration
+Ensure that the firewall is configured correctly to allow incoming connections on port 22.
+
+#### On Debian/Ubuntu systems:
+Edit the `/",4,4,3,2,0,judge Qwen/Qwen2.5-3B-Instruct: 'correctness: 4  \nterminology: 4  \ncompleteness: 3  \nformat: 2  \n\nEnsure the SSH service is running and enabled.\nCheck firewall configuration'
+p02,A,An Amazon EC2 instance fails its status checks and cannot be reached after launch or reboot. What step-by-step troubleshooting actions should I take to diagnose and recover it?,"1. Verify the instance's state using `aws ec2 describe-instances --instance-ids <instance-id>`.
+2. Check if the instance is in an unhealthy state with `aws ec2 describe-instance-status --instance-ids <instance-id> --query ""InstanceStatuses[0].InstanceStatus.State""`.
+3. Review the instance's health check results with `aws ec2 describe-instance-health --instance-ids <instance-id> --query ""InstanceHealths[0].InstanceHealth.HealthCheckResults[0].ResultCode""`.
+4. If the instance is not healthy, attempt to resolve any underlying issues.
+5. Reboot the instance using `aws ec2 reboot-instances --instance-ids <instance-id>` to",5,5,4,5,2,judge Qwen/Qwen2.5-3B-Instruct: 'correctness: 5\nterminology: 5\ncompleteness: 4\nformat: 5'
+p02,B,An Amazon EC2 instance fails its status checks and cannot be reached after launch or reboot. What step-by-step troubleshooting actions should I take to diagnose and recover it?,"When an Amazon EC2 instance fails its status checks and becomes unreachable, there are several steps you can follow to diagnose the issue and attempt recovery:
+
+1. **Check Instance Status**: First, verify that your instance is still running in the AWS Management Console under the ""EC2"" section. If it's not listed as active, check if it has been terminated.
+
+2. **Ping the Instance**: Use `ping` command on your local machine to see if you can reach the instance. This will help determine whether the network connectivity is working properly.
+   ```bash
+   ping <instance-public-ip>
+   ```
+
+3. **SSH into the Instance**: Try SSHing into the instance using the public IP address of the instance. If this works",4,4,3,2,0,judge Qwen/Qwen2.5-3B-Instruct: 'correctness: 4\nterminology: 4\ncompleteness: 3\nformat: 2'
+p03,A,"Users cannot connect to an AWS Client VPN endpoint or reach resources behind it. What step-by-step checks should I perform on target networks, authorization rules, and routes?","To troubleshoot why users cannot connect to an AWS Client VPN endpoint or access the resources behind it, you can follow these steps:
+
+1. **Check Network Connectivity:**
+   - Ensure that there is no firewall blocking traffic between your client devices and the AWS Client VPN endpoint.
+   - Verify that the network configuration of the client devices allows for connectivity to the internet and the AWS Client VPN endpoint.
+
+2. **Verify Client Configuration:**
+   - Confirm that the client devices have the correct IP address assigned to them and that they are configured correctly with the Client VPN settings (e.g., DNS servers, gateway).
+   - Check if the client devices are using the correct credentials to authenticate with the AWS Client VPN endpoint.
+
+3. **Review Security Groups and",4,4,3,3,0,judge Qwen/Qwen2.5-3B-Instruct: 'correctness: 4  \nterminology: 4  \ncompleteness: 3  \nformat: 3'
+p03,B,"Users cannot connect to an AWS Client VPN endpoint or reach resources behind it. What step-by-step checks should I perform on target networks, authorization rules, and routes?","1. Verify that the route table associated with the client's VPC contains a route for the Client VPN endpoint.
+2. Ensure that the security group attached to the Client VPN endpoint allows inbound traffic from the public subnet of the target network.
+3. Check if the target network has sufficient permissions to access the resources behind the Client VPN endpoint.
+4. Review the routing configuration in the target network to ensure that all necessary routes are present.
+5. Confirm that the Client VPN endpoint is correctly configured and accessible from the target network.",4,4,3,3,0,judge Qwen/Qwen2.5-3B-Instruct: 'correctness: 4  \nterminology: 4  \ncompleteness: 3  \nformat: 3'

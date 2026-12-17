@@ -1,0 +1,59 @@
+{
+  "adapter": "B",
+  "selected_run": "lr2e-04_ep3",
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "quantization": {
+    "type": "nf4",
+    "double_quant": true,
+    "compute_dtype": "float16"
+  },
+  "adapter_config": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "trainable_params": 2179072,
+    "trainable_pct": 0.141
+  },
+  "heldout": {
+    "base_nll": 1.6265753052525769,
+    "adapter_nll": 1.4057251360541179,
+    "adapter_perplexity": 4.078483124407598,
+    "base_perplexity": 5.0864254019426625,
+    "eval_tokens": 6994
+  },
+  "dataset": {
+    "train": 278,
+    "eval": 71,
+    "train_sha256": "f63fc6637fa51c50",
+    "eval_sha256": "0aea8ab37f80d953"
+  },
+  "files": {
+    "adapter_config.json": {
+      "bytes": 1129,
+      "sha256": "a5a737ae8a8df905e6b1de73b9c752dd6dca40a1591cd772f7421a9f735d5f0b"
+    },
+    "adapter_model.safetensors": {
+      "bytes": 8731128,
+      "sha256": "d724218cb3e8b78ee12a6edbc134fc8200d59ebbb47dd000e6a1af93be77d09c"
+    },
+    "training_args.json": {
+      "bytes": 8150,
+      "sha256": "f6fb81d392e48df16454ec9d77fbf1f8ebae68c071d3dbaf8d440d58f8b5da64"
+    }
+  },
+  "zip": {
+    "name": "adapter_B.zip",
+    "bytes": 8042355,
+    "sha256": "dde46bfdf3bddf3a41ee6dde3f6642878c8ecf315b02b6f538e87a051efad303"
+  },
+  "created_utc": "2026-12-17T04:11:23+00:00",
+  "how_to_load": [
+    "from src.training.handoff import load_adapter_b",
+    "tok, model = load_adapter_b(REPO_DIR)   # unpacks release/adapter_B.zip into adapters/adapter_B, checks sha256, loads NF4 base + adapter",
+    "or plain PEFT: PeftModel.from_pretrained(base_model, 'adapters/adapter_B') with the tokenizer of base_model"
+  ]
+}

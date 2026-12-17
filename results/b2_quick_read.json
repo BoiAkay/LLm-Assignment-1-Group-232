@@ -1,0 +1,75 @@
+{
+ "key": {
+  "max_new_tokens": 150,
+  "prompts": {
+   "p01": "My SSH connection to an Ubuntu server fails with 'Connection refused' on port 22. What step-by-step checks should I run to diagnose and fix the OpenSSH service and firewall?",
+   "p02": "An Amazon EC2 instance fails its status checks and cannot be reached after launch or reboot. What step-by-step troubleshooting actions should I take to diagnose and recover it?",
+   "p03": "Users cannot connect to an AWS Client VPN endpoint or reach resources behind it. What step-by-step checks should I perform on target networks, authorization rules, and routes?"
+  },
+  "runs": {
+   "lr2e-04_ep3": [
+    "Qwen/Qwen2.5-1.5B-Instruct",
+    1.405725
+   ],
+   "lr2e-04_ep2": [
+    "Qwen/Qwen2.5-1.5B-Instruct",
+    1.428968
+   ]
+  }
+ },
+ "device": "Tesla T4",
+ "data": {
+  "lr2e-04_ep3": [
+   {
+    "prompt_id": "p01",
+    "text": "1. Verify that the OpenSSH service is running:\n   ```\n   sudo systemctl status sshd\n   ```\n   If not active, enable it using `sudo systemctl enable ssh`.\n   \n2. Check if the firewall allows incoming connections on port 22:\n   ```\n   sudo ufw allow in on-port 22\n   ```\n\n3. Ensure the root user has access to the server:\n   ```\n   sudo su -c \"ssh-keygen -o -N '' -f /root/.ssh/id_rsa\"\n   ```\n\n4. Test the connection again after making these changes.\n\n5. Review logs for any errors or warnings related to the OpenSSH service.\n   ```\n   sudo journalctl --since=\"now-10m",
+    "new_tokens": 150,
+    "seconds": 11.154,
+    "tokens_per_sec": 13.45,
+    "peak_vram_gb": 1.21
+   },
+   {
+    "prompt_id": "p02",
+    "text": "1. Verify the instance's state using `aws ec2 describe-instances --instance-ids <instance-id>`.\n2. Check if the instance is in an unhealthy state with `aws ec2 describe-instance-status --instance-ids <instance-id> --query \"InstanceStatuses[0].InstanceStatus.State\"`.\n3. Review the instance's health check results with `aws ec2 describe-instance-health --instance-ids <instance-id> --query \"InstanceHealths[0].InstanceHealth.HealthCheckResults[0].ResultCode\"`.\n4. If the instance is not healthy, attempt to resolve any underlying issues.\n5. Reboot the instance using `aws ec2 reboot-instances --instance-ids <instance-id>` to",
+    "new_tokens": 150,
+    "seconds": 9.803,
+    "tokens_per_sec": 15.3,
+    "peak_vram_gb": 1.18
+   },
+   {
+    "prompt_id": "p03",
+    "text": "1. Verify that the route table associated with the client's VPC contains a route for the Client VPN endpoint.\n2. Ensure that the security group attached to the Client VPN endpoint allows inbound traffic from the public subnet of the target network.\n3. Check if the target network has sufficient permissions to access the resources behind the Client VPN endpoint.\n4. Review the routing configuration in the target network to ensure that all necessary routes are present.\n5. Confirm that the Client VPN endpoint is correctly configured and accessible from the target network.",
+    "new_tokens": 106,
+    "seconds": 7.672,
+    "tokens_per_sec": 13.82,
+    "peak_vram_gb": 1.18
+   }
+  ],
+  "lr2e-04_ep2": [
+   {
+    "prompt_id": "p01",
+    "text": "1. Verify that the OpenSSH service is running:\n   ```\n   sudo systemctl status sshd\n   ```\n\n2. Check if the firewall allows incoming connections on port 22:\n   ```\n   sudo ufw status verbose\n   ```\n\n3. Ensure that the SSH daemon is listening on all interfaces (0.0.0.0):\n   ```\n   sudo netstat -tuln | grep ssh\n   ```\n\n4. If necessary, add or modify rules in the firewall to allow SSH traffic:\n   ```\n   sudo ufw allow ssh\n   ```\n\n5. Try connecting again using `ssh` command.\n\n6. Review logs for any errors related to the SSH service:\n   ```\n   sudo journalctl --since \"",
+    "new_tokens": 150,
+    "seconds": 9.708,
+    "tokens_per_sec": 15.45,
+    "peak_vram_gb": 1.21
+   },
+   {
+    "prompt_id": "p02",
+    "text": "1. Check the AWS console for any error messages related to the instance.\n2. Verify that the security group associated with the instance allows inbound traffic on port 22 (SSH) from your IP address.\n3. Attempt to connect to the instance using SSH by running `ssh -i <private_key> ec2-user@<instance_public_ip>` in your terminal.\n4. If you receive an \"Authentication Failed\" message, check the private key file permissions and ensure they allow read access for the user account.\n5. Review the instance's log files located at `/var/log/` for any relevant error messages.\n6. If the issue persists, consider enabling debug logging on the instance by modifying the `/etc/sysconfig/sshd` configuration",
+    "new_tokens": 150,
+    "seconds": 10.86,
+    "tokens_per_sec": 13.81,
+    "peak_vram_gb": 1.18
+   },
+   {
+    "prompt_id": "p03",
+    "text": "1. Verify that the route table associated with the VPC contains a route for the Client VPN endpoint's address space.\n2. Ensure that the security group attached to the Client VPN endpoint allows inbound traffic from the public subnet's CIDR block.\n3. Check if the routing policy is correctly configured in the Route Table to direct traffic to the appropriate destination.\n4. Confirm that the security group has the necessary permissions to allow access to the Client VPN endpoint.\n5. Validate that the network ACLs have been properly set up to permit outbound traffic between the Client VPN endpoint and the public subnet.\n6. Review the firewall settings of the Client VPN endpoint to ensure they do not restrict outbound traffic.\n7. Examine the DNS settings to confirm that the endpoint",
+    "new_tokens": 150,
+    "seconds": 10.777,
+    "tokens_per_sec": 13.92,
+    "peak_vram_gb": 1.18
+   }
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+{
+  "judge_answers_sha": "249edde4ea8012d6",
+  "judge_model": "Qwen/Qwen2.5-3B-Instruct",
+  "rule": "rule rater (answer key and corpus checks)",
+  "judge": "LLM judge (Qwen/Qwen2.5-3B-Instruct)"
+}

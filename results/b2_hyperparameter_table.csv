@@ -1,0 +1,5 @@
+run_id,lr,epochs,batch,grad_accum,effective_batch,max_length,lora_r,lora_alpha,lora_dropout,target_modules,warmup_steps,scheduler,optim,weight_decay,max_grad_norm,seed,steps,trainable_params,train_loss,eval_nll,perplexity,base_nll,runtime_min,peak_gpu_gb,selected
+lr2e-04_ep3,0.0002,3,4,4,16,512,16,32,0.05,q_proj+v_proj,3,cosine,paged_adamw_8bit,0.01,0.3,42,54,2179072,1.4345,1.4057,4.08,1.6266,2.4,8.08,True
+lr2e-04_ep2,0.0002,2,4,4,16,512,16,32,0.05,q_proj+v_proj,2,cosine,paged_adamw_8bit,0.01,0.3,42,36,2179072,1.4843,1.429,4.17,1.6266,1.6,7.14,False
+lr1e-04_ep3,0.0001,3,4,4,16,512,16,32,0.05,q_proj+v_proj,3,cosine,paged_adamw_8bit,0.01,0.3,42,54,2179072,1.5004,1.4469,4.25,1.6266,2.4,6.21,False
+lr1e-04_ep2,0.0001,2,4,4,16,512,16,32,0.05,q_proj+v_proj,2,cosine,paged_adamw_8bit,0.01,0.3,42,36,2179072,1.5437,1.4929,4.45,1.6266,1.6,5.27,False
