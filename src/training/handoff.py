@@ -20,7 +20,8 @@ CLEAN_URL = f"https://github.com/{GITHUB_USER}/{REPO_NAME}.git"
 ZIP_NAME, MANIFEST_NAME = "adapter_B.zip", "adapter_B_manifest.json"
 RECORDS = ("training_args.json", "b2_hyperparameter_table.csv", "b2_heldout_loss.csv", "loss_curve.png", "b2_sweep_curves.png", "adapter_outputs.csv",
            "b3_adapted_outputs.json", "b3_baseline_outputs.json", "b3_side_by_side.csv", "b3_final_table.csv", "b3_discussion.txt", "b3_analysis.md",
-           "b3_ratings_auto_rule.csv", "b3_ratings_auto_judge.csv", "b3_raters.json", "b3_blind_key.json")
+           "b3_ratings_auto_rule.csv", "b3_ratings_auto_judge.csv", "b3_raters.json", "b3_blind_key.json",
+           "b2_quick_read.json", "b3_generated_rows.json")
 SECRET_RE = re.compile(r"gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}")
 TEXT_SUFFIXES = {".json", ".csv", ".md", ".txt"}
 MAX_MB = 25

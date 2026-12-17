@@ -117,13 +117,25 @@ def test_sweep_publish_resume(tmp_path, tiny_dir):
     assert changed["config"]["lora_r"] == 8
 
 
-def test_b3_handoff_and_final_table(tmp_path, tiny_dir):
+def test_b3_handoff_and_final_table(tmp_path, tiny_dir, monkeypatch):
     repo = make_repo(tmp_path)
     runs = [tq.train(small(tiny_dir, epochs=1), repo)]
     tq.select_and_publish(repo, runs)
-    assert b3_eval.quick_read(repo, runs, top_k=1, max_new_tokens=4)[runs[0]["run_id"]][0]["new_tokens"] <= 4
-    rows = b3_eval.adapter_outputs(repo, max_new_tokens=6, model_id=tiny_dir)
+    quick = b3_eval.quick_read(repo, runs, top_k=1, max_new_tokens=4, allow_cpu=True)
+    assert quick[runs[0]["run_id"]][0]["new_tokens"] <= 4
+    rows = b3_eval.adapter_outputs(repo, max_new_tokens=6, model_id=tiny_dir, allow_cpu=True)
     assert [r["prompt_id"] for r in rows] == ["p01", "p02", "p03", "ood_01"]
+    # a later run (for example on a CPU runtime) loads the saved answers and never touches the model
+    monkeypatch.setattr(lm, "load_model", lambda *a, **k: pytest.fail("the model was loaded"))
+    assert b3_eval.adapter_outputs(repo, max_new_tokens=6, model_id=tiny_dir) == rows
+    assert b3_eval.quick_read(repo, runs, top_k=1, max_new_tokens=4) == quick
+    import torch
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+    for call in (lambda: b3_eval.adapter_outputs(repo, max_new_tokens=7, model_id=tiny_dir), lambda: b3_eval.quick_read(repo, runs, top_k=1, max_new_tokens=5),
+                 lambda: b3_eval.adapter_outputs(repo, max_new_tokens=6, model_id=tiny_dir, force=True)):
+        with pytest.raises(RuntimeError, match="no GPU"):
+            call()
+    monkeypatch.undo()
     side = b3_eval.export_handoff(repo, rows)
     res = repo / "results"
     adapted = json.loads((res / "b3_adapted_outputs.json").read_text(encoding="utf-8"))

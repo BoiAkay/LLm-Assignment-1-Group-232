@@ -1,4 +1,5 @@
 """B3: adapter outputs, side-by-side table, automatic regression checks and the two-rater rubric table."""
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -37,12 +38,48 @@ def _free():
         torch.cuda.empty_cache()
 
 
-def adapter_outputs(repo, adapter_dir=None, max_new_tokens=MAX_NEW_TOKENS, model_id=None):
-    """Greedy answers of adapter B and of the NF4 base (adapter switched off) for p01-p03 and the out-of-domain question."""
+def _saved(path, key):
+    """Answers saved by an earlier run for exactly this adapter, prompts and token limit, else None."""
+    if Path(path).exists():
+        try:
+            saved = json.loads(Path(path).read_text(encoding="utf-8"))
+        except ValueError:
+            return None
+        return saved["data"] if saved.get("key") == key else None
+    return None
+
+
+def _save(path, key, data):
+    import torch
+    device = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu"
+    Path(path).write_text(json.dumps({"key": key, "device": device, "data": data}, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
+def _need_gpu(what, allow_cpu):
+    import torch
+    if not (torch.cuda.is_available() or allow_cpu):
+        raise RuntimeError(f"{what}: no saved answers for this adapter and these prompts, and there is no GPU. Run it once on a GPU runtime, "
+                           "or pass allow_cpu=True (slow, not NF4, so the answers will differ).")
+
+
+def adapter_outputs(repo, adapter_dir=None, max_new_tokens=MAX_NEW_TOKENS, model_id=None, force=False, allow_cpu=False):
+    """Greedy answers of adapter B and of the NF4 base (adapter switched off) for p01-p03 and the out-of-domain question.
+
+    The answers are saved in results/b3_generated_rows.json; a later call (also on a CPU runtime) loads them instead of the model."""
     from src.training.load_model import MODEL_ID, load_model, load_tokenizer, run_generation
     repo, model_id = Path(repo), model_id or MODEL_ID
-    tok, model, rows = load_tokenizer(model_id), load_model(model_id, "adapter", adapter_dir or repo / "adapters" / "adapter_B"), []
-    for p in core_prompts(repo) + [OOD]:
+    adapter_dir = Path(adapter_dir or repo / "adapters" / "adapter_B")
+    prompts = core_prompts(repo) + [OOD]
+    key = {"model_id": str(model_id), "max_new_tokens": max_new_tokens, "prompts": {p["id"]: p["text"] for p in prompts},
+           "adapter_sha256": hashlib.sha256((adapter_dir / "adapter_model.safetensors").read_bytes()).hexdigest()}
+    cache = repo / "results" / "b3_generated_rows.json"
+    saved = None if force else _saved(cache, key)
+    if saved is not None:
+        print(f"Loaded {len(saved)} saved answers from {cache.name}; no model was loaded.")
+        return saved
+    _need_gpu("adapter_outputs", allow_cpu)
+    tok, model, rows = load_tokenizer(model_id), load_model(model_id, "adapter", adapter_dir), []
+    for p in prompts:
         a = run_generation(model, tok, p["text"], max_new_tokens)
         with model.disable_adapter():
             b = run_generation(model, tok, p["text"], max_new_tokens)
@@ -50,20 +87,31 @@ def adapter_outputs(repo, adapter_dir=None, max_new_tokens=MAX_NEW_TOKENS, model
                      "tokens_per_sec": a["tokens_per_sec"], "base_nf4_output": b["text"], "base_nf4_new_tokens": b["new_tokens"]})
     del model
     _free()
+    _save(cache, key, rows)
     return rows
 
 
-def quick_read(repo, runs, top_k=2, max_new_tokens=MAX_NEW_TOKENS):
-    """Answers to p01-p03 from the best sweep runs, so the eval-loss ranking can be confirmed by reading them."""
+def quick_read(repo, runs, top_k=2, max_new_tokens=MAX_NEW_TOKENS, force=False, allow_cpu=False):
+    """Answers to p01-p03 from the best sweep runs, so the eval-loss ranking can be confirmed by reading them (saved in results/b2_quick_read.json)."""
     from src.training.load_model import load_model, load_tokenizer, run_generation
     from src.training.train_qlora import rank_key
     repo, out = Path(repo), {}
-    for r in sorted(runs, key=rank_key)[:top_k]:
+    top = sorted(runs, key=rank_key)[:top_k]
+    key = {"max_new_tokens": max_new_tokens, "prompts": {p["id"]: p["text"] for p in core_prompts(repo)},
+           "runs": {r["run_id"]: [str(r["config"]["model_id"]), round(r["adapter_nll"], 6)] for r in top}}
+    cache = repo / "results" / "b2_quick_read.json"
+    saved = None if force else _saved(cache, key)
+    if saved is not None:
+        print(f"Loaded saved answers of {len(saved)} runs from {cache.name}; no model was loaded.")
+        return saved
+    _need_gpu("quick_read", allow_cpu)
+    for r in top:
         model_id = r["config"]["model_id"]
         tok, model = load_tokenizer(model_id), load_model(model_id, "adapter", repo / r["adapter_dir"])
         out[r["run_id"]] = [{"prompt_id": p["id"], **run_generation(model, tok, p["text"], max_new_tokens)} for p in core_prompts(repo)]
         del model
         _free()
+    _save(cache, key, out)
     return out
 
 
