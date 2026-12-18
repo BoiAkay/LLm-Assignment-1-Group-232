@@ -32,7 +32,12 @@ TITLE = """
 
 **Domain-Specific Troubleshooting Assistant**
 
-**Member 4:** Sankaragomathy E
+## Team Members
+
+1. **AYUSH KUMAR GUPTA** — Member 1: Data and Corpus Lead
+2. **MEENAKSHI VASHISTHA** — Member 2: Training and Evaluation Lead
+3. **PRAKARTI PANAGARIA** — Member 3: Inference and Decoding Lead
+4. **SANKARAGOMATHY E** — Member 4: Optimization, Cost and Integration Lead
 
 This notebook combines the work completed across Parts A, B, and C.
 """
