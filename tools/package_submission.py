@@ -40,7 +40,7 @@ TITLE = f"""# Assignment 1B: LLM Adaptation & Production Optimization
 | Ayush Kumar Gupta | Data and Corpus Lead | Part A Step 1, Part B1, prompt set, EDA |
 | Meenakshi Vashistha | Training and Evaluation Lead | Part A Step 2, Part B2, Part B3 |
 | Prakarti Panagaria | Inference and Decoding Lead | Part C Steps 1–2 |
-| ⟨Member 4 name⟩ | Optimization, Cost and Integration Lead | Part C Step 3, harness, integration |
+| Sankaragomathy E | Optimization, Cost and Integration Lead | Part C Step 3, harness, integration |
 
 Each section below is the executed notebook of its owner, merged in assignment order by `tools/package_submission.py`.
 Settings shared by all sections: target `Qwen/Qwen2.5-1.5B-Instruct`, draft `Qwen/Qwen2.5-0.5B-Instruct`, seed 42,
@@ -49,9 +49,12 @@ prompts in `config/prompts.json` (p01–p03 core set, p01–p10 for C3), `max_ne
 
 CLOSING = """---
 # Summary and deployment recommendation
-⟨Member 4: 4–6 sentences tying the sections together. Corpus and dataset size (A1/B1), what the adapter changed (B3 rubric),
-the decoding strategy chosen (C1: temp 0.3) and why, speculative decoding result (C2), and the configuration to deploy
-with its measured ₹ per 1M tokens and VRAM (C3). End with the main limitation.⟩
+The project assembled a domain corpus from 7 retained English technical guides and created 351 instruction–response pairs for the troubleshooting assistant. 
+Adapter B improved held-out NLL from 1.6266 to 1.4057, although rubric evaluation identified an increased risk of unsupported commands. 
+For inference, temperature 0.3 achieved an overall rubric score of 3.83 with a correctness score of 4.00 and one unsupported claim. 
+Speculative decoding did not improve performance on the Colab T4, reaching only 0.66× the target-only speed at its best tested setting. 
+The C3 benchmark recommends BF16 when quality and throughput are priorities, with 2.895 GB peak VRAM, 19.103 tokens/s, and an estimated ₹50.89 per million generated tokens. 
+The main limitation is that these cost and performance estimates come from batch-size-one T4 measurements and may differ under production workloads.
 
 # References
 - Assignment 1B brief and Enterprise Variants (BITS WILP AIML ZG536).
