@@ -91,7 +91,14 @@ def merge() -> tuple[dict, list[str]]:
         if placeholders:
             issues.append(f"{placeholders:3d} unfinished ⟨…⟩ text cells  {rel}")
         cells.append(md_cell(f"---\n# {title}\n*Source: `{rel}`*"))
-        cells.extend(nb["cells"])
+        for idx, cell in enumerate(nb["cells"]):
+            if cell["cell_type"] == "markdown":
+                cell.pop("outputs", None)
+                cell.pop("execution_count", None)
+    
+        cell.setdefault("id", f"{Path(rel).stem}-{idx}")
+
+    cells.extend(nb["cells"])
     cells.append(md_cell(CLOSING))
     meta = {k: v for k, v in (meta or {}).items() if k in ("kernelspec", "language_info")}
     return {"cells": cells, "metadata": meta, "nbformat": 4, "nbformat_minor": 5}, issues
