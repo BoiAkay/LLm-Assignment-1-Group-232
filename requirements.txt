@@ -1,0 +1,24 @@
+
+# Core data and testing
+pandas>=2.0
+numpy>=1.24
+pytest>=8.0
+pyyaml>=6.0
+
+# Notebook integration and HTML export
+jupyter>=1.0
+nbformat>=5.9
+nbconvert>=7.0
+
+# LLM inference and fine-tuning
+torch>=2.0
+transformers>=4.40
+accelerate>=0.30
+datasets>=2.18
+peft>=0.10
+trl>=0.8
+bitsandbytes>=0.43
+
+# Pre-commit tooling
+pre-commit>=3.7
+ruff>=0.5
