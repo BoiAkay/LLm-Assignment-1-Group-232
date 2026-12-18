@@ -3,7 +3,7 @@
 
 ## 1. Project and domain
 - Domain: V2 — Enterprise IT Troubleshooting Assistant.
-- Focus: AWS, Ubuntu/Linux, Cisco and Microsoft troubleshooting.
+- Focus: AWS, Ubuntu/Linux and Microsoft troubleshooting.
 - Pipeline: Domain corpus → instruction dataset → QLoRA fine-tuning → inference optimization → production cost analysis.
 
 ## 2. Model selection
