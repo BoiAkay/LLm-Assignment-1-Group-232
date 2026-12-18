@@ -1,0 +1,39 @@
+
+# Shared configuration for Group 232 - Assignment 1B
+
+project:
+  group: "232"
+  variant: "V2"
+  domain: "Enterprise IT troubleshooting assistant"
+
+models:
+  target: "Qwen/Qwen2.5-1.5B-Instruct"
+  draft: "Qwen/Qwen2.5-0.5B-Instruct"
+
+reproducibility:
+  seed: 42
+
+hardware:
+  gpu_name: "Tesla T4"
+  hourly_rate_inr: 3.50
+
+paths:
+  prompts: "config/prompts.json"
+  corpus_dir: "data/domain_corpus"
+  instruction_dataset: "data/instruction/instruction_dataset.jsonl"
+  results_dir: "results"
+  notebooks_dir: "notebooks"
+
+generation:
+  max_new_tokens: 150
+  batch_size: 1
+  strategy: "temp_0.3"
+  temperature: 0.3
+
+speculative_decoding:
+  num_assistant_tokens: 3
+
+quantization:
+  load_in_4bit: true
+  quant_type: "nf4"
+  compute_dtype: "bfloat16"

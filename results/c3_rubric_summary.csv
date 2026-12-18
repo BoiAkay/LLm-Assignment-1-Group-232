@@ -1,0 +1,4 @@
+config,correctness,overall,unsupported_claims
+4-bit NF4,2.67,3.17,2.0
+4-bit NF4 + speculative,2.67,2.92,3.0
+bfloat16,4.0,3.83,1.0

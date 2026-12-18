@@ -1,0 +1,16 @@
+{
+  "gpu": "Tesla T4",
+  "hourly_rate_inr": 3.5,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.27.1",
+  "bitsandbytes": "0.51.0",
+  "python": "3.13.18",
+  "target": "Qwen/Qwen2.5-1.5B-Instruct",
+  "draft": "Qwen/Qwen2.5-0.5B-Instruct",
+  "seed": 42,
+  "max_new_tokens": 150,
+  "batch_size": 1,
+  "strategy": "temp_0.3",
+  "strategy_speculative_row": "temp_0.3",
+  "num_assistant_tokens": 3
+}

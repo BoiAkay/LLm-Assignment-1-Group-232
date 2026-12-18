@@ -1,0 +1,7 @@
+prompt_id,strategy,scorer,correctness,terminology,completeness,format,unsupported_claims,notes,output_sha1
+p01,4-bit NF4,member4,4,5,3,4,0,"Correctly identifies SSH service availability and gives status, start, and enable commands; answer appears truncated before later checks.",47535a563294
+p01,4-bit NF4 + speculative,member4,4,4,3,4,0,Correct initial SSH service checks; repeats the status command when discussing listening configuration and appears incomplete.,37fe8edc40b4
+p02,4-bit NF4,member4,2,3,2,4,1,"Mentions EC2 state and health checks, but incorrectly suggests a stopped instance is a normal healthy state and the answer is incomplete.",3da4a1e218de
+p02,4-bit NF4 + speculative,member4,2,2,2,4,1,Repeats the instance-status check and does not provide enough distinct recovery diagnostics in the visible answer.,e2a290c8e07e
+p03,4-bit NF4,member4,2,3,2,4,1,"Gives generic endpoint, network, firewall, and security-group checks but does not adequately address target network associations, authorization rules, and routes.",9d26f6f5a3ae
+p03,4-bit NF4 + speculative,member4,2,3,2,3,2,"Focuses on endpoint and security-group port checks; suggests allowing a public client IP and does not adequately cover target networks, authorization rules, and routes.",8f11f1dff90a
