@@ -231,6 +231,7 @@ def export_html() -> None:
     print(f"HTML -> {FINAL_HTML.relative_to(REPO)}")
 
 
+
 def create_zip() -> None:
     required_files = [
         FINAL_NOTEBOOK,
@@ -252,32 +253,36 @@ def create_zip() -> None:
         ZIP_PATH, "w", compression=zipfile.ZIP_DEFLATED
     ) as archive:
 
-        archive.write(
-            FINAL_NOTEBOOK,
-            arcname=FINAL_NOTEBOOK.name,
-        )
-
-        archive.write(
-            FINAL_HTML,
-            arcname=FINAL_HTML.name,
-        )
+        archive.write(FINAL_NOTEBOOK, arcname=FINAL_NOTEBOOK.name)
+        archive.write(FINAL_HTML, arcname=FINAL_HTML.name)
 
         dataset = REPO / "data/instruction/instruction_dataset.jsonl"
-        archive.write(
-            dataset,
-            arcname="instruction_dataset.jsonl",
-        )
+        archive.write(dataset, arcname="instruction_dataset.jsonl")
 
+        # Include all retained corpus text files.
         corpus_dir = REPO / "data/domain_corpus"
-
         if corpus_dir.exists():
             for file_path in sorted(corpus_dir.rglob("*.txt")):
                 archive.write(
                     file_path,
                     arcname=f"domain_corpus/{file_path.name}",
                 )
-        else:
-            print("WARNING: data/domain_corpus folder not found.")
+
+        # Include supporting results and evaluation evidence.
+        results_dir = REPO / "results"
+        if results_dir.exists():
+            for file_path in sorted(results_dir.rglob("*")):
+                if file_path.is_file() and file_path.name != ".gitkeep":
+                    archive.write(
+                        file_path,
+                        arcname=f"results/{file_path.relative_to(results_dir).as_posix()}",
+                    )
+
+        # Include configuration and documentation.
+        for relative in ["config/config.yaml", "README.md"]:
+            file_path = REPO / relative
+            if file_path.exists():
+                archive.write(file_path, arcname=relative)
 
     with zipfile.ZipFile(ZIP_PATH, "r") as archive:
         bad_file = archive.testzip()
@@ -290,6 +295,7 @@ def create_zip() -> None:
             print(f"  {name}")
 
     print(f"ZIP -> {ZIP_PATH.relative_to(REPO)}")
+
 
 
 def main() -> None:
