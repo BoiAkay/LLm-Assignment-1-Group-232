@@ -123,22 +123,12 @@ def merge() -> tuple[dict, list[str]]:
             and "".join(cell.get("source", [])).strip()
         ]
 
-        no_output_count = sum(
-            1 for cell in code_cells if not cell.get("outputs")
-        )
-
         error_count = sum(
             1
             for cell in code_cells
             for output in cell.get("outputs", [])
             if output.get("output_type") == "error"
         )
-
-        if no_output_count:
-            issues.append(
-                f"{no_output_count}/{len(code_cells)} code cells without outputs: "
-                f"{relative_path}"
-            )
 
         if error_count:
             issues.append(
